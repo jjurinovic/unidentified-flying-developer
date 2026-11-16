@@ -21,36 +21,18 @@ export function getPageMigration(): ComponentMigration {
                     .localized(true)
                     .validations(slugValidations);
 
-                page.createField("seo")
-                    .name("SEO")
-                    .type("Link")
-                    .linkType("Entry")
-                    .validations([{ linkContentType: ["seo"] }]);
+                page.createField("description")
+                    .name("Description")
+                    .type("Symbol")
+                    .localized(true)
+                    .validations([{ size: { max: 160 } }]);
 
-                page.createField("blocks")
-                    .name("Blocks")
-                    .type("Array")
-                    .items({
-                        type: "Link",
-                        linkType: "Entry",
-                        validations: [
-                            {
-                                linkContentType: [
-                                    "hero",
-                                    "stats",
-                                    "serviceGrid",
-                                    "timeline",
-                                    "faq",
-                                    "richTextSection",
-                                    "poll",
-                                    "guestbook",
-                                    "contactForm",
-                                ],
-                            },
-                        ],
-                    });
+                page.createField("body").name("Body").type("RichText").localized(true);
 
                 page.changeFieldControl("slug", "builtin", "slugEditor");
+                page.changeFieldControl("description", "builtin", "singleLine", {
+                    helpText: "Used as the meta description and in link previews.",
+                });
             },
         },
     };

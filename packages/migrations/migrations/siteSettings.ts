@@ -1,69 +1,71 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { imageValidations } from "./shared.ts";
+
+export const SITE_SETTINGS_ENTRY_ID = "siteSettings";
 
 export function getSiteSettingsMigration(): ComponentMigration {
     return {
         component: "siteSettings",
         migrations: {
-            1: (migration) => {
-                const siteSettings = migration
-                    .createContentType("siteSettings")
-                    .name("Site settings")
-                    .displayField("internalName");
+            1: {
+                migrate: (migration) => {
+                    const siteSettings = migration
+                        .createContentType("siteSettings")
+                        .name("Site settings")
+                        .description("Singleton. Edit the existing entry, do not create new ones.")
+                        .displayField("siteName");
 
-                siteSettings
-                    .createField("internalName")
-                    .name("Internal name")
-                    .type("Symbol")
-                    .required(true);
+                    siteSettings
+                        .createField("siteName")
+                        .name("Site name")
+                        .type("Symbol")
+                        .required(true);
 
-                siteSettings
-                    .createField("siteName")
-                    .name("Site name")
-                    .type("Symbol")
-                    .required(true)
-                    .localized(true);
+                    siteSettings
+                        .createField("tagline")
+                        .name("Tagline")
+                        .type("Symbol")
+                        .localized(true);
 
-                siteSettings
-                    .createField("logo")
-                    .name("Logo")
-                    .type("Link")
-                    .linkType("Asset")
-                    .validations(imageValidations);
+                    siteSettings
+                        .createField("homePage")
+                        .name("Home page")
+                        .type("Link")
+                        .linkType("Entry")
+                        .required(true)
+                        .validations([{ linkContentType: ["page"] }]);
 
-                siteSettings
-                    .createField("defaultSeo")
-                    .name("Default SEO")
-                    .type("Link")
-                    .linkType("Entry")
-                    .validations([{ linkContentType: ["seo"] }]);
+                    siteSettings
+                        .createField("mainNavigation")
+                        .name("Main navigation")
+                        .type("Array")
+                        .items({
+                            type: "Link",
+                            linkType: "Entry",
+                            validations: [{ linkContentType: ["page"] }],
+                        });
 
-                siteSettings
-                    .createField("navigation")
-                    .name("Navigation")
-                    .type("Link")
-                    .linkType("Entry")
-                    .validations([{ linkContentType: ["navigation"] }]);
+                    siteSettings.changeFieldControl(
+                        "mainNavigation",
+                        "builtin",
+                        "entryLinksEditor",
+                        {
+                            helpText:
+                                "Pages shown in the header, in this order. Labels come from page titles.",
+                        },
+                    );
+                },
 
-                siteSettings
-                    .createField("footerLinks")
-                    .name("Footer links")
-                    .type("Array")
-                    .items({
-                        type: "Link",
-                        linkType: "Entry",
-                        validations: [{ linkContentType: ["link"] }],
-                    });
-
-                siteSettings
-                    .createField("socialLinks")
-                    .name("Social links")
-                    .type("Array")
-                    .items({
-                        type: "Link",
-                        linkType: "Entry",
-                        validations: [{ linkContentType: ["link"] }],
-                    });
+                content: async (client) => {
+                    await client.upsertEntry(
+                        SITE_SETTINGS_ENTRY_ID,
+                        "siteSettings",
+                        {
+                            siteName: "Unidentified Flying Developer",
+                            tagline: "Frequently sighted in production. Never confirmed.",
+                        },
+                        { publish: false },
+                    );
+                },
             },
         },
     };
