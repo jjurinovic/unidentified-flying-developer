@@ -17,7 +17,7 @@ $space-5: 3rem;
 $breakpoint-md: 768px;
 
 @mixin md-up {
-  @media (min-width: $breakpoint-md) {
-    @content;
-  }
+    @media (min-width: $breakpoint-md) {
+        @content;
+    }
 }

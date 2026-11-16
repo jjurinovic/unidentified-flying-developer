@@ -1,21 +1,28 @@
 {
-  "name": "unidentified-flying-developer",
-  "private": true,
-  "packageManager": "npm@11.20.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "start": "turbo run start",
-    "typecheck": "turbo run typecheck"
-  },
-  "devDependencies": {
-    "turbo": "^2.11.11"
-  },
-  "engines": {
-    "node": ">=20"
-  }
+    "name": "unidentified-flying-developer",
+    "private": true,
+    "packageManager": "npm@11.20.0",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "turbo run dev",
+        "build": "turbo run build",
+        "start": "turbo run start",
+        "typecheck": "turbo run typecheck",
+        "migrate": "npm run migrate -w @ufd/migrations --",
+        "migrate:status": "npm run migrate:status -w @ufd/migrations",
+        "migrate:new": "npm run migrate:new -w @ufd/migrations --",
+        "lint": "turbo run lint",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "turbo": "^2.11.11",
+        "prettier": "^3.10.1"
+    },
+    "engines": {
+        "node": ">=20"
+    }
 }
