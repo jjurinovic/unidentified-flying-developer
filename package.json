@@ -1,0 +1,21 @@
+{
+  "name": "unidentified-flying-developer",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.11"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
