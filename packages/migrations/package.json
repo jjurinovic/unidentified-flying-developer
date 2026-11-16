@@ -1,0 +1,22 @@
+{
+    "name": "@ufd/migrations",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "migrate": "node --env-file-if-exists=.env.local src/run.ts",
+        "migrate:status": "node --env-file-if-exists=.env.local src/run.ts --status",
+        "migrate:new": "node src/new.ts",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint ."
+    },
+    "devDependencies": {
+        "@types/node": "^24.0.0",
+        "@ufd/eslint-config": "*",
+        "@ufd/typescript-config": "*",
+        "contentful-migration": "^5.1.1",
+        "eslint": "^9.39.0",
+        "globals": "^17.14.0",
+        "typescript": "^5.9.0"
+    }
+}
