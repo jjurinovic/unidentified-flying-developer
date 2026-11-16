@@ -1,0 +1,48 @@
+import type { ComponentMigration } from "../src/types.ts";
+
+export function getSeoMigration(): ComponentMigration {
+    return {
+        component: "seo",
+        migrations: {
+            1: (migration) => {
+                const seo = migration
+                    .createContentType("seo")
+                    .name("SEO")
+                    .description(
+                        "Meta tags and link previews. Empty fields fall back to the site defaults.",
+                    )
+                    .displayField("internalName");
+
+                seo.createField("internalName").name("Internal name").type("Symbol").required(true);
+
+                seo.createField("title")
+                    .name("Title")
+                    .type("Symbol")
+                    .localized(true)
+                    .validations([{ size: { max: 60 } }]);
+
+                seo.createField("description")
+                    .name("Description")
+                    .type("Symbol")
+                    .localized(true)
+                    .validations([{ size: { max: 160 } }]);
+
+                seo.createField("image")
+                    .name("Share image")
+                    .type("Link")
+                    .linkType("Asset")
+                    .validations([{ linkMimetypeGroup: ["image"] }]);
+
+                seo.createField("noIndex").name("Hide from search engines").type("Boolean");
+
+                seo.changeFieldControl("title", "builtin", "singleLine", {
+                    helpText:
+                        "Shown in the browser tab and search results. Defaults to the page title.",
+                });
+                seo.changeFieldControl("image", "builtin", "assetLinkEditor", {
+                    helpText: "Shown when the link is shared. 1200 × 630 px works best.",
+                });
+            },
+        },
+    };
+}

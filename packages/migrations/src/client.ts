@@ -14,20 +14,6 @@ export interface Entry {
     fields: Record<string, Record<string, unknown>>;
 }
 
-export interface Locale {
-    sys: Sys;
-    code: string;
-    name: string;
-    default: boolean;
-    fallbackCode: string | null;
-    optional: boolean;
-    contentDeliveryApi: boolean;
-    contentManagementApi: boolean;
-}
-
-export type LocaleInput = Pick<Locale, "code" | "name"> &
-    Partial<Pick<Locale, "fallbackCode" | "optional">>;
-
 interface Collection<T> {
     total: number;
     items: T[];
@@ -40,8 +26,11 @@ export class ContentfulError extends Error {
     details: unknown;
 
     constructor(method: string, path: string, status: number, details: unknown) {
-        const message = (details as { message?: string } | undefined)?.message ?? "Request failed";
-        super(`${method} ${path} → ${status}: ${message}`);
+        const body = details as { message?: string; details?: { errors?: unknown[] } } | undefined;
+        const message = body?.message ?? "Request failed";
+        const errors = body?.details?.errors;
+        const reasons = errors?.length ? `\n${JSON.stringify(errors, null, 2)}` : "";
+        super(`${method} ${path} → ${status}: ${message}${reasons}`);
         this.name = "ContentfulError";
         this.status = status;
         this.details = details;
@@ -101,14 +90,13 @@ export function createClient(config: ContentfulConfig) {
         }
     }
 
-    async function getLocales(): Promise<Locale[]> {
-        const { items } = await request<Collection<Locale>>("GET", "/locales");
-        return items;
-    }
-
     async function getDefaultLocale(): Promise<string> {
         if (!defaultLocale) {
-            const found = (await getLocales()).find((locale) => locale.default);
+            const { items } = await request<Collection<{ code: string; default: boolean }>>(
+                "GET",
+                "/locales",
+            );
+            const found = items.find((locale) => locale.default);
             if (!found) throw new Error("Environment has no default locale.");
             defaultLocale = found.code;
         }
@@ -135,32 +123,8 @@ export function createClient(config: ContentfulConfig) {
     return {
         config,
         request,
-        getLocales,
         getDefaultLocale,
         publishEntry,
-
-        createLocale(input: LocaleInput) {
-            return request<Locale>("POST", "/locales", {
-                body: { fallbackCode: null, optional: false, ...input },
-            });
-        },
-
-        async updateLocale(locale: Locale, changes: Partial<LocaleInput>) {
-            const updated = await request<Locale>("PUT", `/locales/${locale.sys.id}`, {
-                body: {
-                    code: locale.code,
-                    name: locale.name,
-                    fallbackCode: locale.fallbackCode,
-                    optional: locale.optional,
-                    contentDeliveryApi: locale.contentDeliveryApi,
-                    contentManagementApi: locale.contentManagementApi,
-                    ...changes,
-                },
-                headers: versionHeader(locale.sys.version),
-            });
-            defaultLocale = undefined;
-            return updated;
-        },
 
         async hasContentType(id: string) {
             return (await getOrNull(`/content_types/${id}`)) !== null;

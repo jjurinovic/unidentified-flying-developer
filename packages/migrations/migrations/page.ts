@@ -1,5 +1,4 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { slugValidations } from "./shared.ts";
 
 export function getPageMigration(): ComponentMigration {
     return {
@@ -19,19 +18,38 @@ export function getPageMigration(): ComponentMigration {
                     .type("Symbol")
                     .required(true)
                     .localized(true)
-                    .validations(slugValidations);
+                    .validations([
+                        { unique: true },
+                        {
+                            regexp: { pattern: "^(/|[a-z0-9]+(-[a-z0-9]+)*)$" },
+                            message:
+                                'Use "/" for the home page, otherwise lowercase letters, numbers and hyphens.',
+                        },
+                    ]);
 
-                page.createField("description")
-                    .name("Description")
-                    .type("Symbol")
-                    .localized(true)
-                    .validations([{ size: { max: 160 } }]);
+                page.createField("hero")
+                    .name("Hero")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations([{ linkContentType: ["hero"] }]);
 
-                page.createField("body").name("Body").type("RichText").localized(true);
+                page.createField("blocks")
+                    .name("Blocks")
+                    .type("Array")
+                    .items({
+                        type: "Link",
+                        linkType: "Entry",
+                        validations: [{ linkContentType: ["richText", "articleList"] }],
+                    });
 
-                page.changeFieldControl("slug", "builtin", "slugEditor");
-                page.changeFieldControl("description", "builtin", "singleLine", {
-                    helpText: "Used as the meta description and in link previews.",
+                page.createField("seo")
+                    .name("SEO")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations([{ linkContentType: ["seo"] }]);
+
+                page.changeFieldControl("slug", "builtin", "slugEditor", {
+                    helpText: 'Use "/" for the home page.',
                 });
             },
         },

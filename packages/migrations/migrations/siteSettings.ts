@@ -27,12 +27,11 @@ export function getSiteSettingsMigration(): ComponentMigration {
                         .localized(true);
 
                     siteSettings
-                        .createField("homePage")
-                        .name("Home page")
+                        .createField("defaultSeo")
+                        .name("Default SEO")
                         .type("Link")
                         .linkType("Entry")
-                        .required(true)
-                        .validations([{ linkContentType: ["page"] }]);
+                        .validations([{ linkContentType: ["seo"] }]);
 
                     siteSettings
                         .createField("mainNavigation")
@@ -43,6 +42,12 @@ export function getSiteSettingsMigration(): ComponentMigration {
                             linkType: "Entry",
                             validations: [{ linkContentType: ["page"] }],
                         });
+
+                    siteSettings
+                        .createField("footerNote")
+                        .name("Footer note")
+                        .type("Symbol")
+                        .localized(true);
 
                     siteSettings.changeFieldControl(
                         "mainNavigation",
@@ -62,6 +67,7 @@ export function getSiteSettingsMigration(): ComponentMigration {
                         {
                             siteName: "Unidentified Flying Developer",
                             tagline: "Frequently sighted in production. Never confirmed.",
+                            footerNote: "No developers were harmed in the making of this site.",
                         },
                         { publish: false },
                     );
