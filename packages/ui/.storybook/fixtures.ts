@@ -1,0 +1,100 @@
+import type { ImageData } from "../components/image/Image";
+import type { RichTextNode } from "../components/rich-text/RichText";
+
+export const ufoImage: ImageData = {
+    src: "/ufo.svg",
+    width: 1200,
+    height: 800,
+    alt: "A flying saucer hovering over an empty field at night",
+};
+
+const text = (value: string, ...marks: ("bold" | "italic" | "underline" | "code")[]) => ({
+    type: "text" as const,
+    value,
+    marks,
+});
+
+export const richTextContent: RichTextNode[] = [
+    {
+        type: "paragraph",
+        children: [
+            text("Sightings of the "),
+            text("Unidentified Flying Developer", "bold"),
+            text(" have been reported in production since at least 2019. Witnesses describe "),
+            text("green lights", "italic"),
+            text(", a faint humming of fans and commits pushed at "),
+            text("03:14", "code"),
+            text("."),
+        ],
+    },
+    { type: "heading-2", children: [text("What we know")] },
+    {
+        type: "unordered-list",
+        children: [
+            {
+                type: "list-item",
+                children: [{ type: "paragraph", children: [text("Writes TypeScript.")] }],
+            },
+            {
+                type: "list-item",
+                children: [{ type: "paragraph", children: [text("Never attends standups.")] }],
+            },
+            {
+                type: "list-item",
+                children: [
+                    {
+                        type: "paragraph",
+                        children: [
+                            text("Leaves "),
+                            {
+                                type: "link",
+                                href: "/blog/crop-circles",
+                                children: [text("crop circles")],
+                            },
+                            text(" in the backlog."),
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        type: "blockquote",
+        children: [
+            { type: "paragraph", children: [text("I swear the build was green a second ago.")] },
+        ],
+    },
+    { type: "image", image: ufoImage },
+    { type: "hr" },
+    {
+        type: "paragraph",
+        children: [
+            text("More evidence is available on "),
+            { type: "link", href: "https://example.com", children: [text("an external site")] },
+            text("."),
+        ],
+    },
+];
+
+export const articleCards = [
+    {
+        title: "Crop circles in the backlog",
+        href: "/blog/crop-circles",
+        teaser: "Mysterious patterns appeared in Jira overnight. Nobody admits to creating them.",
+        publishedAt: "2026-10-31T00:00:00.000Z",
+        image: ufoImage,
+    },
+    {
+        title: "Abducted by a race condition",
+        href: "/blog/race-condition",
+        teaser: "It only happened on Fridays, and only when nobody was looking.",
+        publishedAt: "2026-09-13T00:00:00.000Z",
+    },
+    {
+        title: "Close encounters of the merge kind",
+        href: "/blog/merge-conflicts",
+        teaser: "A field guide to surviving conflicts that came from another branch.",
+        publishedAt: "2026-08-02T00:00:00.000Z",
+        image: ufoImage,
+    },
+];
