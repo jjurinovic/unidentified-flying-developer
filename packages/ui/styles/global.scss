@@ -1,0 +1,30 @@
+@use "index" as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100dvh;
+    background: $color-bg;
+    color: $color-text;
+    font-family: $font-family-base;
+    line-height: $line-height-base;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    @include focus-ring;
+}
