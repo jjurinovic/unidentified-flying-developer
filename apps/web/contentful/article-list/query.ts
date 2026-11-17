@@ -1,0 +1,53 @@
+import { graphql } from "../graphql";
+import { ImageFragment } from "../shared/image";
+
+export const ArticleListFragment = graphql(`
+    fragment ArticleList on ArticleList {
+        sys {
+            id
+        }
+        title
+        limit
+        category {
+            sys {
+                id
+            }
+        }
+    }
+`);
+
+export const ArticleCardFragment = graphql(
+    `
+        fragment ArticleCard on Article {
+            sys {
+                id
+            }
+            title
+            slug
+            teaser
+            publishedAt
+            coverImage {
+                ...Image
+            }
+        }
+    `,
+    [ImageFragment],
+);
+
+export const ArticlesQuery = graphql(
+    `
+        query Articles($limit: Int!, $where: ArticleFilter, $preview: Boolean!) {
+            articleCollection(
+                limit: $limit
+                where: $where
+                order: [publishedAt_DESC]
+                preview: $preview
+            ) {
+                items {
+                    ...ArticleCard
+                }
+            }
+        }
+    `,
+    [ArticleCardFragment],
+);

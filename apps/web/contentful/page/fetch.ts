@@ -1,0 +1,61 @@
+import type { PageBlock, PageViewProps } from "@ufd/ui/page-view/PageView";
+import { cacheLife, cacheTag } from "next/cache";
+import { getArticleList } from "../article-list/fetch";
+import { cacheTags, entryTagsIn } from "../shared/cache-tags";
+import { queryContentful } from "../shared/client";
+import { isPreview } from "../shared/preview";
+import { getTextBlock } from "../text-block/fetch";
+import { normalizePage, normalizePageSlugs, type BlockReference } from "./normalize";
+import { PageQuery, PageSlugsQuery } from "./query";
+
+const BLOCKS_LIMIT = 20;
+const SLUGS_LIMIT = 1000;
+
+export const getPageEntry = async (slug: string) => {
+    "use cache";
+    cacheLife("max");
+
+    const data = await queryContentful(PageQuery, {
+        slug,
+        blocksLimit: BLOCKS_LIMIT,
+        preview: await isPreview(),
+    });
+
+    cacheTag(cacheTags.contentType("page"), ...entryTagsIn(data));
+    return normalizePage(data);
+};
+
+export const getPage = async (slug: string): Promise<PageViewProps | null> => {
+    const page = await getPageEntry(slug);
+    if (!page) {
+        return null;
+    }
+
+    return {
+        title: page.title,
+        hero: page.hero,
+        blocks: await Promise.all(page.blocks.map(resolveBlock)),
+    };
+};
+
+const resolveBlock = async (block: BlockReference): Promise<PageBlock> => {
+    switch (block.type) {
+        case "textBlock":
+            return { type: "textBlock", id: block.id, ...(await getTextBlock(block.id)) };
+        case "articleList":
+            return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
+    }
+};
+
+export const getPageSlugs = async () => {
+    "use cache";
+    cacheLife("max");
+    cacheTag(cacheTags.contentType("page"));
+
+    const data = await queryContentful(PageSlugsQuery, {
+        limit: SLUGS_LIMIT,
+        preview: await isPreview(),
+    });
+
+    return normalizePageSlugs(data);
+};

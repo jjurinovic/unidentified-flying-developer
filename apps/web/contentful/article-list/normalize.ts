@@ -1,0 +1,40 @@
+import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
+import { readFragment, type FragmentOf, type ResultOf } from "../graphql";
+import { normalizeImage } from "../shared/image";
+import { articlePath } from "@/lib/routes";
+import { ArticleCardFragment, ArticleListFragment, type ArticlesQuery } from "./query";
+
+export interface ArticleListSettings {
+    title?: string;
+    limit?: number;
+    categoryId?: string;
+}
+
+export const normalizeArticleListSettings = (
+    data: FragmentOf<typeof ArticleListFragment>,
+): ArticleListSettings => {
+    const block = readFragment(ArticleListFragment, data);
+    return {
+        title: block.title ?? undefined,
+        limit: block.limit ?? undefined,
+        categoryId: block.category?.sys.id,
+    };
+};
+
+export const normalizeArticleCards = (data: ResultOf<typeof ArticlesQuery>): ArticleCardProps[] =>
+    (data.articleCollection?.items ?? []).flatMap((item) => {
+        const article = readFragment(ArticleCardFragment, item);
+        if (!article?.title || !article.slug) {
+            return [];
+        }
+
+        return [
+            {
+                title: article.title,
+                href: articlePath(article.slug),
+                teaser: article.teaser ?? undefined,
+                publishedAt: article.publishedAt ?? undefined,
+                image: normalizeImage(article.coverImage),
+            },
+        ];
+    });

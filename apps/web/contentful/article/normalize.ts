@@ -1,0 +1,38 @@
+import type { ArticleViewProps } from "@ufd/ui/article-view/ArticleView";
+import type { Metadata } from "next";
+import type { ResultOf } from "../graphql";
+import { normalizeSeo } from "../seo/normalize";
+import { normalizeImage } from "../shared/image";
+import { normalizeRichText } from "../shared/rich-text";
+import type { ArticleQuery, ArticleSlugsQuery } from "./query";
+
+export interface Article {
+    view: ArticleViewProps;
+    metadata: Metadata;
+}
+
+export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article | null => {
+    const article = data.articleCollection?.items[0];
+    if (!article?.title) {
+        return null;
+    }
+
+    return {
+        view: {
+            title: article.title,
+            teaser: article.teaser ?? undefined,
+            publishedAt: article.publishedAt ?? undefined,
+            author: article.author?.name ?? undefined,
+            category: article.category?.name ?? undefined,
+            coverImage: normalizeImage(article.coverImage),
+            content: normalizeRichText(article.body),
+        },
+        metadata: normalizeSeo(article.seo, {
+            title: article.title,
+            description: article.teaser,
+        }),
+    };
+};
+
+export const normalizeArticleSlugs = (data: ResultOf<typeof ArticleSlugsQuery>): string[] =>
+    (data.articleCollection?.items ?? []).flatMap((item) => (item?.slug ? [item.slug] : []));
