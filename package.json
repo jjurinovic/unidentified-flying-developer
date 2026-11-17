@@ -16,7 +16,9 @@
         "migrate:new": "npm run migrate:new -w @ufd/migrations --",
         "lint": "turbo run lint",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "storybook": "turbo run storybook --filter=@ufd/ui",
+        "build-storybook": "turbo run build-storybook --filter=@ufd/ui"
     },
     "devDependencies": {
         "turbo": "^2.11.11",

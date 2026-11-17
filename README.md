@@ -15,14 +15,15 @@ cp apps/web/.env.example apps/web/.env.local   # then fill in the values
 npm run dev        # http://localhost:3000
 ```
 
-| Command             | Description                 |
-| ------------------- | --------------------------- |
-| `npm run dev`       | Start the dev server        |
-| `npm run build`     | Production build            |
-| `npm run start`     | Serve the production build  |
-| `npm run typecheck` | Type-check all packages     |
-| `npm run lint`      | Lint all packages (ESLint)  |
-| `npm run format`    | Format all files (Prettier) |
+| Command                            | Description                                             |
+| ---------------------------------- | ------------------------------------------------------- |
+| `npm run dev`                      | Start the dev server                                    |
+| `npm run build`                    | Production build                                        |
+| `npm run start`                    | Serve the production build                              |
+| `npm run typecheck`                | Type-check all packages                                 |
+| `npm run lint`                     | Lint all packages (ESLint)                              |
+| `npm run format`                   | Format all files (Prettier)                             |
+| `npm run contentful:schema -w web` | Regenerate the GraphQL schema and types from Contentful |
 
 All commands run through Turborepo, so results are cached in `.turbo/`.
 
@@ -58,27 +59,114 @@ apps/
 packages/
     eslint-config/          shared ESLint configs (base, react, next)
     migrations/             Contentful migrations (content types, entries)
-    ui/                     shared React components and design tokens
+    ui/                     React components and design tokens, CMS-agnostic
     typescript-config/      shared tsconfig presets
 ```
 
-## Styling
+## UI package
 
-Each component has its own `*.module.scss`. Import variables and mixins like this:
+`packages/ui` holds every component, with plain props and no knowledge of Contentful. Import a component straight from its file:
+
+```ts
+import { Hero, type HeroProps } from "@ufd/ui/hero/Hero";
+```
+
+```
+packages/ui/
+    components/<name>/<Name>.tsx, <Name>.module.scss
+    styles/
+        _breakpoints.scss     $breakpoints map, up(), down(), between()
+        _colors.scss
+        _spacing.scss         spacing scale, content and page widths
+        _radii.scss
+        _typography.scss      font families, sizes, weights, line heights
+        _mixins.scss          focus-ring, reset-list, visually-hidden, transitions
+        _index.scss           forwards all of the above
+    utils/
+    .storybook/               Storybook config, fixtures and sample images
+```
+
+Every stylesheet pulls in the whole design system with one line:
 
 ```scss
-@use "variables" as *;
+@use "../../styles" as *; // inside packages/ui
+@use "@ufd/ui/styles" as *; // from an app
 
 .title {
     color: $color-accent;
+    font-size: $font-size-xl;
 
-    @include md-up {
-        font-size: 2.5rem;
+    @include up(md) {
+        font-size: $font-size-display;
     }
 }
 ```
 
-`"variables"` is resolved through `sassOptions.loadPaths` in `apps/web/next.config.ts`. Design tokens (colors, spacing, breakpoints) live in one place: `packages/ui/src/styles/_tokens.scss`.
+### Storybook
+
+Every component has a `<Name>.stories.tsx` next to it, grouped as Primitives, Content, Blocks, Views and Layout. Stories use shared fixtures from `.storybook/fixtures.ts`, so they render without Contentful. The accessibility addon runs on every story.
+
+```bash
+npm run storybook         # dev server on http://localhost:6006
+npm run build-storybook   # static build in packages/ui/storybook-static
+```
+
+## Web app
+
+`apps/web` is a Next.js App Router app with [Cache Components](https://nextjs.org/docs/app/getting-started/caching) enabled. Content comes from the Contentful GraphQL API through plain `fetch`; queries are typed with [gql.tada](https://gql-tada.0no.co).
+
+```
+apps/web/
+    app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate
+    contentful/
+        shared/               GraphQL client, cache tags, preview, image/link/rich text normalizers
+        page/                 query.ts, normalize.ts, fetch.ts
+        article/              query.ts, normalize.ts, fetch.ts
+        ...                   one folder per content type
+packages/ui/components/       components with plain props, no knowledge of Contentful
+```
+
+Each Contentful module has three files:
+
+- `query.ts`: gql.tada queries and fragments, typed from the Contentful schema.
+- `normalize.ts`: pure functions that turn query results into the props of `@ufd/ui` components. This is the only place that knows the shape of Contentful data.
+- `fetch.ts`: cached data functions (`"use cache"`, cache tags, preview) that the routes call.
+
+Routes only call `fetch.ts` and render `@ufd/ui` components, so the UI package can be developed and tested without a CMS.
+
+### GraphQL types
+
+Queries are written with gql.tada, so their result types come straight from the schema in `contentful/schema.graphql`, which is generated from Contentful. After running migrations, regenerate it:
+
+```bash
+npm run contentful:schema -w web
+```
+
+For autocomplete and validation inside `graphql(...)` in VS Code, select the workspace TypeScript version (Command Palette → "TypeScript: Select TypeScript Version").
+
+### Caching and revalidation
+
+Data functions use `"use cache"` with `cacheLife("max")` and are tagged with the id of every Contentful entry and asset in the response (`contentful:entry:<id>`), plus the content type of the query (`contentful:type:<id>`). Publishing anything in Contentful revalidates exactly the pages that use it.
+
+Set up a webhook in Contentful (Settings → Webhooks):
+
+| Setting  | Value                                                                |
+| -------- | -------------------------------------------------------------------- |
+| URL      | `POST https://<your-site>/api/revalidate`                            |
+| Triggers | Entry and Asset: Publish, Unpublish, Delete                          |
+| Filter   | Environment ID equals the environment the site reads from            |
+| Header   | Secret header `x-revalidate-secret` = `CONTENTFUL_REVALIDATE_SECRET` |
+
+### Preview
+
+Draft Mode bypasses all caches and switches queries to the Preview API. Add preview URLs in Contentful (Settings → Content preview):
+
+| Content type | Preview URL                                                                           |
+| ------------ | ------------------------------------------------------------------------------------- |
+| Page         | `https://<your-site>/api/draft?secret=<secret>&type=page&slug={entry.fields.slug}`    |
+| Article      | `https://<your-site>/api/draft?secret=<secret>&type=article&slug={entry.fields.slug}` |
+
+`<secret>` is `CONTENTFUL_PREVIEW_SECRET`. A banner with an "Exit preview" button is shown while Draft Mode is on.
 
 ## Contentful migrations
 
@@ -98,29 +186,28 @@ Each content type has its own file that returns its id and numbered steps:
 // migrations/person.ts
 import type { ComponentMigration } from "../src/types.ts";
 
-export function getPersonMigration(): ComponentMigration {
-    return {
-        component: "person",
-        migrations: {
-            1: (migration) => {
-                const person = migration
-                    .createContentType("person")
-                    .name("Person")
-                    .displayField("name");
-                person.createField("name").name("Name").type("Symbol").required(true);
+export const getPersonMigration = (): ComponentMigration => ({
+    component: "person",
+    migrations: {
+        1: (migration) => {
+            const person = migration
+                .createContentType("person")
+                .name("Person")
+                .displayField("name");
+
+            person.createField("name").name("Name").type("Symbol").required(true);
+        },
+        2: {
+            migrate: (migration) => {
+                migration.editContentType("person").createField("bio").name("Bio").type("Text");
             },
-            2: {
-                migrate: (migration) => {
-                    migration.editContentType("person").createField("bio").name("Bio").type("Text");
-                },
-                // Optional: entry changes, run after `migrate` is applied.
-                content: async (client) => {
-                    await client.upsertEntry("jane", "person", { name: "Jane", bio: "..." });
-                },
+            // Optional: entry changes, run after `migrate` is applied.
+            content: async (client) => {
+                await client.upsertEntry("jane", "person", { name: "Jane", bio: "..." });
             },
         },
-    };
-}
+    },
+});
 ```
 
 `migrations/index.ts` lists every component to run, in order:

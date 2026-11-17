@@ -5,3 +5,6 @@ out
 dist
 package-lock.json
 next-env.d.ts
+apps/web/contentful/graphql-env.d.ts
+apps/web/contentful/schema.graphql
+storybook-static

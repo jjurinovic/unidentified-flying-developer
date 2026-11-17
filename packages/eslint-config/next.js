@@ -7,5 +7,5 @@ export default defineConfig([
     base,
     nextVitals,
     nextTypescript,
-    globalIgnores(["out/**", "next-env.d.ts"]),
+    globalIgnores(["out/**", "next-env.d.ts", "contentful/graphql-env.d.ts"]),
 ]);

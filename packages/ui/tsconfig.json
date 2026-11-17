@@ -1,4 +1,4 @@
 {
     "extends": "@ufd/typescript-config/react-library.json",
-    "include": ["src"]
+    "include": ["components", "utils", ".storybook", "global.d.ts"]
 }
