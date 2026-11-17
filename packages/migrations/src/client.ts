@@ -37,21 +37,21 @@ export class ContentfulError extends Error {
     }
 }
 
-export function link(id: string, linkType: "Entry" | "Asset" = "Entry") {
-    return { sys: { type: "Link", linkType, id } };
-}
+export const link = (id: string, linkType: "Entry" | "Asset" = "Entry") => ({
+    sys: { type: "Link", linkType, id },
+});
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function createClient(config: ContentfulConfig) {
+export const createClient = (config: ContentfulConfig) => {
     const envPath = `/spaces/${config.spaceId}/environments/${config.environment}`;
     let defaultLocale: string | undefined;
 
-    async function request<T>(
+    const request = async <T>(
         method: "GET" | "POST" | "PUT" | "DELETE",
         path: string,
         options: { body?: unknown; headers?: Record<string, string> } = {},
-    ): Promise<T> {
+    ): Promise<T> => {
         for (let attempt = 0; ; attempt++) {
             const response = await fetch(`${BASE_URL}${envPath}${path}`, {
                 method,
@@ -79,46 +79,47 @@ export function createClient(config: ContentfulConfig) {
 
             return data as T;
         }
-    }
+    };
 
-    async function getOrNull<T>(path: string): Promise<T | null> {
+    const getOrNull = async <T>(path: string): Promise<T | null> => {
         try {
             return await request<T>("GET", path);
         } catch (error) {
-            if (error instanceof ContentfulError && error.status === 404) return null;
+            if (error instanceof ContentfulError && error.status === 404) {
+                return null;
+            }
             throw error;
         }
-    }
+    };
 
-    async function getDefaultLocale(): Promise<string> {
+    const getDefaultLocale = async (): Promise<string> => {
         if (!defaultLocale) {
             const { items } = await request<Collection<{ code: string; default: boolean }>>(
                 "GET",
                 "/locales",
             );
             const found = items.find((locale) => locale.default);
-            if (!found) throw new Error("Environment has no default locale.");
+            if (!found) {
+                throw new Error("Environment has no default locale.");
+            }
             defaultLocale = found.code;
         }
         return defaultLocale;
-    }
+    };
 
-    async function localize(fields: EntryFields) {
+    const localize = async (fields: EntryFields) => {
         const locale = await getDefaultLocale();
         return Object.fromEntries(
             Object.entries(fields).map(([key, value]) => [key, { [locale]: value }]),
         );
-    }
+    };
 
-    function versionHeader(version: number) {
-        return { "X-Contentful-Version": String(version) };
-    }
+    const versionHeader = (version: number) => ({ "X-Contentful-Version": String(version) });
 
-    function publishEntry(entry: Entry) {
-        return request<Entry>("PUT", `/entries/${entry.sys.id}/published`, {
+    const publishEntry = (entry: Entry) =>
+        request<Entry>("PUT", `/entries/${entry.sys.id}/published`, {
             headers: versionHeader(entry.sys.version),
         });
-    }
 
     return {
         config,
@@ -169,13 +170,15 @@ export function createClient(config: ContentfulConfig) {
 
         async deleteEntry(id: string) {
             const existing = await getOrNull<Entry>(`/entries/${id}`);
-            if (!existing) return;
+            if (!existing) {
+                return;
+            }
             if (existing.sys.publishedVersion) {
                 await request("DELETE", `/entries/${id}/published`);
             }
             await request("DELETE", `/entries/${id}`);
         },
     };
-}
+};
 
 export type ContentfulClient = ReturnType<typeof createClient>;

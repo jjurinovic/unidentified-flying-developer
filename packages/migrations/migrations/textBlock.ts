@@ -1,0 +1,28 @@
+import type { ComponentMigration } from "../src/types.ts";
+import { richTextValidations } from "./shared.ts";
+
+export const getTextBlockMigration = (): ComponentMigration => ({
+    component: "textBlock",
+    migrations: {
+        1: (migration) => {
+            const textBlock = migration
+                .createContentType("textBlock")
+                .name("Text block")
+                .displayField("internalName");
+
+            textBlock
+                .createField("internalName")
+                .name("Internal name")
+                .type("Symbol")
+                .required(true);
+
+            textBlock
+                .createField("body")
+                .name("Body")
+                .type("RichText")
+                .required(true)
+                .localized(true)
+                .validations(richTextValidations);
+        },
+    },
+});

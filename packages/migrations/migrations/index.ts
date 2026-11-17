@@ -5,8 +5,8 @@ import { getAuthorMigration } from "./author.ts";
 import { getCategoryMigration } from "./category.ts";
 import { getHeroMigration } from "./hero.ts";
 import { getPageMigration } from "./page.ts";
-import { getRichTextMigration } from "./richText.ts";
 import { getSeoMigration } from "./seo.ts";
+import { getTextBlockMigration } from "./textBlock.ts";
 import { getSiteSettingsMigration } from "./siteSettings.ts";
 
 export const migrations: ComponentMigration[] = [
@@ -16,7 +16,7 @@ export const migrations: ComponentMigration[] = [
     getArticleMigration(),
 
     getHeroMigration(),
-    getRichTextMigration(),
+    getTextBlockMigration(),
     getArticleListMigration(),
     getPageMigration(),
 

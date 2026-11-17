@@ -21,11 +21,10 @@ interface PlannedStep {
     content?: ContentMigration;
 }
 
-function normalizeStep(step: MigrationStep): Omit<PlannedStep, "id"> {
-    return typeof step === "function" ? { migrate: step } : step;
-}
+const normalizeStep = (step: MigrationStep): Omit<PlannedStep, "id"> =>
+    typeof step === "function" ? { migrate: step } : step;
 
-function planSteps(components: ComponentMigration[]): PlannedStep[] {
+const planSteps = (components: ComponentMigration[]): PlannedStep[] => {
     const seen = new Set<string>();
 
     return components.flatMap(({ component, migrations: steps }) => {
@@ -52,13 +51,13 @@ function planSteps(components: ComponentMigration[]): PlannedStep[] {
                 ...normalizeStep(step),
             }));
     });
-}
+};
 
-async function applySchema(
+const applySchema = async (
     config: ContentfulConfig,
     migrationFunction: MigrationFunction,
     yes: boolean,
-): Promise<boolean> {
+): Promise<boolean> => {
     const result: unknown = await runMigration({
         migrationFunction,
         spaceId: config.spaceId,
@@ -68,10 +67,12 @@ async function applySchema(
     });
     // runMigration resolves with undefined when the plan is declined.
     return result !== undefined;
-}
+};
 
-async function ensureLogContentType(config: ContentfulConfig, client: ContentfulClient) {
-    if (await client.hasContentType(LOG_CONTENT_TYPE)) return;
+const ensureLogContentType = async (config: ContentfulConfig, client: ContentfulClient) => {
+    if (await client.hasContentType(LOG_CONTENT_TYPE)) {
+        return;
+    }
 
     console.log(`Creating "${LOG_CONTENT_TYPE}" content type to track applied migrations.\n`);
     await applySchema(
@@ -87,10 +88,12 @@ async function ensureLogContentType(config: ContentfulConfig, client: Contentful
         },
         true,
     );
-}
+};
 
-async function getApplied(client: ContentfulClient): Promise<Set<string>> {
-    if (!(await client.hasContentType(LOG_CONTENT_TYPE))) return new Set();
+const getApplied = async (client: ContentfulClient): Promise<Set<string>> => {
+    if (!(await client.hasContentType(LOG_CONTENT_TYPE))) {
+        return new Set();
+    }
 
     const locale = await client.getDefaultLocale();
     const { items } = await client.getEntries({
@@ -99,9 +102,9 @@ async function getApplied(client: ContentfulClient): Promise<Set<string>> {
     });
 
     return new Set(items.map((entry) => String(entry.fields.name?.[locale])));
-}
+};
 
-async function main() {
+const main = async () => {
     const steps = planSteps(migrations);
     const config = loadConfig();
     const client = createClient(config);
@@ -112,7 +115,9 @@ async function main() {
     const pending = steps.filter((step) => !applied.has(step.id));
 
     if (statusOnly) {
-        if (steps.length === 0) console.log("No migrations in migrations/index.ts.");
+        if (steps.length === 0) {
+            console.log("No migrations in migrations/index.ts.");
+        }
         for (const step of steps) {
             console.log(`${applied.has(step.id) ? "[x]" : "[ ]"} ${step.id}`);
         }
@@ -151,7 +156,7 @@ async function main() {
     }
 
     console.log(`\nApplied ${pending.length} migration(s).`);
-}
+};
 
 main().catch((error: unknown) => {
     console.error(`\n✗ ${error instanceof Error ? error.message : String(error)}`);

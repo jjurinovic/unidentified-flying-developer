@@ -4,7 +4,7 @@ export interface ContentfulConfig {
     token: string;
 }
 
-export function loadConfig(): ContentfulConfig {
+export const loadConfig = (): ContentfulConfig => {
     const spaceId = process.env.CONTENTFUL_SPACE_ID;
     const token = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
     const environment = process.env.CONTENTFUL_ENVIRONMENT || "master";
@@ -21,4 +21,4 @@ export function loadConfig(): ContentfulConfig {
     }
 
     return { spaceId, environment, token };
-}
+};
