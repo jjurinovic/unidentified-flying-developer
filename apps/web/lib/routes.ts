@@ -1,0 +1,17 @@
+export const HOME_SLUG = "/";
+
+export const pagePath = (slug: string): string => (slug === HOME_SLUG ? "/" : `/${slug}`);
+
+export const articlePath = (slug: string): string => `/blog/${slug}`;
+
+export const pageSegments = (slug: string): string[] => (slug === HOME_SLUG ? [] : [slug]);
+
+export const pageSlugFromSegments = (segments: string[] | undefined): string | null => {
+    if (!segments || segments.length === 0) {
+        return HOME_SLUG;
+    }
+    if (segments.length === 1 && segments[0]) {
+        return segments[0];
+    }
+    return null;
+};

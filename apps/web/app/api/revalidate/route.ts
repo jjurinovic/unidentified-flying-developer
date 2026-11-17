@@ -1,0 +1,37 @@
+import { revalidateTag } from "next/cache";
+import type { NextRequest } from "next/server";
+import { cacheTags } from "@/contentful/shared/cache-tags";
+import { contentfulConfig } from "@/contentful/shared/config";
+import { secretsMatch } from "@/lib/secret";
+
+interface ContentfulWebhookPayload {
+    sys?: {
+        id?: string;
+        contentType?: { sys?: { id?: string } };
+    };
+}
+
+export const POST = async (request: NextRequest) => {
+    const secret = request.headers.get("x-revalidate-secret");
+    if (!secretsMatch(secret, contentfulConfig.revalidateSecret)) {
+        return Response.json({ error: "Invalid secret" }, { status: 401 });
+    }
+
+    const { sys } = (await request.json()) as ContentfulWebhookPayload;
+    if (!sys?.id) {
+        return Response.json({ error: "Payload has no sys.id" }, { status: 400 });
+    }
+
+    const tags = [cacheTags.entry(sys.id)];
+    const contentTypeId = sys.contentType?.sys?.id;
+    if (contentTypeId) {
+        tags.push(cacheTags.contentType(contentTypeId));
+    }
+
+    // Editors expect to see published changes on the next reload, so skip stale-while-revalidate.
+    for (const tag of tags) {
+        revalidateTag(tag, { expire: 0 });
+    }
+
+    return Response.json({ revalidated: tags });
+};

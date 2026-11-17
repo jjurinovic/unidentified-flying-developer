@@ -1,0 +1,26 @@
+import { ArticleView } from "@ufd/ui/article-view/ArticleView";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getArticle, getArticleSlugs } from "@/contentful/article/fetch";
+import { slugParams } from "@/lib/static-params";
+
+export const generateStaticParams = async () => slugParams(await getArticleSlugs());
+
+export const generateMetadata = async ({
+    params,
+}: PageProps<"/blog/[slug]">): Promise<Metadata> => {
+    const { slug } = await params;
+    return (await getArticle(slug))?.metadata ?? {};
+};
+
+const ArticlePage = async ({ params }: PageProps<"/blog/[slug]">) => {
+    const { slug } = await params;
+    const article = await getArticle(slug);
+    if (!article) {
+        notFound();
+    }
+
+    return <ArticleView {...article.view} />;
+};
+
+export default ArticlePage;

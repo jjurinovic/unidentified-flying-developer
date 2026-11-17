@@ -7,10 +7,13 @@
         "build": "next build",
         "start": "next start --port 3000",
         "typecheck": "next typegen && tsc --noEmit",
-        "lint": "eslint ."
+        "lint": "eslint .",
+        "contentful:schema": "node --env-file-if-exists=.env.local scripts/generate-contentful-schema.ts"
     },
     "dependencies": {
+        "@0no-co/graphql.web": "^1.3.4",
         "@ufd/ui": "*",
+        "gql.tada": "^1.11.5",
         "next": "^16.4.6",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"

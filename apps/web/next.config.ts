@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
-import path from "node:path";
 
 const nextConfig: NextConfig = {
-    transpilePackages: ["@ufd/ui"],
-    sassOptions: {
-        loadPaths: [path.join(import.meta.dirname, "styles")],
+    cacheComponents: true,
+    partialPrefetching: true,
+    images: {
+        loader: "custom",
+        loaderFile: "./contentful/shared/image-loader.ts",
     },
+    transpilePackages: ["@ufd/ui"],
 };
 
 export default nextConfig;
