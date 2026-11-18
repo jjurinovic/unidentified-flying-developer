@@ -11,6 +11,7 @@ export const SiteSettingsQuery = graphql(
                 siteName
                 tagline
                 footerNote
+                socialLinks
                 defaultSeo {
                     ...Seo
                 }

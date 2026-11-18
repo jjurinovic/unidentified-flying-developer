@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { initials } from "../../utils/initials";
 import type { NavigationItem } from "../../utils/navigation";
+import { Brand } from "../brand/Brand";
 import { DesktopNavigation } from "./desktop-navigation/DesktopNavigation";
 import { MobileNavigation } from "./mobile-navigation/MobileNavigation";
 import styles from "./Header.module.scss";
@@ -11,17 +10,7 @@ export interface HeaderProps {
 }
 
 export const Header = ({ siteName, navigation }: HeaderProps) => {
-    const brand = (
-        <Link href="/" className={styles.brand}>
-            <span className={styles.badge} aria-hidden="true">
-                <span className={styles.ufo}>🛸</span>
-            </span>
-            <span className={styles.initials} aria-hidden="true">
-                {initials(siteName)}
-            </span>
-            <span className={styles.visuallyHidden}>{siteName}</span>
-        </Link>
-    );
+    const brand = <Brand siteName={siteName} />;
 
     return (
         <header className={styles.header}>

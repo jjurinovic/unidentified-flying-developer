@@ -63,5 +63,24 @@ export const getSiteSettingsMigration = (): ComponentMigration => ({
                 );
             },
         },
+        2: (migration) => {
+            const siteSettings = migration.editContentType("siteSettings");
+
+            siteSettings
+                .createField("socialLinks")
+                .name("Social links")
+                .type("Array")
+                .validations([{ size: { max: 6 } }])
+                .items({
+                    type: "Symbol",
+                    validations: [{ regexp: { pattern: "^https://\\S+$" } }],
+                });
+
+            siteSettings.moveField("socialLinks").afterField("footerNote");
+            siteSettings.changeFieldControl("socialLinks", "builtin", "listInput", {
+                helpText:
+                    "Profile URLs shown in the footer, comma separated. Labels come from the domain.",
+            });
+        },
     },
 });

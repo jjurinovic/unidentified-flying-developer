@@ -2287,6 +2287,7 @@ type SiteSettings implements Entry & _Node {
   mainNavigationCollection(limit: Int = 100, locale: String, order: [SiteSettingsMainNavigationCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: PageFilter): SiteSettingsMainNavigationCollection
   mainNavigationCursorCollection(limit: Int = 100, locale: String, order: [SiteSettingsMainNavigationCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: PageFilter): SiteSettingsMainNavigationCursorCollection
   siteName(locale: String, useFallbackLocale: Boolean): String
+  socialLinks(locale: String, useFallbackLocale: Boolean): [String]
   sys: Sys!
   tagline(locale: String, useFallbackLocale: Boolean): String
 }
@@ -2326,6 +2327,10 @@ input SiteSettingsFilter {
   siteName_not: String
   siteName_not_contains: String
   siteName_not_in: [String]
+  socialLinks_contains_all: [String]
+  socialLinks_contains_none: [String]
+  socialLinks_contains_some: [String]
+  socialLinks_exists: Boolean
   sys: SysFilter
   tagline: String
   tagline_contains: String
