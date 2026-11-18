@@ -1346,7 +1346,6 @@ type PageBlocksCursorCollection {
 input PageBlocksFilter {
   AND: [PageBlocksFilter]
   OR: [PageBlocksFilter]
-  category_exists: Boolean
   contentfulMetadata: ContentfulMetadataFilter
   internalName: String
   internalName_contains: String
@@ -1355,26 +1354,10 @@ input PageBlocksFilter {
   internalName_not: String
   internalName_not_contains: String
   internalName_not_in: [String]
-  limit: Int
-  limit_exists: Boolean
-  limit_gt: Int
-  limit_gte: Int
-  limit_in: [Int]
-  limit_lt: Int
-  limit_lte: Int
-  limit_not: Int
-  limit_not_in: [Int]
   sys: SysFilter
-  title: String
-  title_contains: String
-  title_exists: Boolean
-  title_in: [String]
-  title_not: String
-  title_not_contains: String
-  title_not_in: [String]
 }
 
-union PageBlocksItem = ArticleList
+union PageBlocksItem = ArticleList | Stats | TextBlock
 
 type PageCollection {
   items: [Page]!
@@ -1555,6 +1538,12 @@ type Query {
   siteSettings(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): SiteSettings
   siteSettingsCollection(limit: Int = 100, locale: String, order: [SiteSettingsOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: SiteSettingsFilter): SiteSettingsCollection
   siteSettingsCursorCollection(limit: Int = 100, locale: String, order: [SiteSettingsOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: SiteSettingsFilter): SiteSettingsCursorCollection
+  stat(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Stat
+  statCollection(limit: Int = 100, locale: String, order: [StatOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: StatFilter): StatCollection
+  statCursorCollection(limit: Int = 100, locale: String, order: [StatOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: StatFilter): StatCursorCollection
+  stats(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Stats
+  statsCollection(limit: Int = 100, locale: String, order: [StatsOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: StatsFilter): StatsCollection
+  statsCursorCollection(limit: Int = 100, locale: String, order: [StatsOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: StatsFilter): StatsCursorCollection
   textBlock(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): TextBlock
   textBlockCollection(limit: Int = 100, locale: String, order: [TextBlockOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TextBlockFilter): TextBlockCollection
   textBlockCursorCollection(limit: Int = 100, locale: String, order: [TextBlockOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TextBlockFilter): TextBlockCursorCollection
@@ -1884,6 +1873,249 @@ enum SiteSettingsOrder {
   tagline_DESC
 }
 
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/stat)
+"""
+type Stat implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  label(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): StatLinkingCollections
+  sys: Sys!
+  value(locale: String, useFallbackLocale: Boolean): String
+}
+
+type StatCollection {
+  items: [Stat]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type StatCursorCollection {
+  items: [Stat]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input StatFilter {
+  AND: [StatFilter]
+  OR: [StatFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  label: String
+  label_contains: String
+  label_exists: Boolean
+  label_in: [String]
+  label_not: String
+  label_not_contains: String
+  label_not_in: [String]
+  sys: SysFilter
+  value: String
+  value_contains: String
+  value_exists: Boolean
+  value_in: [String]
+  value_not: String
+  value_not_contains: String
+  value_not_in: [String]
+}
+
+type StatLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  statsCollection(limit: Int = 100, locale: String, order: [StatLinkingCollectionsStatsCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): StatsCollection
+  statsCursorCollection(limit: Int = 100, locale: String, order: [StatLinkingCollectionsStatsCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): StatsCursorCollection
+}
+
+enum StatLinkingCollectionsStatsCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum StatLinkingCollectionsStatsCursorCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum StatOrder {
+  label_ASC
+  label_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  value_ASC
+  value_DESC
+}
+
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/stats)
+"""
+type Stats implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  itemsCollection(limit: Int = 100, locale: String, order: [StatsItemsCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: StatFilter): StatsItemsCollection
+  itemsCursorCollection(limit: Int = 100, locale: String, order: [StatsItemsCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: StatFilter): StatsItemsCursorCollection
+  linkedFrom(allowedLocales: [String]): StatsLinkingCollections
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type StatsCollection {
+  items: [Stats]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type StatsCursorCollection {
+  items: [Stats]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input StatsFilter {
+  AND: [StatsFilter]
+  OR: [StatsFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  items: cfStatNestedFilter
+  itemsCollection_exists: Boolean
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type StatsItemsCollection {
+  items: [Stat]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+enum StatsItemsCollectionOrder {
+  label_ASC
+  label_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  value_ASC
+  value_DESC
+}
+
+type StatsItemsCursorCollection {
+  items: [Stat]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+enum StatsItemsCursorCollectionOrder {
+  label_ASC
+  label_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  value_ASC
+  value_DESC
+}
+
+type StatsLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  pageCollection(limit: Int = 100, locale: String, order: [StatsLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
+  pageCursorCollection(limit: Int = 100, locale: String, order: [StatsLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
+}
+
+enum StatsLinkingCollectionsPageCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum StatsLinkingCollectionsPageCursorCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum StatsOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
 type Sys {
   environmentId: String!
   firstPublishedAt: DateTime
@@ -2018,6 +2250,38 @@ input TextBlockFilter {
 type TextBlockLinkingCollections {
   entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
   entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  pageCollection(limit: Int = 100, locale: String, order: [TextBlockLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
+  pageCursorCollection(limit: Int = 100, locale: String, order: [TextBlockLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
+}
+
+enum TextBlockLinkingCollectionsPageCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum TextBlockLinkingCollectionsPageCursorCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
 }
 
 enum TextBlockOrder {
@@ -2197,10 +2461,30 @@ input cfSeoNestedFilter {
   title_not_in: [String]
 }
 
+input cfStatNestedFilter {
+  AND: [cfStatNestedFilter]
+  OR: [cfStatNestedFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  label: String
+  label_contains: String
+  label_exists: Boolean
+  label_in: [String]
+  label_not: String
+  label_not_contains: String
+  label_not_in: [String]
+  sys: SysFilter
+  value: String
+  value_contains: String
+  value_exists: Boolean
+  value_in: [String]
+  value_not: String
+  value_not_contains: String
+  value_not_in: [String]
+}
+
 input cfblocksMultiTypeNestedFilter {
   AND: [cfblocksMultiTypeNestedFilter]
   OR: [cfblocksMultiTypeNestedFilter]
-  category_exists: Boolean
   contentfulMetadata: ContentfulMetadataFilter
   internalName: String
   internalName_contains: String
@@ -2209,21 +2493,5 @@ input cfblocksMultiTypeNestedFilter {
   internalName_not: String
   internalName_not_contains: String
   internalName_not_in: [String]
-  limit: Int
-  limit_exists: Boolean
-  limit_gt: Int
-  limit_gte: Int
-  limit_in: [Int]
-  limit_lt: Int
-  limit_lte: Int
-  limit_not: Int
-  limit_not_in: [Int]
   sys: SysFilter
-  title: String
-  title_contains: String
-  title_exists: Boolean
-  title_in: [String]
-  title_not: String
-  title_not_contains: String
-  title_not_in: [String]
 }

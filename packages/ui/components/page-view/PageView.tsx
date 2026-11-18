@@ -1,10 +1,12 @@
 import { ArticleList, type ArticleListProps } from "../article-list/ArticleList";
 import { Hero, type HeroProps } from "../hero/Hero";
+import { Stats, type StatsProps } from "../stats/Stats";
 import { TextBlock, type TextBlockProps } from "../text-block/TextBlock";
 import styles from "./PageView.module.scss";
 
 export type PageBlock =
     | ({ type: "textBlock"; id: string } & TextBlockProps)
+    | ({ type: "stats"; id: string } & StatsProps)
     | ({ type: "articleList"; id: string } & ArticleListProps);
 
 export interface PageViewProps {
@@ -22,6 +24,8 @@ export const PageView = ({ title, hero, blocks }: PageViewProps) => (
                 switch (block.type) {
                     case "textBlock":
                         return <TextBlock key={block.id} {...block} />;
+                    case "stats":
+                        return <Stats key={block.id} {...block} />;
                     case "articleList":
                         return <ArticleList key={block.id} {...block} />;
                 }

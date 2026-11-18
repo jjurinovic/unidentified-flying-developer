@@ -8,6 +8,8 @@ import { getPageMigration } from "./page.ts";
 import { getSeoMigration } from "./seo.ts";
 import { getTextBlockMigration } from "./textBlock.ts";
 import { getSiteSettingsMigration } from "./siteSettings.ts";
+import { getStatMigration } from "./stat.ts";
+import { getStatsMigration } from "./stats.ts";
 
 export const migrations: ComponentMigration[] = [
     getSeoMigration(),
@@ -18,6 +20,8 @@ export const migrations: ComponentMigration[] = [
     getHeroMigration(),
     getTextBlockMigration(),
     getArticleListMigration(),
+    getStatMigration(),
+    getStatsMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),

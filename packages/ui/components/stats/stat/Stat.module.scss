@@ -1,0 +1,43 @@
+@use "../../../styles" as *;
+
+.stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: $space-2;
+    justify-content: flex-end;
+
+    @supports (animation-timeline: view()) {
+        view-timeline-name: --stat;
+
+        > * {
+            animation: rise ease-out both;
+            animation-timeline: --stat;
+            animation-range: cover calc(var(--index) * 4%) cover calc(30% + var(--index) * 4%);
+
+            @include reduced-motion {
+                animation: none;
+            }
+        }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 $space-5;
+    }
+}
+
+.value {
+    margin: 0;
+    font-size: $font-size-display;
+    font-weight: $font-weight-bold;
+    font-variant-numeric: tabular-nums;
+    line-height: $line-height-tight;
+}
+
+.label {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}

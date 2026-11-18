@@ -9,6 +9,7 @@ import type { PageQuery, PageSlugsQuery } from "./query";
 
 export type BlockReference =
     | { type: "textBlock"; id: string }
+    | { type: "stats"; id: string }
     | { type: "articleList"; id: string; settings: ArticleListSettings };
 
 export interface PageEntry {
@@ -28,6 +29,8 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
         switch (block?.__typename) {
             case "TextBlock":
                 return [{ type: "textBlock", id: block.sys.id }];
+            case "Stats":
+                return [{ type: "stats", id: block.sys.id }];
             case "ArticleList":
                 return [
                     {

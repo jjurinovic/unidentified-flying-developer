@@ -4,6 +4,7 @@ import { getArticleList } from "../article-list/fetch";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
+import { getStats } from "../stats/fetch";
 import { getTextBlock } from "../text-block/fetch";
 import { normalizePage, normalizePageSlugs, type BlockReference } from "./normalize";
 import { PageQuery, PageSlugsQuery } from "./query";
@@ -42,6 +43,8 @@ const resolveBlock = async (block: BlockReference): Promise<PageBlock> => {
     switch (block.type) {
         case "textBlock":
             return { type: "textBlock", id: block.id, ...(await getTextBlock(block.id)) };
+        case "stats":
+            return { type: "stats", id: block.id, ...(await getStats(block.id)) };
         case "articleList":
             return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
     }
