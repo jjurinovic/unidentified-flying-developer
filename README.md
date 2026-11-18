@@ -42,12 +42,13 @@ Next.js loads `.env*` files from `apps/web/`, not from the repo root.
 
 ### Contentful
 
-| Variable                          | Where to find it                                 |
-| --------------------------------- | ------------------------------------------------ |
-| `CONTENTFUL_SPACE_ID`             | Settings → General settings                      |
-| `CONTENTFUL_ENVIRONMENT`          | Usually `master`                                 |
-| `CONTENTFUL_ACCESS_TOKEN`         | Settings → API keys → Content Delivery API token |
-| `CONTENTFUL_PREVIEW_ACCESS_TOKEN` | Settings → API keys → Content Preview API token  |
+| Variable                          | Where to find it                                   |
+| --------------------------------- | -------------------------------------------------- |
+| `CONTENTFUL_SPACE_ID`             | Settings → General settings                        |
+| `CONTENTFUL_ENVIRONMENT`          | Usually `master`                                   |
+| `CONTENTFUL_ACCESS_TOKEN`         | Settings → API keys → Content Delivery API token   |
+| `CONTENTFUL_PREVIEW_ACCESS_TOKEN` | Settings → API keys → Content Preview API token    |
+| `CONTENTFUL_MANAGEMENT_TOKEN`     | Personal access token, see [Guestbook](#guestbook) |
 
 ## Structure
 
@@ -171,6 +172,14 @@ Draft Mode bypasses all caches and switches queries to the Preview API. Add prev
 | Article      | `https://<your-site>/api/draft?secret=<secret>&type=article&slug={entry.fields.slug}` |
 
 `<secret>` is `CONTENTFUL_PREVIEW_SECRET`. A banner with an "Exit preview" button is shown while Draft Mode is on.
+
+### Guestbook
+
+The guestbook block shows a form for sighting reports and the published `sighting` entries. The `submitSighting` server action in `contentful/guestbook/actions.ts` validates the form and saves each report as a **draft** through the Content Management API. Nothing appears on the site until an editor publishes the entry; the revalidation webhook then refreshes the list through the `contentful:type:sighting` tag.
+
+Spam protection is a hidden honeypot field (bots get a fake success), a minimum of three seconds between page load and submit, and server-side length and value checks.
+
+`CONTENTFUL_MANAGEMENT_TOKEN` can write to the space, so it must stay server-only. In production, create it for a dedicated Contentful user whose role can only create `sighting` entries, not for a space admin.
 
 ## Contentful migrations
 

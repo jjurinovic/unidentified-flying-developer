@@ -3,6 +3,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { getArticleList } from "../article-list/fetch";
 import { getCallToAction } from "../call-to-action/fetch";
 import { getFeaturedProjects } from "../featured-projects/fetch";
+import { submitSighting } from "../guestbook/actions";
+import { getGuestbook } from "../guestbook/fetch";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
@@ -62,6 +64,13 @@ const resolveBlock = async (block: BlockReference): Promise<PageBlock | null> =>
         }
         case "timeline":
             return { type: "timeline", id: block.id, ...(await getTimeline(block.id)) };
+        case "guestbook":
+            return {
+                type: "guestbook",
+                id: block.id,
+                action: submitSighting,
+                ...(await getGuestbook(block.id)),
+            };
         case "articleList":
             return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
     }

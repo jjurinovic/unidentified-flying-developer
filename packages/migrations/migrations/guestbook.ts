@@ -1,0 +1,39 @@
+import type { ComponentMigration } from "../src/types.ts";
+
+export const getGuestbookMigration = (): ComponentMigration => ({
+    component: "guestbook",
+    migrations: {
+        1: (migration) => {
+            const guestbook = migration
+                .createContentType("guestbook")
+                .name("Guestbook")
+                .description("A form for sighting reports and the published reports below it.")
+                .displayField("internalName");
+
+            guestbook
+                .createField("internalName")
+                .name("Internal name")
+                .type("Symbol")
+                .required(true);
+
+            guestbook.createField("title").name("Title").type("Symbol").localized(true);
+
+            guestbook
+                .createField("intro")
+                .name("Intro")
+                .type("Text")
+                .localized(true)
+                .validations([{ size: { max: 280 } }]);
+
+            guestbook
+                .createField("limit")
+                .name("Limit")
+                .type("Integer")
+                .validations([{ range: { min: 1, max: 100 } }]);
+
+            guestbook.changeFieldControl("limit", "builtin", "numberEditor", {
+                helpText: "How many published sightings to show. Defaults to 24.",
+            });
+        },
+    },
+});

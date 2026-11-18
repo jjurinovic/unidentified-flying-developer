@@ -4,6 +4,7 @@ import {
     FeaturedProjects,
     type FeaturedProjectsProps,
 } from "../featured-projects/FeaturedProjects";
+import { Guestbook, type GuestbookProps } from "../guestbook/Guestbook";
 import { Hero, type HeroProps } from "../hero/Hero";
 import { Stats, type StatsProps } from "../stats/Stats";
 import { TextBlock, type TextBlockProps } from "../text-block/TextBlock";
@@ -16,6 +17,7 @@ export type PageBlock =
     | ({ type: "featuredProjects"; id: string } & FeaturedProjectsProps)
     | ({ type: "callToAction"; id: string } & CallToActionProps)
     | ({ type: "timeline"; id: string } & TimelineProps)
+    | ({ type: "guestbook"; id: string } & GuestbookProps)
     | ({ type: "articleList"; id: string } & ArticleListProps);
 
 export interface PageViewProps {
@@ -41,6 +43,8 @@ export const PageView = ({ title, hero, blocks }: PageViewProps) => (
                         return <CallToAction key={block.id} {...block} />;
                     case "timeline":
                         return <Timeline key={block.id} {...block} />;
+                    case "guestbook":
+                        return <Guestbook key={block.id} {...block} />;
                     case "articleList":
                         return <ArticleList key={block.id} {...block} />;
                 }

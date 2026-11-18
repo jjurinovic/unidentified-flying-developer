@@ -25,4 +25,7 @@ export const contentfulConfig = {
     get revalidateSecret() {
         return required("CONTENTFUL_REVALIDATE_SECRET");
     },
+    get managementToken() {
+        return required("CONTENTFUL_MANAGEMENT_TOKEN");
+    },
 };

@@ -13,6 +13,7 @@ export type BlockReference =
     | { type: "featuredProjects"; id: string }
     | { type: "callToAction"; id: string }
     | { type: "timeline"; id: string }
+    | { type: "guestbook"; id: string }
     | { type: "articleList"; id: string; settings: ArticleListSettings };
 
 export interface PageEntry {
@@ -40,6 +41,8 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
                 return [{ type: "callToAction", id: block.sys.id }];
             case "Timeline":
                 return [{ type: "timeline", id: block.sys.id }];
+            case "Guestbook":
+                return [{ type: "guestbook", id: block.sys.id }];
             case "ArticleList":
                 return [
                     {

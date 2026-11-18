@@ -127,5 +127,27 @@ export const getPageMigration = (): ComponentMigration => ({
                     ],
                 });
         },
+        7: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [
+                        {
+                            linkContentType: [
+                                "textBlock",
+                                "articleList",
+                                "stats",
+                                "featuredProjects",
+                                "callToAction",
+                                "timeline",
+                                "guestbook",
+                            ],
+                        },
+                    ],
+                });
+        },
     },
 });
