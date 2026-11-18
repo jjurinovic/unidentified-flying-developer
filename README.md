@@ -148,6 +148,8 @@ For autocomplete and validation inside `graphql(...)` in VS Code, select the wor
 
 Data functions use `"use cache"` with `cacheLife("max")` and are tagged with the id of every Contentful entry and asset in the response (`contentful:entry:<id>`), plus the content type of the query (`contentful:type:<id>`). Publishing anything in Contentful revalidates exactly the pages that use it.
 
+In `next dev` the `max` profile is redefined in `next.config.ts` to `revalidate: 0`, so every request reads fresh content from Contentful without a revalidation webhook. Production keeps the built-in `max` profile.
+
 Set up a webhook in Contentful (Settings → Webhooks):
 
 | Setting  | Value                                                                |
