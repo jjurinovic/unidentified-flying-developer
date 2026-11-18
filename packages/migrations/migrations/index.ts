@@ -3,8 +3,10 @@ import { getArticleListMigration } from "./articleList.ts";
 import { getArticleMigration } from "./article.ts";
 import { getAuthorMigration } from "./author.ts";
 import { getCategoryMigration } from "./category.ts";
+import { getFeaturedProjectsMigration } from "./featuredProjects.ts";
 import { getHeroMigration } from "./hero.ts";
 import { getPageMigration } from "./page.ts";
+import { getProjectMigration } from "./project.ts";
 import { getSeoMigration } from "./seo.ts";
 import { getTextBlockMigration } from "./textBlock.ts";
 import { getSiteSettingsMigration } from "./siteSettings.ts";
@@ -22,6 +24,8 @@ export const migrations: ComponentMigration[] = [
     getArticleListMigration(),
     getStatMigration(),
     getStatsMigration(),
+    getProjectMigration(),
+    getFeaturedProjectsMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),

@@ -67,5 +67,24 @@ export const getPageMigration = (): ComponentMigration => ({
                     validations: [{ linkContentType: ["textBlock", "articleList", "stats"] }],
                 });
         },
+        4: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [
+                        {
+                            linkContentType: [
+                                "textBlock",
+                                "articleList",
+                                "stats",
+                                "featuredProjects",
+                            ],
+                        },
+                    ],
+                });
+        },
     },
 });

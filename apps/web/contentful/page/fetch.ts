@@ -1,6 +1,7 @@
 import type { PageBlock, PageViewProps } from "@ufd/ui/page-view/PageView";
 import { cacheLife, cacheTag } from "next/cache";
 import { getArticleList } from "../article-list/fetch";
+import { getFeaturedProjects } from "../featured-projects/fetch";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
@@ -45,6 +46,12 @@ const resolveBlock = async (block: BlockReference): Promise<PageBlock> => {
             return { type: "textBlock", id: block.id, ...(await getTextBlock(block.id)) };
         case "stats":
             return { type: "stats", id: block.id, ...(await getStats(block.id)) };
+        case "featuredProjects":
+            return {
+                type: "featuredProjects",
+                id: block.id,
+                ...(await getFeaturedProjects(block.id)),
+            };
         case "articleList":
             return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
     }
