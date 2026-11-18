@@ -55,9 +55,7 @@ export const Image = ({ image, sizes, fill, preload, className }: ImageProps) =>
             sizes={sizes}
             preload={preload}
             className={className}
-            style={
-                focalPoint ? { objectPosition: `${focalPoint.x}% ${focalPoint.y}%` } : undefined
-            }
+            style={focalPoint ? { objectPosition: `${focalPoint.x}% ${focalPoint.y}%` } : undefined}
         />
     );
 };

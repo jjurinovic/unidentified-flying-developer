@@ -37,7 +37,8 @@ export const OnScroll: Story = {
                 <Story />
                 {Array.from({ length: 40 }, (_, index) => (
                     <p key={index}>
-                        Scroll down to fade in the backdrop behind the header. Sighting #{index + 1}.
+                        Scroll down to fade in the backdrop behind the header. Sighting #{index + 1}
+                        .
                     </p>
                 ))}
             </div>
