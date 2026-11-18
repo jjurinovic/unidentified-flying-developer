@@ -1,0 +1,22 @@
+@use "../../styles" as *;
+
+.articleList {
+    padding-block: $space-4;
+}
+
+.title {
+    margin: 0 0 $space-4;
+}
+
+.grid {
+    display: grid;
+    gap: $space-4;
+
+    @include up(md) {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+.empty {
+    color: $color-muted;
+}

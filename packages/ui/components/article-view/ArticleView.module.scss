@@ -1,0 +1,46 @@
+@use "../../styles" as *;
+
+.article {
+    @include content;
+
+    padding-block: calc(#{$header-offset} + #{$space-5}) $space-5;
+}
+
+.header {
+    display: grid;
+    gap: $space-3;
+    max-width: $text-width;
+    margin-bottom: $space-4;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-sm;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-display;
+    line-height: $line-height-tight;
+}
+
+.teaser {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-lg;
+}
+
+.cover {
+    width: 100%;
+    height: auto;
+    margin-bottom: $space-4;
+    border-radius: $radius-md;
+}
+
+.body {
+    max-width: $text-width;
+}

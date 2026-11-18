@@ -1,0 +1,21 @@
+.frame {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    container-type: size;
+}
+
+.focalImage {
+    --rendered-width: max(100cqw, 100cqh * var(--image-ratio));
+    --rendered-height: max(100cqh, 100cqw / var(--image-ratio));
+
+    object-fit: cover;
+    object-position:
+        clamp(100cqw - var(--rendered-width), 50cqw - var(--focal-x) * var(--rendered-width), 0px)
+        clamp(
+            100cqh - var(--rendered-height),
+            50cqh - var(--focal-y) * var(--rendered-height),
+            0px
+        );
+}

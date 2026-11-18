@@ -1,0 +1,33 @@
+@use "../../styles" as *;
+
+.notFound {
+    @include content;
+
+    display: grid;
+    gap: $space-3;
+    justify-items: start;
+    padding-block: calc(#{$header-offset} + #{$space-5}) $space-5;
+}
+
+.code {
+    margin: 0;
+    color: $color-accent;
+    font-family: $font-family-mono;
+    font-size: $font-size-xl;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-display;
+    line-height: $line-height-tight;
+}
+
+.text {
+    max-width: 520px;
+    margin: 0;
+    color: $color-muted;
+}
+
+.link {
+    color: $color-accent;
+}

@@ -1,0 +1,6 @@
+@use "../../styles" as *;
+
+.textBlock {
+    max-width: $text-width;
+    padding-block: $space-4;
+}

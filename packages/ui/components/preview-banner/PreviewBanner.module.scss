@@ -1,0 +1,19 @@
+@use "../../styles" as *;
+
+.banner {
+    @include liquid-glass;
+
+    position: fixed;
+    bottom: $space-3;
+    left: 50%;
+    z-index: 30;
+    display: flex;
+    gap: $space-3;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 2 * #{$space-3});
+    padding: $space-2 $space-2 $space-2 $space-4;
+    border-radius: $radius-full;
+    font-size: $font-size-sm;
+    transform: translateX(-50%);
+}

@@ -77,10 +77,10 @@ packages/ui/
     styles/
         _breakpoints.scss     $breakpoints map, up(), down(), between()
         _colors.scss
-        _spacing.scss         spacing scale, content and page widths
+        _spacing.scss         spacing scale, content and text widths, gutter
         _radii.scss
         _typography.scss      font families, sizes, weights, line heights
-        _mixins.scss          focus-ring, reset-list, visually-hidden, transitions
+        _mixins.scss          content(), focus-ring, reset-list, visually-hidden
         _index.scss           forwards all of the above
     utils/
     .storybook/               Storybook config, fixtures and sample images

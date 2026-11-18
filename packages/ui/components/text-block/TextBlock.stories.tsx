@@ -1,0 +1,14 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { richTextContent } from "../../.storybook/fixtures";
+import { TextBlock } from "./TextBlock";
+
+const meta = {
+    title: "Blocks/TextBlock",
+    component: TextBlock,
+    args: { content: richTextContent },
+} satisfies Meta<typeof TextBlock>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
