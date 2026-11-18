@@ -10,6 +10,8 @@ import { getPageMigration } from "./page.ts";
 import { getProjectMigration } from "./project.ts";
 import { getSeoMigration } from "./seo.ts";
 import { getTextBlockMigration } from "./textBlock.ts";
+import { getTimelineMigration } from "./timeline.ts";
+import { getTimelineEntryMigration } from "./timelineEntry.ts";
 import { getSiteSettingsMigration } from "./siteSettings.ts";
 import { getStatMigration } from "./stat.ts";
 import { getStatsMigration } from "./stats.ts";
@@ -28,6 +30,8 @@ export const migrations: ComponentMigration[] = [
     getProjectMigration(),
     getFeaturedProjectsMigration(),
     getCallToActionMigration(),
+    getTimelineEntryMigration(),
+    getTimelineMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),

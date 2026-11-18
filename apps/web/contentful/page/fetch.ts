@@ -8,6 +8,7 @@ import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
 import { getStats } from "../stats/fetch";
 import { getTextBlock } from "../text-block/fetch";
+import { getTimeline } from "../timeline/fetch";
 import { normalizePage, normalizePageSlugs, type BlockReference } from "./normalize";
 import { PageQuery, PageSlugsQuery } from "./query";
 
@@ -59,6 +60,8 @@ const resolveBlock = async (block: BlockReference): Promise<PageBlock | null> =>
             const callToAction = await getCallToAction(block.id);
             return callToAction && { type: "callToAction", id: block.id, ...callToAction };
         }
+        case "timeline":
+            return { type: "timeline", id: block.id, ...(await getTimeline(block.id)) };
         case "articleList":
             return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
     }

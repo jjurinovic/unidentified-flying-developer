@@ -7,6 +7,7 @@ import {
 import { Hero, type HeroProps } from "../hero/Hero";
 import { Stats, type StatsProps } from "../stats/Stats";
 import { TextBlock, type TextBlockProps } from "../text-block/TextBlock";
+import { Timeline, type TimelineProps } from "../timeline/Timeline";
 import styles from "./PageView.module.scss";
 
 export type PageBlock =
@@ -14,6 +15,7 @@ export type PageBlock =
     | ({ type: "stats"; id: string } & StatsProps)
     | ({ type: "featuredProjects"; id: string } & FeaturedProjectsProps)
     | ({ type: "callToAction"; id: string } & CallToActionProps)
+    | ({ type: "timeline"; id: string } & TimelineProps)
     | ({ type: "articleList"; id: string } & ArticleListProps);
 
 export interface PageViewProps {
@@ -37,6 +39,8 @@ export const PageView = ({ title, hero, blocks }: PageViewProps) => (
                         return <FeaturedProjects key={block.id} {...block} />;
                     case "callToAction":
                         return <CallToAction key={block.id} {...block} />;
+                    case "timeline":
+                        return <Timeline key={block.id} {...block} />;
                     case "articleList":
                         return <ArticleList key={block.id} {...block} />;
                 }

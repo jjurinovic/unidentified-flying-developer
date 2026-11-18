@@ -1728,7 +1728,7 @@ input PageBlocksFilter {
   sys: SysFilter
 }
 
-union PageBlocksItem = ArticleList | CallToAction | FeaturedProjects | Stats | TextBlock
+union PageBlocksItem = ArticleList | CallToAction | FeaturedProjects | Stats | TextBlock | Timeline
 
 type PageCollection {
   items: [Page]!
@@ -2085,6 +2085,12 @@ type Query {
   textBlock(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): TextBlock
   textBlockCollection(limit: Int = 100, locale: String, order: [TextBlockOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TextBlockFilter): TextBlockCollection
   textBlockCursorCollection(limit: Int = 100, locale: String, order: [TextBlockOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TextBlockFilter): TextBlockCursorCollection
+  timeline(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Timeline
+  timelineCollection(limit: Int = 100, locale: String, order: [TimelineOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TimelineFilter): TimelineCollection
+  timelineCursorCollection(limit: Int = 100, locale: String, order: [TimelineOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TimelineFilter): TimelineCursorCollection
+  timelineEntry(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): TimelineEntry
+  timelineEntryCollection(limit: Int = 100, locale: String, order: [TimelineEntryOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntryCollection
+  timelineEntryCursorCollection(limit: Int = 100, locale: String, order: [TimelineEntryOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntryCursorCollection
 }
 
 interface ResourceLink {
@@ -2840,12 +2846,277 @@ enum TextBlockOrder {
   sys_publishedVersion_DESC
 }
 
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/timeline)
+"""
+type Timeline implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  entriesCollection(limit: Int = 100, locale: String, order: [TimelineEntriesCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntriesCollection
+  entriesCursorCollection(limit: Int = 100, locale: String, order: [TimelineEntriesCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntriesCursorCollection
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): TimelineLinkingCollections
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type TimelineCollection {
+  items: [Timeline]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type TimelineCursorCollection {
+  items: [Timeline]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+type TimelineEntriesCollection {
+  items: [TimelineEntry]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+enum TimelineEntriesCollectionOrder {
+  period_ASC
+  period_DESC
+  place_ASC
+  place_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+type TimelineEntriesCursorCollection {
+  items: [TimelineEntry]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+enum TimelineEntriesCursorCollectionOrder {
+  period_ASC
+  period_DESC
+  place_ASC
+  place_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/timelineEntry)
+"""
+type TimelineEntry implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  description(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): TimelineEntryLinkingCollections
+  period(locale: String, useFallbackLocale: Boolean): String
+  place(locale: String, useFallbackLocale: Boolean): String
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type TimelineEntryCollection {
+  items: [TimelineEntry]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type TimelineEntryCursorCollection {
+  items: [TimelineEntry]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input TimelineEntryFilter {
+  AND: [TimelineEntryFilter]
+  OR: [TimelineEntryFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  description: String
+  description_contains: String
+  description_exists: Boolean
+  description_in: [String]
+  description_not: String
+  description_not_contains: String
+  description_not_in: [String]
+  period: String
+  period_contains: String
+  period_exists: Boolean
+  period_in: [String]
+  period_not: String
+  period_not_contains: String
+  period_not_in: [String]
+  place: String
+  place_contains: String
+  place_exists: Boolean
+  place_in: [String]
+  place_not: String
+  place_not_contains: String
+  place_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type TimelineEntryLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  timelineCollection(limit: Int = 100, locale: String, order: [TimelineEntryLinkingCollectionsTimelineCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): TimelineCollection
+  timelineCursorCollection(limit: Int = 100, locale: String, order: [TimelineEntryLinkingCollectionsTimelineCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): TimelineCursorCollection
+}
+
+enum TimelineEntryLinkingCollectionsTimelineCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum TimelineEntryLinkingCollectionsTimelineCursorCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum TimelineEntryOrder {
+  period_ASC
+  period_DESC
+  place_ASC
+  place_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+input TimelineFilter {
+  AND: [TimelineFilter]
+  OR: [TimelineFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  entries: cfTimelineEntryNestedFilter
+  entriesCollection_exists: Boolean
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
 input TimelineFilterInput {
   """Preview content starting from a given release date"""
   release_lte: String
 
   """Preview content starting from a given timestamp"""
   timestamp_lte: DateTime
+}
+
+type TimelineLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  pageCollection(limit: Int = 100, locale: String, order: [TimelineLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
+  pageCursorCollection(limit: Int = 100, locale: String, order: [TimelineLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
+}
+
+enum TimelineLinkingCollectionsPageCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum TimelineLinkingCollectionsPageCursorCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum TimelineOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
 }
 
 interface _Node {
@@ -3056,6 +3327,41 @@ input cfStatNestedFilter {
   value_not: String
   value_not_contains: String
   value_not_in: [String]
+}
+
+input cfTimelineEntryNestedFilter {
+  AND: [cfTimelineEntryNestedFilter]
+  OR: [cfTimelineEntryNestedFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  description: String
+  description_contains: String
+  description_exists: Boolean
+  description_in: [String]
+  description_not: String
+  description_not_contains: String
+  description_not_in: [String]
+  period: String
+  period_contains: String
+  period_exists: Boolean
+  period_in: [String]
+  period_not: String
+  period_not_contains: String
+  period_not_in: [String]
+  place: String
+  place_contains: String
+  place_exists: Boolean
+  place_in: [String]
+  place_not: String
+  place_not_contains: String
+  place_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
 }
 
 input cfblocksMultiTypeNestedFilter {
