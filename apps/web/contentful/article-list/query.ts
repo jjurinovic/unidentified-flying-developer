@@ -8,6 +8,7 @@ export const ArticleListFragment = graphql(`
         }
         title
         limit
+        showCategoryFilter
         category {
             sys {
                 id
@@ -26,6 +27,13 @@ export const ArticleCardFragment = graphql(
             slug
             teaser
             publishedAt
+            category {
+                sys {
+                    id
+                }
+                name
+                slug
+            }
             cover {
                 ...FocalImage
             }

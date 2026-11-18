@@ -233,6 +233,7 @@ type ArticleList implements Entry & _Node {
   internalName(locale: String, useFallbackLocale: Boolean): String
   limit(locale: String, useFallbackLocale: Boolean): Int
   linkedFrom(allowedLocales: [String]): ArticleListLinkingCollections
+  showCategoryFilter(locale: String, useFallbackLocale: Boolean): Boolean
   sys: Sys!
   title(locale: String, useFallbackLocale: Boolean): String
 }
@@ -272,6 +273,9 @@ input ArticleListFilter {
   limit_lte: Int
   limit_not: Int
   limit_not_in: [Int]
+  showCategoryFilter: Boolean
+  showCategoryFilter_exists: Boolean
+  showCategoryFilter_not: Boolean
   sys: SysFilter
   title: String
   title_contains: String
@@ -324,6 +328,8 @@ enum ArticleListOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  showCategoryFilter_ASC
+  showCategoryFilter_DESC
   sys_firstPublishedAt_ASC
   sys_firstPublishedAt_DESC
   sys_id_ASC
@@ -818,6 +824,8 @@ enum CategoryLinkingCollectionsArticleListCollectionOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  showCategoryFilter_ASC
+  showCategoryFilter_DESC
   sys_firstPublishedAt_ASC
   sys_firstPublishedAt_DESC
   sys_id_ASC
@@ -835,6 +843,8 @@ enum CategoryLinkingCollectionsArticleListCursorCollectionOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  showCategoryFilter_ASC
+  showCategoryFilter_DESC
   sys_firstPublishedAt_ASC
   sys_firstPublishedAt_DESC
   sys_id_ASC

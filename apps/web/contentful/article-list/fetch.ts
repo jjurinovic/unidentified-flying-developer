@@ -1,3 +1,4 @@
+import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
 import type { ArticleListProps } from "@ufd/ui/article-list/ArticleList";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
@@ -11,7 +12,7 @@ const DEFAULT_LIMIT = 100;
 export const getArticleCards = async ({
     limit,
     categoryId,
-}: Omit<ArticleListSettings, "title">) => {
+}: Pick<ArticleListSettings, "limit" | "categoryId">) => {
     "use cache";
     cacheLife("max");
 
@@ -25,7 +26,24 @@ export const getArticleCards = async ({
     return normalizeArticleCards(data);
 };
 
-export const getArticleList = async (settings: ArticleListSettings): Promise<ArticleListProps> => ({
-    title: settings.title,
-    articles: await getArticleCards({ limit: settings.limit, categoryId: settings.categoryId }),
-});
+const categoriesIn = (articles: ArticleCardProps[]) => [
+    ...new Map(
+        articles.flatMap((article) =>
+            article.category ? [[article.category.slug, article.category] as const] : [],
+        ),
+    ).values(),
+];
+
+export const getArticleList = async (settings: ArticleListSettings): Promise<ArticleListProps> => {
+    const articles = await getArticleCards({
+        limit: settings.limit,
+        categoryId: settings.categoryId,
+    });
+    const showFilter = settings.showCategoryFilter && !settings.categoryId;
+
+    return {
+        title: settings.title,
+        articles,
+        filters: showFilter ? categoriesIn(articles) : undefined,
+    };
+};

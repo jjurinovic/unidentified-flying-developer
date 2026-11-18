@@ -38,5 +38,17 @@ export const getArticleListMigration = (): ComponentMigration => ({
                 helpText: "Leave empty to show articles from all categories.",
             });
         },
+        2: (migration) => {
+            const articleList = migration.editContentType("articleList");
+
+            articleList
+                .createField("showCategoryFilter")
+                .name("Show category filter")
+                .type("Boolean");
+
+            articleList.changeFieldControl("showCategoryFilter", "builtin", "boolean", {
+                helpText: "Shows category chips above the list. Ignored when a category is set.",
+            });
+        },
     },
 });

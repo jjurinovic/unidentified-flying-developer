@@ -76,6 +76,11 @@ export const richTextContent: RichTextNode[] = [
     },
 ];
 
+export const categoryFilters = [
+    { name: "Field notes", slug: "field-notes" },
+    { name: "Close encounters", slug: "close-encounters" },
+];
+
 export const articleCards = [
     {
         title: "Crop circles in the backlog",
@@ -83,12 +88,14 @@ export const articleCards = [
         teaser: "Mysterious patterns appeared in Jira overnight. Nobody admits to creating them.",
         publishedAt: "2026-10-31T00:00:00.000Z",
         image: ufoImage,
+        category: categoryFilters[0],
     },
     {
         title: "Abducted by a race condition",
         href: "/blog/race-condition",
         teaser: "It only happened on Fridays, and only when nobody was looking.",
         publishedAt: "2026-09-13T00:00:00.000Z",
+        category: categoryFilters[1],
     },
     {
         title: "Close encounters of the merge kind",
@@ -96,5 +103,6 @@ export const articleCards = [
         teaser: "A field guide to surviving conflicts that came from another branch.",
         publishedAt: "2026-08-02T00:00:00.000Z",
         image: ufoImage,
+        category: categoryFilters[0],
     },
 ];

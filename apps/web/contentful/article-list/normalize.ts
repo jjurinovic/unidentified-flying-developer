@@ -8,6 +8,7 @@ export interface ArticleListSettings {
     title?: string;
     limit?: number;
     categoryId?: string;
+    showCategoryFilter: boolean;
 }
 
 export const normalizeArticleListSettings = (
@@ -18,6 +19,7 @@ export const normalizeArticleListSettings = (
         title: block.title ?? undefined,
         limit: block.limit ?? undefined,
         categoryId: block.category?.sys.id,
+        showCategoryFilter: Boolean(block.showCategoryFilter),
     };
 };
 
@@ -35,6 +37,10 @@ export const normalizeArticleCards = (data: ResultOf<typeof ArticlesQuery>): Art
                 teaser: article.teaser ?? undefined,
                 publishedAt: article.publishedAt ?? undefined,
                 image: normalizeFocalImage(article.cover),
+                category:
+                    article.category?.name && article.category.slug
+                        ? { name: article.category.name, slug: article.category.slug }
+                        : undefined,
             },
         ];
     });

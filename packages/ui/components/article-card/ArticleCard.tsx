@@ -9,18 +9,31 @@ export interface ArticleCardProps {
     teaser?: string;
     publishedAt?: string;
     image?: ImageData;
+    category?: { name: string; slug: string };
 }
 
-export const ArticleCard = ({ title, href, teaser, publishedAt, image }: ArticleCardProps) => (
+export const ArticleCard = ({
+    title,
+    href,
+    teaser,
+    publishedAt,
+    image,
+    category,
+}: ArticleCardProps) => (
     <article className={styles.card}>
         {image && (
             <Image image={image} sizes="(min-width: 768px) 33vw, 100vw" className={styles.image} />
         )}
         <div className={styles.body}>
-            {publishedAt && (
-                <time dateTime={publishedAt} className={styles.date}>
-                    {formatDate(publishedAt)}
-                </time>
+            {(category || publishedAt) && (
+                <p className={styles.meta}>
+                    {category && <span className={styles.category}>{category.name}</span>}
+                    {publishedAt && (
+                        <time dateTime={publishedAt} className={styles.date}>
+                            {formatDate(publishedAt)}
+                        </time>
+                    )}
+                </p>
             )}
             <h3 className={styles.title}>
                 <Link href={href} className={styles.link}>
