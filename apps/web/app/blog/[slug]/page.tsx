@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getArticle, getArticleSlugs } from "@/contentful/article/fetch";
 import { slugParams } from "@/lib/static-params";
 
+export const instant = false;
+
 export const generateStaticParams = async () => slugParams(await getArticleSlugs());
 
 export const generateMetadata = async ({

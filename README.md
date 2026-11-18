@@ -148,7 +148,9 @@ For autocomplete and validation inside `graphql(...)` in VS Code, select the wor
 
 Data functions use `"use cache"` with `cacheLife("max")` and are tagged with the id of every Contentful entry and asset in the response (`contentful:entry:<id>`), plus the content type of the query (`contentful:type:<id>`). Publishing anything in Contentful revalidates exactly the pages that use it.
 
-In `next dev` the `max` profile is redefined in `next.config.ts` to `revalidate: 0`, so every request reads fresh content from Contentful without a revalidation webhook. Production keeps the built-in `max` profile.
+In `next dev` the `max` profile is redefined in `next.config.ts` to revalidate after one second, so published changes show up on the second reload without a revalidation webhook. It is not `revalidate: 0`, because that turns cached data into uncached data and the dev server then reports the layout as blocking prerendering. Production keeps the built-in `max` profile.
+
+The content routes (`[[...slug]]` and `blog/[slug]`) export `instant = false`. Reading `params` inside `<Suspense>` would make navigation between pages instant, but a missing slug would then stream a not-found page with status 200. The data is cached, so waiting for it is fast, and missing pages keep a real 404.
 
 Set up a webhook in Contentful (Settings → Webhooks):
 

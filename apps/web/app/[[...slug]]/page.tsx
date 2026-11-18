@@ -6,6 +6,8 @@ import { HOME_SLUG, pageSegments, pageSlugFromSegments } from "@/lib/routes";
 
 type Props = PageProps<"/[[...slug]]">;
 
+export const instant = false;
+
 export const generateStaticParams = async () => {
     const slugs = new Set([HOME_SLUG, ...(await getPageSlugs())]);
     return [...slugs].map((slug) => ({ slug: pageSegments(slug) }));

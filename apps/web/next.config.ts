@@ -4,7 +4,7 @@ const isDevelopment = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
     cacheComponents: true,
-    cacheLife: isDevelopment ? { max: { stale: 0, revalidate: 0, expire: 1 } } : undefined,
+    cacheLife: isDevelopment ? { max: { stale: 30, revalidate: 1, expire: 300 } } : undefined,
     partialPrefetching: true,
     images: {
         loader: "custom",
