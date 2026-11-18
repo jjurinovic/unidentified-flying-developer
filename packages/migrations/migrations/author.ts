@@ -1,5 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { imageValidations } from "./shared.ts";
+import { imageValidations, focalImageValidations, moveAssetToFocalImage } from "./shared.ts";
 
 export const getAuthorMigration = (): ComponentMigration => ({
     component: "author",
@@ -20,6 +20,30 @@ export const getAuthorMigration = (): ComponentMigration => ({
                 .validations(imageValidations);
 
             author.createField("bio").name("Bio").type("Text").localized(true);
+        },
+        2: {
+            migrate: (migration) => {
+                const author = migration.editContentType("author");
+
+                author
+                    .createField("photo")
+                    .name("Photo")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations(focalImageValidations);
+
+                author.moveField("photo").afterField("avatar");
+            },
+
+            content: (client) =>
+                moveAssetToFocalImage(client, {
+                    contentType: "author",
+                    from: "avatar",
+                    to: "photo",
+                }),
+        },
+        3: (migration) => {
+            migration.editContentType("author").deleteField("avatar");
         },
     },
 });

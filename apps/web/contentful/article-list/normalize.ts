@@ -1,6 +1,6 @@
 import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
 import { readFragment, type FragmentOf, type ResultOf } from "../graphql";
-import { normalizeImage } from "../shared/image";
+import { normalizeFocalImage } from "../shared/image";
 import { articlePath } from "@/lib/routes";
 import { ArticleCardFragment, ArticleListFragment, type ArticlesQuery } from "./query";
 
@@ -34,7 +34,7 @@ export const normalizeArticleCards = (data: ResultOf<typeof ArticlesQuery>): Art
                 href: articlePath(article.slug),
                 teaser: article.teaser ?? undefined,
                 publishedAt: article.publishedAt ?? undefined,
-                image: normalizeImage(article.coverImage),
+                image: normalizeFocalImage(article.cover),
             },
         ];
     });

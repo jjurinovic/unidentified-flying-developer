@@ -1,5 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { imageValidations } from "./shared.ts";
+import { imageValidations, focalImageValidations, moveAssetToFocalImage } from "./shared.ts";
 
 export const getHeroMigration = (): ComponentMigration => ({
     component: "hero",
@@ -37,6 +37,32 @@ export const getHeroMigration = (): ComponentMigration => ({
             hero.changeFieldControl("ctaTarget", "builtin", "entryLinkEditor", {
                 helpText: "The button is shown only when both label and target are set.",
             });
+        },
+        2: {
+            migrate: (migration) => {
+                const hero = migration.editContentType("hero");
+
+                hero.createField("backgroundImage")
+                    .name("Background image")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations(focalImageValidations);
+
+                hero.moveField("backgroundImage").afterField("image");
+                hero.changeFieldControl("backgroundImage", "builtin", "entryLinkEditor", {
+                    helpText: "The important part of the image stays visible on every screen size.",
+                });
+            },
+
+            content: (client) =>
+                moveAssetToFocalImage(client, {
+                    contentType: "hero",
+                    from: "image",
+                    to: "backgroundImage",
+                }),
+        },
+        3: (migration) => {
+            migration.editContentType("hero").deleteField("image");
         },
     },
 });

@@ -1,5 +1,5 @@
 import { graphql } from "../graphql";
-import { ImageFragment } from "../shared/image";
+import { FocalImageFragment } from "../shared/image";
 
 export const ArticleListFragment = graphql(`
     fragment ArticleList on ArticleList {
@@ -26,12 +26,12 @@ export const ArticleCardFragment = graphql(
             slug
             teaser
             publishedAt
-            coverImage {
-                ...Image
+            cover {
+                ...FocalImage
             }
         }
     `,
-    [ImageFragment],
+    [FocalImageFragment],
 );
 
 export const ArticlesQuery = graphql(

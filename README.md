@@ -180,6 +180,8 @@ npm run migrate                        # runs pending steps, asks before each sc
 npm run migrate -- --yes               # same, without confirmation (CI)
 ```
 
+Cropped images (hero background, article cover, author photo, share image) link to an `imageWithFocalPoint` entry instead of an asset. That content type is created by the Image Focal Point app, not by a migration, so install the app in a new environment before running migrations. The focal point is stored in pixels and becomes `object-position` on the site and the `f` focus area of the share image.
+
 Each content type has its own file that returns its id and numbered steps:
 
 ```ts

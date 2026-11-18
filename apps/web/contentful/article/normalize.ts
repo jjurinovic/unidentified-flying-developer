@@ -2,7 +2,7 @@ import type { ArticleViewProps } from "@ufd/ui/article-view/ArticleView";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";
-import { normalizeImage } from "../shared/image";
+import { normalizeFocalImage } from "../shared/image";
 import { normalizeRichText } from "../shared/rich-text";
 import type { ArticleQuery, ArticleSlugsQuery } from "./query";
 
@@ -24,7 +24,7 @@ export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article |
             publishedAt: article.publishedAt ?? undefined,
             author: article.author?.name ?? undefined,
             category: article.category?.name ?? undefined,
-            coverImage: normalizeImage(article.coverImage),
+            coverImage: normalizeFocalImage(article.cover),
             content: normalizeRichText(article.body),
         },
         metadata: normalizeSeo(article.seo, {

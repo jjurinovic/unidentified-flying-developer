@@ -1,5 +1,11 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { imageValidations, kebabCaseSlugPattern, richTextValidations } from "./shared.ts";
+import {
+    imageValidations,
+    kebabCaseSlugPattern,
+    richTextValidations,
+    focalImageValidations,
+    moveAssetToFocalImage,
+} from "./shared.ts";
 
 export const getArticleMigration = (): ComponentMigration => ({
     component: "article",
@@ -74,6 +80,30 @@ export const getArticleMigration = (): ComponentMigration => ({
             article.changeFieldControl("teaser", "builtin", "multipleLine", {
                 helpText: "Shown in article lists.",
             });
+        },
+        2: {
+            migrate: (migration) => {
+                const article = migration.editContentType("article");
+
+                article
+                    .createField("cover")
+                    .name("Cover image")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations(focalImageValidations);
+
+                article.moveField("cover").afterField("coverImage");
+            },
+
+            content: (client) =>
+                moveAssetToFocalImage(client, {
+                    contentType: "article",
+                    from: "coverImage",
+                    to: "cover",
+                }),
+        },
+        3: (migration) => {
+            migration.editContentType("article").deleteField("coverImage");
         },
     },
 });

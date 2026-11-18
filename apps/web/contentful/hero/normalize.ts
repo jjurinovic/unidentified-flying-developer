@@ -1,6 +1,6 @@
 import type { HeroProps } from "@ufd/ui/hero/Hero";
 import { readFragment, type FragmentOf } from "../graphql";
-import { normalizeImage } from "../shared/image";
+import { normalizeFocalImage } from "../shared/image";
 import { normalizeHref } from "../shared/link";
 import { HeroFragment } from "./query";
 
@@ -17,7 +17,7 @@ export const normalizeHero = (
     return {
         headline: hero.headline,
         subline: hero.subline ?? undefined,
-        image: normalizeImage(hero.image),
+        image: normalizeFocalImage(hero.backgroundImage),
         cta: hero.ctaLabel && ctaHref ? { label: hero.ctaLabel, href: ctaHref } : undefined,
     };
 };

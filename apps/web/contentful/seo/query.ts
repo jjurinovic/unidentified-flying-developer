@@ -1,5 +1,5 @@
 import { graphql } from "../graphql";
-import { ImageFragment } from "../shared/image";
+import { FocalImageFragment } from "../shared/image";
 
 export const SeoFragment = graphql(
     `
@@ -10,10 +10,10 @@ export const SeoFragment = graphql(
             title
             description
             noIndex
-            image {
-                ...Image
+            shareImage {
+                ...FocalImage
             }
         }
     `,
-    [ImageFragment],
+    [FocalImageFragment],
 );

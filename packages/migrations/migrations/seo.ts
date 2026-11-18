@@ -1,4 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
+import { focalImageValidations, moveAssetToFocalImage } from "./shared.ts";
 
 export const getSeoMigration = (): ComponentMigration => ({
     component: "seo",
@@ -41,6 +42,32 @@ export const getSeoMigration = (): ComponentMigration => ({
             seo.changeFieldControl("image", "builtin", "assetLinkEditor", {
                 helpText: "Shown when the link is shared. 1200 × 630 px works best.",
             });
+        },
+        2: {
+            migrate: (migration) => {
+                const seo = migration.editContentType("seo");
+
+                seo.createField("shareImage")
+                    .name("Share image")
+                    .type("Link")
+                    .linkType("Entry")
+                    .validations(focalImageValidations);
+
+                seo.moveField("shareImage").afterField("image");
+                seo.changeFieldControl("shareImage", "builtin", "entryLinkEditor", {
+                    helpText: "Shown when the link is shared. 1200 × 630 px works best.",
+                });
+            },
+
+            content: (client) =>
+                moveAssetToFocalImage(client, {
+                    contentType: "seo",
+                    from: "image",
+                    to: "shareImage",
+                }),
+        },
+        3: (migration) => {
+            migration.editContentType("seo").deleteField("image");
         },
     },
 });

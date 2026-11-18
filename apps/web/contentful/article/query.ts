@@ -1,6 +1,6 @@
 import { graphql } from "../graphql";
 import { SeoFragment } from "../seo/query";
-import { ImageFragment } from "../shared/image";
+import { FocalImageFragment, ImageFragment } from "../shared/image";
 import { LinkTargetFragment } from "../shared/link";
 
 export const ArticleQuery = graphql(
@@ -14,8 +14,8 @@ export const ArticleQuery = graphql(
                     title
                     teaser
                     publishedAt
-                    coverImage {
-                        ...Image
+                    cover {
+                        ...FocalImage
                     }
                     author {
                         sys {
@@ -51,7 +51,7 @@ export const ArticleQuery = graphql(
             }
         }
     `,
-    [ImageFragment, LinkTargetFragment, SeoFragment],
+    [FocalImageFragment, ImageFragment, LinkTargetFragment, SeoFragment],
 );
 
 export const ArticleSlugsQuery = graphql(`
