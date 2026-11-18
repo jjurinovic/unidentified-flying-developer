@@ -1,5 +1,5 @@
-import type { SiteFooterProps } from "@ufd/ui/site-footer/SiteFooter";
-import type { SiteHeaderProps } from "@ufd/ui/site-header/SiteHeader";
+import type { FooterProps } from "@ufd/ui/footer/Footer";
+import type { HeaderProps } from "@ufd/ui/header/Header";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";
@@ -7,8 +7,8 @@ import { pagePath } from "@/lib/routes";
 import type { SiteSettingsQuery } from "./query";
 
 export interface SiteSettings {
-    header: SiteHeaderProps;
-    footer: SiteFooterProps;
+    header: HeaderProps;
+    footer: FooterProps;
     metadata: Metadata;
 }
 

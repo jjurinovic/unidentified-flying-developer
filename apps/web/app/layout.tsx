@@ -1,7 +1,6 @@
-import { Container } from "@ufd/ui/container/Container";
 import { PreviewBanner } from "@ufd/ui/preview-banner/PreviewBanner";
-import { SiteFooter } from "@ufd/ui/site-footer/SiteFooter";
-import { SiteHeader } from "@ufd/ui/site-header/SiteHeader";
+import { Footer } from "@ufd/ui/footer/Footer";
+import { Header } from "@ufd/ui/header/Header";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { isPreview } from "@/contentful/shared/preview";
@@ -26,11 +25,9 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
                 <Suspense>
                     <Preview />
                 </Suspense>
-                <Container>
-                    <SiteHeader {...header} />
-                    <main>{children}</main>
-                    <SiteFooter {...footer} />
-                </Container>
+                <Header {...header} />
+                <main>{children}</main>
+                <Footer {...footer} />
             </body>
         </html>
     );

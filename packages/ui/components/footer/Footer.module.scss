@@ -1,0 +1,21 @@
+@use "../../styles" as *;
+
+.footer {
+    @include content;
+
+    display: grid;
+    gap: $space-1;
+    padding-block: $space-5 $space-4;
+    border-top: 1px solid $color-border;
+    color: $color-muted;
+    font-size: $font-size-sm;
+}
+
+.tagline,
+.note {
+    margin: 0;
+}
+
+.tagline {
+    color: $color-text;
+}

@@ -1,0 +1,136 @@
+@use "sass:color";
+@use "../../styles" as *;
+
+.header {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 20;
+    padding-top: $space-3;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 (-$space-4);
+        z-index: -1;
+        background: linear-gradient(
+            180deg,
+            color.change($color-bg, $alpha: 0.85),
+            transparent
+        );
+        pointer-events: none;
+
+        @supports (animation-timeline: scroll()) {
+            animation: reveal linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 $space-5;
+        }
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+    }
+}
+
+.bar {
+    @include content;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $space-3;
+    align-items: center;
+    min-height: $header-height;
+
+    @include up(md) {
+        grid-template-columns: 1fr auto 1fr;
+    }
+}
+
+.brand {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    justify-self: start;
+    color: $color-text;
+    text-decoration: none;
+}
+
+.badge {
+    @include liquid-glass;
+
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: $radius-full;
+    font-size: $font-size-lg;
+    transition: border-color $transition-base;
+
+    .brand:hover & {
+        border-color: color.change($color-accent, $alpha: 0.5);
+    }
+}
+
+.ufo {
+    display: inline-block;
+    animation: flyby 5s infinite;
+    transition: transform $transition-base;
+
+    .brand:hover & {
+        transform: translateY(-2px) rotate(-12deg);
+    }
+
+    @include reduced-motion {
+        animation: none;
+        transition: none;
+    }
+}
+
+@keyframes flyby {
+    0%,
+    46% {
+        translate: 0;
+        rotate: 0deg;
+        animation-timing-function: ease-in-out;
+    }
+
+    58% {
+        translate: -15% 5%;
+        rotate: 10deg;
+        animation-timing-function: ease-in;
+    }
+
+    76% {
+        translate: 220% -40%;
+        rotate: -15deg;
+    }
+
+    76.01% {
+        translate: -220% 0;
+        rotate: -15deg;
+        animation-timing-function: ease-out;
+    }
+
+    94% {
+        translate: 0;
+        rotate: 0deg;
+    }
+}
+
+.initials {
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.2em;
+}
+
+.visuallyHidden {
+    @include visually-hidden;
+}
+
+.actions {
+    justify-self: end;
+}
