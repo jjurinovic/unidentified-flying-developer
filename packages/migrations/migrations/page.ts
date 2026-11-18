@@ -47,5 +47,15 @@ export const getPageMigration = (): ComponentMigration => ({
                 helpText: 'Use "/" for the home page.',
             });
         },
+        2: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [{ linkContentType: ["textBlock", "articleList"] }],
+                });
+        },
     },
 });
