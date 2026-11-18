@@ -1,6 +1,7 @@
 import type { PageBlock, PageViewProps } from "@ufd/ui/page-view/PageView";
 import { cacheLife, cacheTag } from "next/cache";
 import { getArticleList } from "../article-list/fetch";
+import { getCallToAction } from "../call-to-action/fetch";
 import { getFeaturedProjects } from "../featured-projects/fetch";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
@@ -36,11 +37,13 @@ export const getPage = async (slug: string): Promise<PageViewProps | null> => {
     return {
         title: page.title,
         hero: page.hero,
-        blocks: await Promise.all(page.blocks.map(resolveBlock)),
+        blocks: (await Promise.all(page.blocks.map(resolveBlock))).filter(
+            (block): block is PageBlock => block !== null,
+        ),
     };
 };
 
-const resolveBlock = async (block: BlockReference): Promise<PageBlock> => {
+const resolveBlock = async (block: BlockReference): Promise<PageBlock | null> => {
     switch (block.type) {
         case "textBlock":
             return { type: "textBlock", id: block.id, ...(await getTextBlock(block.id)) };
@@ -52,6 +55,10 @@ const resolveBlock = async (block: BlockReference): Promise<PageBlock> => {
                 id: block.id,
                 ...(await getFeaturedProjects(block.id)),
             };
+        case "callToAction": {
+            const callToAction = await getCallToAction(block.id);
+            return callToAction && { type: "callToAction", id: block.id, ...callToAction };
+        }
         case "articleList":
             return { type: "articleList", id: block.id, ...(await getArticleList(block.settings)) };
     }

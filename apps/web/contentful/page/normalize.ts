@@ -11,6 +11,7 @@ export type BlockReference =
     | { type: "textBlock"; id: string }
     | { type: "stats"; id: string }
     | { type: "featuredProjects"; id: string }
+    | { type: "callToAction"; id: string }
     | { type: "articleList"; id: string; settings: ArticleListSettings };
 
 export interface PageEntry {
@@ -34,6 +35,8 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
                 return [{ type: "stats", id: block.sys.id }];
             case "FeaturedProjects":
                 return [{ type: "featuredProjects", id: block.sys.id }];
+            case "CallToAction":
+                return [{ type: "callToAction", id: block.sys.id }];
             case "ArticleList":
                 return [
                     {

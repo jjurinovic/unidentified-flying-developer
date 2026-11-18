@@ -1,4 +1,5 @@
 import { ArticleList, type ArticleListProps } from "../article-list/ArticleList";
+import { CallToAction, type CallToActionProps } from "../call-to-action/CallToAction";
 import {
     FeaturedProjects,
     type FeaturedProjectsProps,
@@ -12,6 +13,7 @@ export type PageBlock =
     | ({ type: "textBlock"; id: string } & TextBlockProps)
     | ({ type: "stats"; id: string } & StatsProps)
     | ({ type: "featuredProjects"; id: string } & FeaturedProjectsProps)
+    | ({ type: "callToAction"; id: string } & CallToActionProps)
     | ({ type: "articleList"; id: string } & ArticleListProps);
 
 export interface PageViewProps {
@@ -33,6 +35,8 @@ export const PageView = ({ title, hero, blocks }: PageViewProps) => (
                         return <Stats key={block.id} {...block} />;
                     case "featuredProjects":
                         return <FeaturedProjects key={block.id} {...block} />;
+                    case "callToAction":
+                        return <CallToAction key={block.id} {...block} />;
                     case "articleList":
                         return <ArticleList key={block.id} {...block} />;
                 }

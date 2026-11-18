@@ -1,0 +1,112 @@
+@use "sass:color";
+@use "../../styles" as *;
+
+.callToAction {
+    padding-block: $space-5;
+}
+
+.panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: $space-3;
+    justify-items: center;
+    overflow: hidden;
+    padding: $space-6 $space-4 $space-5;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            color.change($color-accent, $alpha: 0.16),
+            transparent 60%
+        ),
+        $color-surface;
+    text-align: center;
+}
+
+.beam {
+    position: absolute;
+    inset: $space-5 0 0;
+    z-index: -1;
+    background: linear-gradient(
+        to bottom,
+        color.change($color-accent, $alpha: 0.28),
+        color.change($color-accent, $alpha: 0.04) 70%,
+        transparent
+    );
+    clip-path: polygon(47% 0, 53% 0, 85% 100%, 15% 100%);
+    animation: pulse 4s ease-in-out infinite;
+
+    @include reduced-motion {
+        animation: none;
+    }
+}
+
+.ufo {
+    position: absolute;
+    top: $space-3;
+    font-size: $font-size-display;
+    animation: float 4s ease-in-out infinite;
+
+    @include reduced-motion {
+        animation: none;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes float {
+    50% {
+        translate: 0 (-$space-1);
+    }
+}
+
+.eyebrow {
+    @include eyebrow;
+
+    margin: 0;
+}
+
+.headline {
+    max-width: 18ch;
+    margin: 0;
+    font-size: $font-size-display;
+    line-height: $line-height-tight;
+    text-wrap: balance;
+}
+
+.text {
+    max-width: 48ch;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-lg;
+    text-wrap: pretty;
+}
+
+.button {
+    margin-top: $space-3;
+    padding: $space-3 $space-5;
+    border-radius: $radius-full;
+    background: $color-accent;
+    color: $color-on-accent;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    box-shadow: 0 0 32px color.change($color-accent, $alpha: 0.3);
+    transition:
+        background-color $transition-fast,
+        box-shadow $transition-fast;
+
+    &:hover {
+        background: $color-accent-hover;
+        box-shadow: 0 0 48px color.change($color-accent, $alpha: 0.45);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}

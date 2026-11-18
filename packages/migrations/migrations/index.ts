@@ -2,6 +2,7 @@ import type { ComponentMigration } from "../src/types.ts";
 import { getArticleListMigration } from "./articleList.ts";
 import { getArticleMigration } from "./article.ts";
 import { getAuthorMigration } from "./author.ts";
+import { getCallToActionMigration } from "./callToAction.ts";
 import { getCategoryMigration } from "./category.ts";
 import { getFeaturedProjectsMigration } from "./featuredProjects.ts";
 import { getHeroMigration } from "./hero.ts";
@@ -26,6 +27,7 @@ export const migrations: ComponentMigration[] = [
     getStatsMigration(),
     getProjectMigration(),
     getFeaturedProjectsMigration(),
+    getCallToActionMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),
