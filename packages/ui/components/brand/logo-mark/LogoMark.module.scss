@@ -1,0 +1,58 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+$logo-outline: $color-bg;
+$logo-shade: color.adjust($color-accent, $lightness: -10%, $saturation: -30%, $hue: 14deg);
+$logo-lens: color.mix(white, $color-accent, 45%);
+$logo-glare: color.mix(white, $color-accent, 80%);
+
+.logoMark {
+    display: block;
+    overflow: visible;
+    stroke: $logo-outline;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.skin {
+    fill: $color-accent;
+}
+
+.shade {
+    fill: $logo-shade;
+    stroke: none;
+}
+
+.lens {
+    fill: $logo-lens;
+}
+
+.antennaOutline {
+    fill: none;
+    stroke-width: 7.5;
+}
+
+.antenna {
+    fill: none;
+    stroke: $color-accent;
+    stroke-width: 3;
+}
+
+.highlight,
+.glare {
+    fill: none;
+    stroke-width: 2.5;
+}
+
+.highlight {
+    stroke: $logo-lens;
+}
+
+.glare {
+    stroke: $logo-glare;
+}
+
+.line {
+    fill: none;
+}
