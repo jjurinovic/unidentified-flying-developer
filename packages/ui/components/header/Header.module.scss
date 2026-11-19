@@ -38,12 +38,12 @@
     gap: $space-3;
     align-items: center;
     min-height: $header-height;
-
-    @include up(md) {
-        grid-template-columns: 1fr auto 1fr;
-    }
 }
 
 .actions {
     justify-self: end;
+
+    @include up(md) {
+        display: none;
+    }
 }
