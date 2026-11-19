@@ -1,0 +1,41 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+.ufo {
+    display: block;
+    overflow: visible;
+    stroke: $color-bg;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.dome {
+    fill: color.mix(white, $color-accent, 45%);
+}
+
+.glare {
+    fill: none;
+    stroke: color.mix(white, $color-accent, 85%);
+    stroke-linecap: round;
+}
+
+.hull {
+    fill: color.mix($color-text, $color-surface, 55%);
+}
+
+.rim {
+    fill: $color-text;
+    stroke: none;
+    opacity: 0.6;
+}
+
+.light {
+    fill: $color-accent;
+    stroke-width: 1.5;
+}
+
+.emitter {
+    fill: $color-accent;
+    stroke: none;
+    opacity: 0.7;
+}

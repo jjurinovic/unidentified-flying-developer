@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { AbductionLink } from "./abduction-link/AbductionLink";
+import { Ufo } from "./ufo/Ufo";
 import styles from "./CallToAction.module.scss";
 
 export interface CallToActionProps {
@@ -8,26 +9,27 @@ export interface CallToActionProps {
     action?: { label: string; href: string };
 }
 
-export const CallToAction = ({ eyebrow, headline, text, action }: CallToActionProps) => (
-    <section className={styles.callToAction}>
-        <div className={styles.panel}>
-            <span className={styles.beam} aria-hidden="true" />
-            <span className={styles.ufo} aria-hidden="true">
-                🛸
-            </span>
-            {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-            <h2 className={styles.headline}>{headline}</h2>
-            {text && <p className={styles.text}>{text}</p>}
-            {action &&
-                (action.href.startsWith("/") ? (
-                    <Link href={action.href} className={styles.button}>
-                        {action.label}
-                    </Link>
-                ) : (
-                    <a href={action.href} className={styles.button}>
-                        {action.label}
-                    </a>
-                ))}
-        </div>
-    </section>
-);
+export const CallToAction = ({ eyebrow, headline, text, action }: CallToActionProps) => {
+    const Headline = eyebrow ? "p" : "h2";
+
+    return (
+        <section className={styles.callToAction}>
+            {eyebrow && <h2 className={styles.eyebrow}>{eyebrow}</h2>}
+            <div className={styles.panel} data-scene>
+                <span className={styles.beam} aria-hidden="true" />
+                <span className={styles.ufo} data-ufo>
+                    <Ufo />
+                </span>
+                <Headline className={styles.headline}>{headline}</Headline>
+                {text && <p className={styles.text}>{text}</p>}
+                {action && (
+                    <AbductionLink
+                        href={action.href}
+                        label={action.label}
+                        className={styles.button}
+                    />
+                )}
+            </div>
+        </section>
+    );
+};
