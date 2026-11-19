@@ -1,4 +1,4 @@
-import type { GuestbookProps } from "@ufd/ui/guestbook/Guestbook";
+import type { GuestbookProps } from "@ufd/ui/blocks/guestbook/Guestbook";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";

@@ -1,4 +1,4 @@
-import { Hero, type HeroProps } from "@ufd/ui/hero/Hero";
+import { Hero, type HeroProps } from "@ufd/ui/blocks/hero/Hero";
 import type { ReactNode } from "react";
 import styles from "./PageDefault.module.scss";
 

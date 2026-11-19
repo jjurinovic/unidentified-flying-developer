@@ -4,7 +4,7 @@ import {
     sightingKinds,
     type SightingField,
     type SightingFormState,
-} from "@ufd/ui/guestbook/Guestbook";
+} from "@ufd/ui/blocks/guestbook/Guestbook";
 import { createDraftEntry } from "../shared/management";
 
 const MIN_FILL_TIME_MS = 3000;

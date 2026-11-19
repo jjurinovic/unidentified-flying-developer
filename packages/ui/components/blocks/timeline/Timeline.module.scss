@@ -1,0 +1,38 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+.timeline {
+    padding-block: $space-5 $space-4;
+}
+
+.title {
+    @include eyebrow;
+
+    margin-bottom: $space-4;
+}
+
+.entries {
+    @include reset-list;
+
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: $space-2;
+        bottom: $space-5;
+        left: calc(#{$space-3} / 2);
+        width: 1px;
+        background: linear-gradient(
+            to bottom,
+            $color-accent,
+            color.change($color-accent, $alpha: 0.2) 30%,
+            $color-border
+        );
+        translate: -50% 0;
+
+        @include up(md) {
+            left: calc(#{$timeline-period-width} + #{$space-4} / 2);
+        }
+    }
+}

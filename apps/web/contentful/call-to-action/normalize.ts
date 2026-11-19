@@ -1,4 +1,4 @@
-import type { CallToActionProps } from "@ufd/ui/call-to-action/CallToAction";
+import type { CallToActionProps } from "@ufd/ui/blocks/call-to-action/CallToAction";
 import type { ResultOf } from "../graphql";
 import { normalizeHref } from "../shared/link";
 import type { CallToActionQuery } from "./query";

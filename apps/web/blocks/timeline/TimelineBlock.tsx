@@ -1,4 +1,4 @@
-import { Timeline } from "@ufd/ui/timeline/Timeline";
+import { Timeline } from "@ufd/ui/blocks/timeline/Timeline";
 import { getTimeline } from "@/contentful/timeline/fetch";
 import type { BlockProps } from "../types";
 

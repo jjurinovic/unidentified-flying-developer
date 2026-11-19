@@ -1,7 +1,7 @@
-import { ConsoleGreeting } from "@ufd/ui/console-greeting/ConsoleGreeting";
-import { PreviewBanner } from "@ufd/ui/preview-banner/PreviewBanner";
-import { Footer } from "@ufd/ui/footer/Footer";
-import { Header } from "@ufd/ui/header/Header";
+import { ConsoleGreeting } from "@ufd/ui/features/console-greeting/ConsoleGreeting";
+import { PreviewBanner } from "@ufd/ui/layout/preview-banner/PreviewBanner";
+import { Footer } from "@ufd/ui/layout/footer/Footer";
+import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { isPreview } from "@/contentful/shared/preview";

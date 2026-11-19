@@ -1,4 +1,4 @@
-import { CallToAction } from "@ufd/ui/call-to-action/CallToAction";
+import { CallToAction } from "@ufd/ui/blocks/call-to-action/CallToAction";
 import { getCallToAction } from "@/contentful/call-to-action/fetch";
 import type { BlockProps } from "../types";
 

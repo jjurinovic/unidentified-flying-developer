@@ -5,7 +5,7 @@ import {
     type Aim,
     type FleetShip,
     type ShipPosition,
-} from "@ufd/ui/flying-saucer/FlyingSaucer";
+} from "@ufd/ui/features/flying-saucer/FlyingSaucer";
 import { ConvexClient, ConvexHttpClient } from "convex/browser";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";

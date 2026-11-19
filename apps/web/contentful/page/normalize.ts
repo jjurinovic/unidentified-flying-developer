@@ -1,4 +1,4 @@
-import type { HeroProps } from "@ufd/ui/hero/Hero";
+import type { HeroProps } from "@ufd/ui/blocks/hero/Hero";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeHero } from "../hero/normalize";

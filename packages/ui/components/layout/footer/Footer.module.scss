@@ -1,0 +1,191 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+.footer {
+    margin-top: $space-5;
+    border-top: 1px solid $color-border;
+    background:
+        radial-gradient(
+            ellipse 60% 120% at 15% 0%,
+            color.change($color-accent, $alpha: 0.1),
+            transparent 70%
+        ),
+        $color-surface;
+    color: $color-muted;
+    font-size: $font-size-sm;
+}
+
+.inner {
+    @include content;
+}
+
+.top {
+    display: grid;
+    gap: $space-5;
+    padding-block: $space-6 $space-5;
+
+    @include up(md) {
+        grid-template-columns: auto auto;
+        column-gap: $space-5;
+        justify-content: start;
+    }
+}
+
+.intro {
+    display: grid;
+    gap: $space-5;
+}
+
+.statement {
+    max-width: 15ch;
+    margin: 0;
+    color: $color-text;
+    font-size: $font-size-display;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.accent {
+    color: $color-accent;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-5;
+}
+
+.column {
+    display: grid;
+    gap: $space-3;
+    align-content: start;
+
+    @include up(md) {
+        padding-left: $space-5;
+        border-left: 1px solid $color-border;
+    }
+}
+
+.heading {
+    @include eyebrow;
+
+    margin: 0;
+}
+
+.list {
+    @include reset-list;
+
+    display: grid;
+    gap: $space-1;
+}
+
+.link {
+    display: inline-flex;
+    gap: $space-3;
+    align-items: baseline;
+    padding-block: $space-1;
+    color: $color-text;
+    font-size: $font-size-lg;
+    text-decoration: none;
+    transition:
+        color $transition-fast,
+        translate $transition-fast;
+
+    &:hover,
+    &:focus-visible {
+        color: $color-accent;
+        translate: $space-1 0;
+    }
+
+    @include reduced-motion {
+        transition: color $transition-fast;
+
+        &:hover,
+        &:focus-visible {
+            translate: none;
+        }
+    }
+}
+
+.arrow {
+    color: $color-accent;
+    opacity: 0;
+    translate: (-$space-1) 0;
+    transition:
+        opacity $transition-fast,
+        translate $transition-fast;
+
+    .link:hover &,
+    .link:focus-visible & {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+.bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-4;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: $space-4;
+    border-top: 1px solid $color-border;
+}
+
+.copyright,
+.status {
+    margin: 0;
+}
+
+.note {
+    display: block;
+
+    @include up(md) {
+        display: inline;
+
+        &::before {
+            content: " · ";
+        }
+    }
+}
+
+.status {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    font-family: $font-family-mono;
+}
+
+.signal {
+    width: $space-2;
+    height: $space-2;
+    border-radius: $radius-full;
+    background: $color-accent;
+    box-shadow: 0 0 0 0 color.change($color-accent, $alpha: 0.6);
+    animation: ping 2.4s ease-out infinite;
+
+    @include reduced-motion {
+        animation: none;
+    }
+}
+
+@keyframes ping {
+    70%,
+    100% {
+        box-shadow: 0 0 0 $space-2 color.change($color-accent, $alpha: 0);
+    }
+}
+
+.backToTop {
+    color: $color-text;
+    font-family: $font-family-mono;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover,
+    &:focus-visible {
+        color: $color-accent;
+    }
+}

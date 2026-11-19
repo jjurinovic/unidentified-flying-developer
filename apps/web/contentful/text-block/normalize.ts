@@ -1,4 +1,4 @@
-import type { TextBlockProps } from "@ufd/ui/text-block/TextBlock";
+import type { TextBlockProps } from "@ufd/ui/blocks/text-block/TextBlock";
 import type { ResultOf } from "../graphql";
 import { normalizeRichText } from "../shared/rich-text";
 import type { TextBlockQuery } from "./query";

@@ -1,4 +1,4 @@
-import type { FeaturedProjectsProps } from "@ufd/ui/featured-projects/FeaturedProjects";
+import type { FeaturedProjectsProps } from "@ufd/ui/blocks/featured-projects/FeaturedProjects";
 import type { ResultOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import type { FeaturedProjectsQuery } from "./query";

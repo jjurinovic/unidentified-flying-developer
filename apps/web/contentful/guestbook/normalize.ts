@@ -1,4 +1,4 @@
-import type { GuestbookProps } from "@ufd/ui/guestbook/Guestbook";
+import type { GuestbookProps } from "@ufd/ui/blocks/guestbook/Guestbook";
 import type { ResultOf } from "../graphql";
 import type { GuestbookQuery, SightingsQuery } from "./query";
 

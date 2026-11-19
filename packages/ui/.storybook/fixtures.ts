@@ -1,5 +1,5 @@
-import type { ImageData } from "../components/image/Image";
-import type { RichTextNode } from "../components/rich-text/RichText";
+import type { ImageData } from "../components/primitives/image/Image";
+import type { RichTextNode } from "../components/primitives/rich-text/RichText";
 
 export const ufoImage: ImageData = {
     src: "/ufo.svg",

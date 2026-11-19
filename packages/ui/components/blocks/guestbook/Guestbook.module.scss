@@ -1,0 +1,90 @@
+@use "../../../styles" as *;
+
+.guestbook {
+    display: grid;
+    gap: $space-5;
+    padding-block: $space-5 $space-4;
+
+    @include up(lg) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
+    }
+}
+
+.formColumn {
+    display: grid;
+    gap: $space-3;
+
+    @include up(lg) {
+        position: sticky;
+        top: $header-offset;
+    }
+}
+
+.title {
+    @include eyebrow;
+
+    margin: 0;
+}
+
+.intro {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-lg;
+}
+
+.reports {
+    display: grid;
+    gap: $space-4;
+}
+
+.counts {
+    @include reset-list;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-block: 1px solid $color-border;
+
+    @include up(md) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.count {
+    display: grid;
+    gap: $space-1;
+    padding: $space-3 $space-3 $space-3 0;
+}
+
+.countValue {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.countLabel {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
+.list {
+    @include reset-list;
+
+    columns: 1;
+    column-gap: $space-3;
+
+    @include up(md) {
+        columns: 2;
+    }
+
+    > * {
+        margin-bottom: $space-3;
+        break-inside: avoid;
+    }
+}
+
+.empty {
+    margin: 0;
+    color: $color-muted;
+}

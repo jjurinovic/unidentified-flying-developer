@@ -1,4 +1,4 @@
-import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
+import type { ArticleCardProps } from "@ufd/ui/primitives/article-card/ArticleCard";
 import { readFragment, type ResultOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import { articlePath } from "@/lib/routes";

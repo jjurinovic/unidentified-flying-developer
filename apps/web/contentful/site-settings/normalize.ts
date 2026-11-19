@@ -1,5 +1,5 @@
-import type { FooterProps } from "@ufd/ui/footer/Footer";
-import type { HeaderProps } from "@ufd/ui/header/Header";
+import type { FooterProps } from "@ufd/ui/layout/footer/Footer";
+import type { HeaderProps } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";

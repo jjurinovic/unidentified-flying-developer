@@ -1,5 +1,5 @@
-import { NotFound } from "@ufd/ui/not-found/NotFound";
+import { PageNotFound } from "@/components/page-not-found/PageNotFound";
 
-const NotFoundPage = () => <NotFound />;
+const NotFoundPage = () => <PageNotFound />;
 
 export default NotFoundPage;

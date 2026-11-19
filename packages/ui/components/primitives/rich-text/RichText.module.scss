@@ -1,0 +1,55 @@
+@use "../../../styles" as *;
+
+.richText {
+    line-height: $line-height-relaxed;
+
+    > * + * {
+        margin-top: $space-3;
+    }
+
+    h2,
+    h3,
+    h4 {
+        margin-top: $space-5;
+        line-height: $line-height-heading;
+    }
+
+    a {
+        color: $color-accent;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: $color-accent-hover;
+        }
+    }
+
+    blockquote {
+        margin-inline: 0;
+        padding-left: $space-3;
+        border-left: 3px solid $color-accent;
+        color: $color-muted;
+        font-style: italic;
+    }
+
+    code {
+        padding: 0.1em 0.35em;
+        border-radius: $radius-sm;
+        background: $color-surface;
+        font-size: 0.9em;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid $color-border;
+    }
+}
+
+.figure {
+    margin: $space-4 0;
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: $radius-md;
+    }
+}

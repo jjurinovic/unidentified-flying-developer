@@ -1,4 +1,4 @@
-import { ArticleList } from "@ufd/ui/article-list/ArticleList";
+import { ArticleList } from "@ufd/ui/blocks/article-list/ArticleList";
 import { getArticleList } from "@/contentful/article-list/fetch";
 import type { BlockProps } from "../types";
 

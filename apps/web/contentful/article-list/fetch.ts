@@ -1,5 +1,5 @@
-import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
-import type { ArticleListProps } from "@ufd/ui/article-list/ArticleList";
+import type { ArticleCardProps } from "@ufd/ui/primitives/article-card/ArticleCard";
+import type { ArticleListProps } from "@ufd/ui/blocks/article-list/ArticleList";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";

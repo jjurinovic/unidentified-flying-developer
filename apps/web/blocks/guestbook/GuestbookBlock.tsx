@@ -1,4 +1,4 @@
-import { Guestbook } from "@ufd/ui/guestbook/Guestbook";
+import { Guestbook } from "@ufd/ui/blocks/guestbook/Guestbook";
 import { submitSighting } from "@/contentful/guestbook/actions";
 import { getGuestbook } from "@/contentful/guestbook/fetch";
 import type { BlockProps } from "../types";

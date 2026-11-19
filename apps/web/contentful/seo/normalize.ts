@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { readFragment, type FragmentOf } from "../graphql";
-import type { FocalPoint } from "@ufd/ui/image/Image";
+import type { FocalPoint } from "@ufd/ui/primitives/image/Image";
 import { normalizeFocalImage } from "../shared/image";
 import { SeoFragment } from "./query";
 

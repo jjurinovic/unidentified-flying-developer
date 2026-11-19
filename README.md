@@ -77,12 +77,17 @@ packages/
 `packages/ui` holds every component, with plain props and no knowledge of Contentful. Import a component straight from its file:
 
 ```ts
-import { Hero, type HeroProps } from "@ufd/ui/hero/Hero";
+import { Hero, type HeroProps } from "@ufd/ui/blocks/hero/Hero";
 ```
 
 ```
 packages/ui/
-    components/<name>/<Name>.tsx, <Name>.module.scss
+    components/
+        layout/               header, footer, preview banner
+        blocks/               page blocks, one per Contentful block type
+        primitives/           small reusable pieces (button, image, brand, ufo, rich text, article card)
+        features/             interactive extras (flying saucer, Shoot the 404, console greeting)
+        <group>/<name>/<Name>.tsx, <Name>.module.scss
     styles/
         _breakpoints.scss     $breakpoints map, up(), down(), between()
         _colors.scss
@@ -98,7 +103,7 @@ packages/ui/
 Every stylesheet pulls in the whole design system with one line:
 
 ```scss
-@use "../../styles" as *; // inside packages/ui
+@use "../../../styles" as *; // inside packages/ui
 @use "@ufd/ui/styles" as *; // from an app
 
 .title {
@@ -113,7 +118,7 @@ Every stylesheet pulls in the whole design system with one line:
 
 ### Storybook
 
-Every component has a `<Name>.stories.tsx` next to it, grouped as Primitives, Content, Blocks, Views and Layout. Stories use shared fixtures from `.storybook/fixtures.ts`, so they render without Contentful. The accessibility addon runs on every story.
+Every component has a `<Name>.stories.tsx` next to it, grouped like the folders: Layout, Blocks, Primitives and Features. Stories use shared fixtures from `.storybook/fixtures.ts`, so they render without Contentful. The accessibility addon runs on every story.
 
 ```bash
 npm run storybook         # dev server on http://localhost:6006
@@ -130,6 +135,7 @@ apps/web/
     components/
         page-default/         PageDefault: hero, title and the blocks passed as children
         page-article/         PageArticle: a blog article
+        page-not-found/       PageNotFound: the 404 page with the Shoot the 404 game
     blocks/
         Block.tsx             picks the block for a Contentful __typename
         registry.ts           __typename → block component

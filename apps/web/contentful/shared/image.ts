@@ -1,4 +1,4 @@
-import type { FocalPoint, ImageData } from "@ufd/ui/image/Image";
+import type { FocalPoint, ImageData } from "@ufd/ui/primitives/image/Image";
 import { graphql, readFragment, type FragmentOf } from "../graphql";
 
 export const ImageFragment = graphql(`

@@ -1,0 +1,59 @@
+@use "sass:color";
+@use "../../../../styles" as *;
+
+.chips {
+    @include reset-list;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-3;
+}
+
+.chip {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    padding: $space-2 $space-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-full;
+    background: transparent;
+    color: $color-text;
+    font: inherit;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition:
+        background-color $transition-fast,
+        border-color $transition-fast,
+        color $transition-fast;
+
+    &:hover {
+        border-color: color.change($color-accent, $alpha: 0.5);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &[aria-pressed="true"] {
+        border-color: $color-accent;
+        background: $color-accent;
+        color: $color-on-accent;
+    }
+}
+
+.count {
+    font-family: $font-family-mono;
+    opacity: 0.7;
+}
+
+.status {
+    margin: 0 0 $space-4;
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
+.grid {
+    @include article-grid;
+}

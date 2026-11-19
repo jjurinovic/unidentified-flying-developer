@@ -1,4 +1,4 @@
-import type { TimelineProps } from "@ufd/ui/timeline/Timeline";
+import type { TimelineProps } from "@ufd/ui/blocks/timeline/Timeline";
 import type { ResultOf } from "../graphql";
 import type { TimelineQuery } from "./query";
 

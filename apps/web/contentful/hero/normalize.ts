@@ -1,4 +1,4 @@
-import type { HeroProps } from "@ufd/ui/hero/Hero";
+import type { HeroProps } from "@ufd/ui/blocks/hero/Hero";
 import { readFragment, type FragmentOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import { normalizeHref } from "../shared/link";

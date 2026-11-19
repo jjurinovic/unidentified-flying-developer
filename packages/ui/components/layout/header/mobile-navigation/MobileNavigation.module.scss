@@ -1,0 +1,178 @@
+@use "sass:color";
+@use "../../../../styles" as *;
+
+$menu-transition: 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+$link-stagger: 60ms;
+
+html:has(.menu[open]) {
+    overflow: hidden;
+}
+
+.mobileNavigation {
+    @include up(md) {
+        display: none;
+    }
+}
+
+.visuallyHidden {
+    @include visually-hidden;
+}
+
+.toggle {
+    @include liquid-glass;
+
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: $radius-full;
+    color: $color-text;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    &:hover {
+        border-color: color.change($color-accent, $alpha: 0.5);
+    }
+}
+
+.icon {
+    position: relative;
+    width: 20px;
+    height: 2px;
+    border-radius: $radius-full;
+    background: currentcolor;
+    box-shadow: 0 -6px 0 currentcolor;
+    transform: translateY(3px);
+
+    &.close {
+        box-shadow: none;
+        transform: rotate(45deg);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: currentcolor;
+            transform: rotate(-90deg);
+        }
+    }
+}
+
+.menu {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: $space-3 $content-gutter $space-5;
+    border: 0;
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            color.change($color-accent, $alpha: 0.16),
+            transparent 40%
+        ),
+        color.change($color-bg, $alpha: 0.8);
+    color: $color-text;
+    opacity: 0;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    transition:
+        opacity $menu-transition,
+        display $menu-transition allow-discrete,
+        overlay $menu-transition allow-discrete;
+
+    &[open] {
+        display: flex;
+        opacity: 1;
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+
+    &::backdrop {
+        background: transparent;
+    }
+
+    @include reduced-motion {
+        transition: none;
+    }
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: $header-height;
+}
+
+.links {
+    display: grid;
+    gap: $space-2;
+    margin-block: auto;
+    @include reset-list;
+
+    li {
+        opacity: 0;
+        transform: translateY($space-3);
+        transition:
+            opacity $menu-transition,
+            transform $menu-transition;
+        transition-delay: calc(var(--index) * #{$link-stagger} + 100ms);
+
+        .menu[open] & {
+            opacity: 1;
+            transform: none;
+
+            @starting-style {
+                opacity: 0;
+                transform: translateY($space-3);
+            }
+        }
+
+        @include reduced-motion {
+            transform: none;
+            transition: opacity $transition-fast;
+        }
+    }
+}
+
+.link {
+    display: flex;
+    gap: $space-3;
+    align-items: baseline;
+    padding-block: $space-2;
+    color: $color-text;
+    font-size: $font-size-display;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+        color: $color-accent;
+    }
+}
+
+.number {
+    color: $color-accent;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-regular;
+}
+
+.signal {
+    margin: 0;
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}

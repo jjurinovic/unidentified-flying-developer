@@ -1,6 +1,6 @@
 import { formatDate } from "@ufd/ui/utils/format";
-import { Image as ResponsiveImage, type ImageData } from "@ufd/ui/image/Image";
-import { RichText, type RichTextNode } from "@ufd/ui/rich-text/RichText";
+import { Image as ResponsiveImage, type ImageData } from "@ufd/ui/primitives/image/Image";
+import { RichText, type RichTextNode } from "@ufd/ui/primitives/rich-text/RichText";
 import styles from "./PageArticle.module.scss";
 
 export interface PageArticleProps {

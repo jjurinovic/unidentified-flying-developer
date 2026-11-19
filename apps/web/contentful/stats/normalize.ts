@@ -1,4 +1,4 @@
-import type { StatsProps } from "@ufd/ui/stats/Stats";
+import type { StatsProps } from "@ufd/ui/blocks/stats/Stats";
 import type { ResultOf } from "../graphql";
 import type { StatsQuery } from "./query";
 
