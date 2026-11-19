@@ -5,7 +5,7 @@
         "build": {
             "dependsOn": ["^build"],
             "inputs": ["$TURBO_DEFAULT$", ".env*"],
-            "env": ["CONTENTFUL_*"],
+            "env": ["CONTENTFUL_*", "NEXT_PUBLIC_CONVEX_URL"],
             "outputs": [".next/**", "!.next/cache/**"]
         },
         "typecheck": {

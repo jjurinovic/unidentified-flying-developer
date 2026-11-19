@@ -7,6 +7,7 @@ import { Suspense, type ReactNode } from "react";
 import { isPreview } from "@/contentful/shared/preview";
 import { exitPreview } from "@/contentful/shared/preview-actions";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
+import { Fleet } from "@/fleet/Fleet";
 import { CONTACT_PATH } from "@/lib/routes";
 import "./globals.scss";
 
@@ -30,6 +31,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
                 <Header {...header} />
                 {children}
                 <Footer {...footer} />
+                <Fleet />
                 <ConsoleGreeting siteName={header.siteName} reportHref={CONTACT_PATH} />
             </body>
         </html>
