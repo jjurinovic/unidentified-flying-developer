@@ -1,4 +1,3 @@
-import { ArticleListFragment } from "../article-list/query";
 import { graphql } from "../graphql";
 import { HeroFragment } from "../hero/query";
 import { SeoFragment } from "../seo/query";
@@ -24,7 +23,6 @@ export const PageQuery = graphql(
                                     id
                                 }
                             }
-                            ...ArticleList
                         }
                     }
                     seo {
@@ -34,7 +32,7 @@ export const PageQuery = graphql(
             }
         }
     `,
-    [HeroFragment, ArticleListFragment, SeoFragment],
+    [HeroFragment, SeoFragment],
 );
 
 export const PageSlugsQuery = graphql(`

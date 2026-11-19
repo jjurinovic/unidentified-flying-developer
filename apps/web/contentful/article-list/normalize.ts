@@ -1,8 +1,13 @@
 import type { ArticleCardProps } from "@ufd/ui/article-card/ArticleCard";
-import { readFragment, type FragmentOf, type ResultOf } from "../graphql";
+import { readFragment, type ResultOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import { articlePath } from "@/lib/routes";
-import { ArticleCardFragment, ArticleListFragment, type ArticlesQuery } from "./query";
+import {
+    ArticleCardFragment,
+    ArticleListFragment,
+    type ArticleListQuery,
+    type ArticlesQuery,
+} from "./query";
 
 export interface ArticleListSettings {
     title?: string;
@@ -12,9 +17,13 @@ export interface ArticleListSettings {
 }
 
 export const normalizeArticleListSettings = (
-    data: FragmentOf<typeof ArticleListFragment>,
-): ArticleListSettings => {
-    const block = readFragment(ArticleListFragment, data);
+    data: ResultOf<typeof ArticleListQuery>,
+): ArticleListSettings | null => {
+    const block = readFragment(ArticleListFragment, data.articleList);
+    if (!block) {
+        return null;
+    }
+
     return {
         title: block.title ?? undefined,
         limit: block.limit ?? undefined,

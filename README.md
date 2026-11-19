@@ -120,8 +120,12 @@ npm run build-storybook   # static build in packages/ui/storybook-static
 apps/web/
     app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate
     components/
-        page-default/         PageDefault: hero, title and page blocks of a Contentful page
+        page-default/         PageDefault: hero, title and the blocks passed as children
         page-article/         PageArticle: a blog article
+    blocks/
+        Block.tsx             picks the block for a Contentful __typename
+        registry.ts           __typename → block component
+        stats/StatsBlock.tsx  fetches its data and renders the @ufd/ui component, one folder per block
     contentful/
         shared/               GraphQL client, cache tags, preview, image/link/rich text normalizers
         page/                 query.ts, normalize.ts, fetch.ts
@@ -136,7 +140,14 @@ Each Contentful module has three files:
 - `normalize.ts`: pure functions that turn query results into component props. This is the only place that knows the shape of Contentful data.
 - `fetch.ts`: cached data functions (`"use cache"`, cache tags, preview) that the routes call.
 
-Routes only call `fetch.ts` and render a page component from `apps/web/components/`. Page components compose `@ufd/ui` components and decide which block renders which component; adding a page block means adding a case to `PageDefault`. The UI package itself stays free of routing and CMS concerns, so it can be developed and tested without a CMS.
+Routes only call `fetch.ts` and render a page layout from `apps/web/components/`. The page query returns the blocks as `{ typename, id }` references, and the route renders a `<Block>` for each. `Block` looks up the block in `blocks/registry.ts`; every block is an async server component that loads its own data through its `fetch.ts`, so sibling blocks load in parallel and each has its own cache tags. A block whose entry is missing renders nothing. The UI package itself stays free of routing and CMS concerns, so it can be developed and tested without a CMS.
+
+### Adding a page block
+
+1. Add the content type in `packages/migrations/migrations/<name>.ts` and a `page:<next>` step that allows it in `page.blocks`. Run the migration and regenerate the schema.
+2. Add the `@ufd/ui` component with its stories.
+3. Add `apps/web/contentful/<name>/` with `query.ts`, `normalize.ts` and `fetch.ts`.
+4. Add `apps/web/blocks/<name>/<Name>Block.tsx` and register it in `blocks/registry.ts`. Until it is registered, typecheck fails with the missing `__typename`.
 
 ### GraphQL types
 

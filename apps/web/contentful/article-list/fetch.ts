@@ -4,8 +4,12 @@ import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
-import { normalizeArticleCards, type ArticleListSettings } from "./normalize";
-import { ArticlesQuery } from "./query";
+import {
+    normalizeArticleCards,
+    normalizeArticleListSettings,
+    type ArticleListSettings,
+} from "./normalize";
+import { ArticleListQuery, ArticlesQuery } from "./query";
 
 const DEFAULT_LIMIT = 100;
 
@@ -34,7 +38,22 @@ const categoriesIn = (articles: ArticleCardProps[]) => [
     ).values(),
 ];
 
-export const getArticleList = async (settings: ArticleListSettings): Promise<ArticleListProps> => {
+export const getArticleListSettings = async (id: string) => {
+    "use cache";
+    cacheLife("max");
+
+    const data = await queryContentful(ArticleListQuery, { id, preview: await isPreview() });
+
+    cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
+    return normalizeArticleListSettings(data);
+};
+
+export const getArticleList = async (id: string): Promise<ArticleListProps | null> => {
+    const settings = await getArticleListSettings(id);
+    if (!settings) {
+        return null;
+    }
+
     const articles = await getArticleCards({
         limit: settings.limit,
         categoryId: settings.categoryId,

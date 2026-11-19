@@ -17,6 +17,17 @@ export const ArticleListFragment = graphql(`
     }
 `);
 
+export const ArticleListQuery = graphql(
+    `
+        query ArticleList($id: String!, $preview: Boolean!) {
+            articleList(id: $id, preview: $preview) {
+                ...ArticleList
+            }
+        }
+    `,
+    [ArticleListFragment],
+);
+
 export const ArticleCardFragment = graphql(
     `
         fragment ArticleCard on Article {
