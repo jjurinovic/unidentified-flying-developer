@@ -1,4 +1,4 @@
-import type { ArticleViewProps } from "@ufd/ui/article-view/ArticleView";
+import type { PageArticleProps } from "@/components/page-article/PageArticle";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";
@@ -7,7 +7,7 @@ import { normalizeRichText } from "../shared/rich-text";
 import type { ArticleQuery, ArticleSlugsQuery } from "./query";
 
 export interface Article {
-    view: ArticleViewProps;
+    content: PageArticleProps;
     metadata: Metadata;
 }
 
@@ -18,7 +18,7 @@ export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article |
     }
 
     return {
-        view: {
+        content: {
             title: article.title,
             teaser: article.teaser ?? undefined,
             publishedAt: article.publishedAt ?? undefined,

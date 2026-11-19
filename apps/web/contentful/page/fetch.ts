@@ -1,4 +1,4 @@
-import type { PageBlock, PageViewProps } from "@ufd/ui/page-view/PageView";
+import type { PageBlock, PageDefaultProps } from "@/components/page-default/PageDefault";
 import { cacheLife, cacheTag } from "next/cache";
 import { getArticleList } from "../article-list/fetch";
 import { getCallToAction } from "../call-to-action/fetch";
@@ -31,7 +31,7 @@ export const getPageEntry = async (slug: string) => {
     return normalizePage(data);
 };
 
-export const getPage = async (slug: string): Promise<PageViewProps | null> => {
+export const getPage = async (slug: string): Promise<PageDefaultProps | null> => {
     const page = await getPageEntry(slug);
     if (!page) {
         return null;

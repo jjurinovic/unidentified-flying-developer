@@ -1,4 +1,4 @@
-import { PageView } from "@ufd/ui/page-view/PageView";
+import { PageDefault } from "@/components/page-default/PageDefault";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage, getPageEntry, getPageSlugs } from "@/contentful/page/fetch";
@@ -25,7 +25,7 @@ const ContentPage = async ({ params }: Props) => {
         notFound();
     }
 
-    return <PageView {...page} />;
+    return <PageDefault {...page} />;
 };
 
 export default ContentPage;

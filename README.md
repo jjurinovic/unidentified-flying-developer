@@ -56,7 +56,7 @@ Next.js loads `.env*` files from `apps/web/`, not from the repo root.
 apps/
     web/                    Next.js app (App Router)
         app/                  routes, layout, global styles
-        styles/               SCSS importable from any module
+        components/           page components that compose @ufd/ui for one route type
 packages/
     eslint-config/          shared ESLint configs (base, react, next)
     migrations/             Contentful migrations (content types, entries)
@@ -119,6 +119,9 @@ npm run build-storybook   # static build in packages/ui/storybook-static
 ```
 apps/web/
     app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate
+    components/
+        page-default/         PageDefault: hero, title and page blocks of a Contentful page
+        page-article/         PageArticle: a blog article
     contentful/
         shared/               GraphQL client, cache tags, preview, image/link/rich text normalizers
         page/                 query.ts, normalize.ts, fetch.ts
@@ -130,10 +133,10 @@ packages/ui/components/       components with plain props, no knowledge of Conte
 Each Contentful module has three files:
 
 - `query.ts`: gql.tada queries and fragments, typed from the Contentful schema.
-- `normalize.ts`: pure functions that turn query results into the props of `@ufd/ui` components. This is the only place that knows the shape of Contentful data.
+- `normalize.ts`: pure functions that turn query results into component props. This is the only place that knows the shape of Contentful data.
 - `fetch.ts`: cached data functions (`"use cache"`, cache tags, preview) that the routes call.
 
-Routes only call `fetch.ts` and render `@ufd/ui` components, so the UI package can be developed and tested without a CMS.
+Routes only call `fetch.ts` and render a page component from `apps/web/components/`. Page components compose `@ufd/ui` components and decide which block renders which component; adding a page block means adding a case to `PageDefault`. The UI package itself stays free of routing and CMS concerns, so it can be developed and tested without a CMS.
 
 ### GraphQL types
 

@@ -1,4 +1,4 @@
-import { ArticleView } from "@ufd/ui/article-view/ArticleView";
+import { PageArticle } from "@/components/page-article/PageArticle";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getArticle, getArticleSlugs } from "@/contentful/article/fetch";
@@ -22,7 +22,7 @@ const ArticlePage = async ({ params }: PageProps<"/blog/[slug]">) => {
         notFound();
     }
 
-    return <ArticleView {...article.view} />;
+    return <PageArticle {...article.content} />;
 };
 
 export default ArticlePage;

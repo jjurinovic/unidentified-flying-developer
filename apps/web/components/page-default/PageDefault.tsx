@@ -1,15 +1,15 @@
-import { ArticleList, type ArticleListProps } from "../article-list/ArticleList";
-import { CallToAction, type CallToActionProps } from "../call-to-action/CallToAction";
+import { ArticleList, type ArticleListProps } from "@ufd/ui/article-list/ArticleList";
+import { CallToAction, type CallToActionProps } from "@ufd/ui/call-to-action/CallToAction";
 import {
     FeaturedProjects,
     type FeaturedProjectsProps,
-} from "../featured-projects/FeaturedProjects";
-import { Guestbook, type GuestbookProps } from "../guestbook/Guestbook";
-import { Hero, type HeroProps } from "../hero/Hero";
-import { Stats, type StatsProps } from "../stats/Stats";
-import { TextBlock, type TextBlockProps } from "../text-block/TextBlock";
-import { Timeline, type TimelineProps } from "../timeline/Timeline";
-import styles from "./PageView.module.scss";
+} from "@ufd/ui/featured-projects/FeaturedProjects";
+import { Guestbook, type GuestbookProps } from "@ufd/ui/guestbook/Guestbook";
+import { Hero, type HeroProps } from "@ufd/ui/hero/Hero";
+import { Stats, type StatsProps } from "@ufd/ui/stats/Stats";
+import { TextBlock, type TextBlockProps } from "@ufd/ui/text-block/TextBlock";
+import { Timeline, type TimelineProps } from "@ufd/ui/timeline/Timeline";
+import styles from "./PageDefault.module.scss";
 
 export type PageBlock =
     | ({ type: "textBlock"; id: string } & TextBlockProps)
@@ -20,14 +20,14 @@ export type PageBlock =
     | ({ type: "guestbook"; id: string } & GuestbookProps)
     | ({ type: "articleList"; id: string } & ArticleListProps);
 
-export interface PageViewProps {
+export interface PageDefaultProps {
     title: string;
     hero?: HeroProps;
     blocks: PageBlock[];
 }
 
-export const PageView = ({ title, hero, blocks }: PageViewProps) => (
-    <article className={styles.page}>
+export const PageDefault = ({ title, hero, blocks }: PageDefaultProps) => (
+    <main className={styles.page}>
         {hero && <Hero {...hero} />}
         <div className={hero ? styles.content : styles.contentBelowHeader}>
             {!hero && <h1 className={styles.title}>{title}</h1>}
@@ -50,5 +50,5 @@ export const PageView = ({ title, hero, blocks }: PageViewProps) => (
                 }
             })}
         </div>
-    </article>
+    </main>
 );

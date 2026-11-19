@@ -26,7 +26,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
                     <Preview />
                 </Suspense>
                 <Header {...header} />
-                <main>{children}</main>
+                {children}
                 <Footer {...footer} />
             </body>
         </html>

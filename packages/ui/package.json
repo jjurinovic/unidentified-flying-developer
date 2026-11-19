@@ -6,6 +6,7 @@
     "exports": {
         "./styles": "./styles/_index.scss",
         "./styles/*": "./styles/*",
+        "./utils/*": "./utils/*.ts",
         "./*": "./components/*.tsx"
     },
     "scripts": {

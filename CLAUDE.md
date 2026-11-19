@@ -4,9 +4,10 @@ Next.js + Contentful showcase site for the fictional "Unidentified Flying Develo
 
 ## Architecture
 
-- `packages/ui`: all components. Plain props only, no data fetching, no knowledge of Contentful. Every component has a `<Name>.stories.tsx`.
-- `apps/web/contentful/<module>/`: `query.ts` (gql.tada), `normalize.ts` (returns the props of a `@ufd/ui` component), `fetch.ts` (cached data functions).
-- `apps/web/app/`: routes only call `fetch.ts` and render `@ufd/ui` components.
+- `packages/ui`: all building blocks (layout, blocks, primitives). Plain props only, no data fetching, no knowledge of Contentful. Every component has a `<Name>.stories.tsx`.
+- `apps/web/components/`: page components (`PageDefault`, `PageArticle`) that compose `@ufd/ui` components for one route type. `PageDefault` maps page blocks to their `@ufd/ui` component. No data fetching, no stories.
+- `apps/web/contentful/<module>/`: `query.ts` (gql.tada), `normalize.ts` (returns the props of a component), `fetch.ts` (cached data functions).
+- `apps/web/app/`: routes only call `fetch.ts` and render a page component from `apps/web/components/`.
 - Every function in `fetch.ts` uses `"use cache"`, `cacheLife("max")`, `cacheTag(...entryTagsIn(data))` and reads preview from `isPreview()`.
 
 ## Migrations
