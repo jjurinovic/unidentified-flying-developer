@@ -1,5 +1,11 @@
 @use "index" as *;
 
+:root {
+    --color-accent: #{$color-accent};
+    --color-muted: #{$color-muted};
+    --font-family-mono: #{$font-family-mono};
+}
+
 *,
 *::before,
 *::after {

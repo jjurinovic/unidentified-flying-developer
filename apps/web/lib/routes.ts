@@ -1,5 +1,7 @@
 export const HOME_SLUG = "/";
 
+export const CONTACT_PATH = "/contact";
+
 export const pagePath = (slug: string): string => (slug === HOME_SLUG ? "/" : `/${slug}`);
 
 export const articlePath = (slug: string): string => `/blog/${slug}`;
