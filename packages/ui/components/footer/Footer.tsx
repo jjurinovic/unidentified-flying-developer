@@ -12,67 +12,102 @@ export interface FooterProps {
     socialLinks: NavigationItem[];
 }
 
-export const Footer = ({ siteName, tagline, note, year, navigation, socialLinks }: FooterProps) => (
-    <footer className={styles.footer}>
-        <div className={styles.top}>
-            <div className={styles.about}>
-                <Brand siteName={siteName} />
-                {tagline && <p className={styles.tagline}>{tagline}</p>}
-            </div>
+const splitLastSentence = (text: string) => {
+    const match = /^(.*[.!?])\s+(\S.*)$/.exec(text);
+    return match ? { lead: match[1], last: match[2] } : { lead: text, last: undefined };
+};
 
-            {navigation.length > 0 && (
-                <nav aria-labelledby="footer-navigation" className={styles.column}>
-                    <h2 id="footer-navigation" className={styles.heading}>
-                        Navigate
-                    </h2>
-                    <ul className={styles.links}>
-                        {navigation.map((item) => (
-                            <li key={item.href}>
-                                <Link href={item.href} className={styles.link}>
-                                    {item.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            )}
+export const Footer = ({ siteName, tagline, note, year, navigation, socialLinks }: FooterProps) => {
+    const statement = tagline ? splitLastSentence(tagline) : undefined;
 
-            {socialLinks.length > 0 && (
-                <div className={styles.column}>
-                    <h2 className={styles.heading}>Elsewhere</h2>
-                    <ul className={styles.links}>
-                        {socialLinks.map((item) => (
-                            <li key={item.href}>
-                                <a
-                                    href={item.href}
-                                    target="_blank"
-                                    rel="noreferrer me"
-                                    className={styles.link}
-                                >
-                                    {item.label}
-                                    <span className={styles.arrow} aria-hidden="true">
-                                        ↗
-                                    </span>
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+    return (
+        <footer className={styles.footer}>
+            <div className={styles.inner}>
+                <div className={styles.top}>
+                    <div className={styles.intro}>
+                        <Brand siteName={siteName} size="large" />
+
+                        {statement && (
+                            <p className={styles.statement}>
+                                {statement.lead}
+                                {statement.last && (
+                                    <>
+                                        {" "}
+                                        <span className={styles.accent}>{statement.last}</span>
+                                    </>
+                                )}
+                            </p>
+                        )}
+                    </div>
+
+                    {(navigation.length > 0 || socialLinks.length > 0) && (
+                        <div className={styles.links}>
+                            {navigation.length > 0 && (
+                                <nav aria-labelledby="footer-navigate" className={styles.column}>
+                                    <h2 id="footer-navigate" className={styles.heading}>
+                                        Navigate
+                                    </h2>
+                                    <ul className={styles.list}>
+                                        {navigation.map((item) => (
+                                            <li key={item.href}>
+                                                <Link href={item.href} className={styles.link}>
+                                                    {item.label}
+                                                    <span
+                                                        className={styles.arrow}
+                                                        aria-hidden="true"
+                                                    >
+                                                        →
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </nav>
+                            )}
+
+                            {socialLinks.length > 0 && (
+                                <div className={styles.column}>
+                                    <h2 className={styles.heading}>Elsewhere</h2>
+                                    <ul className={styles.list}>
+                                        {socialLinks.map((item) => (
+                                            <li key={item.href}>
+                                                <a
+                                                    href={item.href}
+                                                    target="_blank"
+                                                    rel="noreferrer me"
+                                                    className={styles.link}
+                                                >
+                                                    {item.label}
+                                                    <span
+                                                        className={styles.arrow}
+                                                        aria-hidden="true"
+                                                    >
+                                                        ↗
+                                                    </span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
-            )}
-        </div>
 
-        <div className={styles.bottom}>
-            <p className={styles.copyright}>
-                © {year} {siteName}
-                {note && <span className={styles.note}>{note}</span>}
-            </p>
-            <p className={styles.status}>
-                <span className={styles.signal} aria-hidden="true" />
-                Signal: online · Sector 7G
-            </p>
-            <a href="#" className={styles.backToTop}>
-                Beam me up ↑
-            </a>
-        </div>
-    </footer>
-);
+                <div className={styles.bottom}>
+                    <p className={styles.copyright}>
+                        © {year} {siteName}
+                        {note && <span className={styles.note}>{note}</span>}
+                    </p>
+                    <p className={styles.status}>
+                        <span className={styles.signal} aria-hidden="true" />
+                        Signal: online · Sector 7G
+                    </p>
+                    <a href="#" className={styles.backToTop}>
+                        Beam me up ↑
+                    </a>
+                </div>
+            </div>
+        </footer>
+    );
+};

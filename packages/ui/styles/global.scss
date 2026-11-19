@@ -13,12 +13,18 @@ body {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
     min-height: 100dvh;
     background: $color-bg;
     color: $color-text;
     font-family: $font-family-base;
     line-height: $line-height-base;
     -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
 }
 
 a {
