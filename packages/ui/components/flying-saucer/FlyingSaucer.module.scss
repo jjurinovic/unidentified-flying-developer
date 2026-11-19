@@ -6,6 +6,10 @@ $ship-width: $space-6;
 $beam-length: 240px;
 $briefing-width: 22rem;
 $briefing-transition: 200ms ease;
+$shot-length: $space-4;
+$shot-width: $space-1;
+$explosion-size: $space-6 * 1.5;
+$explosion-duration: 700ms;
 
 .flyingSaucer {
     display: none;
@@ -159,6 +163,59 @@ $briefing-transition: 200ms ease;
     }
 }
 
+.field {
+    display: grid;
+    gap: $space-1;
+    margin: 0 0 $space-4;
+}
+
+.label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+}
+
+.input {
+    width: 100%;
+    padding: $space-2 $space-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    color: $color-text;
+    font: inherit;
+    transition: border-color $transition-fast;
+
+    &:hover {
+        border-color: $color-muted;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+
+        border-color: $color-accent;
+    }
+}
+
+.name {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    max-width: $space-6 * 2;
+    overflow: hidden;
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm * 0.8;
+    line-height: $line-height-tight;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 $space-1 $color-bg;
+    translate: -50% $space-1;
+    transition: opacity $transition-fast;
+
+    .ship[data-destroyed] & {
+        opacity: 0;
+    }
+}
+
 .actions {
     display: flex;
     gap: $space-2;
@@ -256,6 +313,106 @@ $briefing-transition: 200ms ease;
     to {
         filter: brightness(1.5);
     }
+}
+
+.ship > svg {
+    .ship[data-damaged] & {
+        filter: drop-shadow(0 0 $space-2 $color-error);
+        animation: sputter 0.4s steps(2) infinite;
+    }
+
+    .ship[data-destroyed] & {
+        animation: wreck $explosion-duration ease-in forwards;
+    }
+}
+
+.explosion {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: $explosion-size;
+    aspect-ratio: 1;
+    border-radius: $radius-full;
+    background: radial-gradient(
+        circle,
+        $color-text,
+        $color-accent 30%,
+        color.change($color-accent, $alpha: 0.3) 55%,
+        transparent 70%
+    );
+    opacity: 0;
+    translate: -50% -50%;
+    scale: 0;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: $shot-width solid color.change($color-accent, $alpha: 0.6);
+        border-radius: inherit;
+    }
+
+    .ship[data-destroyed] & {
+        animation: explode $explosion-duration ease-out forwards;
+    }
+}
+
+@keyframes wreck {
+    30% {
+        opacity: 1;
+        scale: 1.2;
+        rotate: 12deg;
+    }
+
+    to {
+        opacity: 0;
+        scale: 0;
+        rotate: -30deg;
+    }
+}
+
+@keyframes sputter {
+    50% {
+        opacity: 0.6;
+        translate: $shot-width 0;
+    }
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        scale: 0.2;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 1.4;
+    }
+}
+
+.shots {
+    position: fixed;
+    inset: 0;
+    z-index: 38;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.shot {
+    position: absolute;
+    top: calc(#{$shot-width} / -2);
+    left: calc(#{$shot-length} / -2);
+    width: $shot-length;
+    height: $shot-width;
+    border-radius: $radius-full;
+    background: $color-accent;
+    box-shadow: 0 0 $space-2 $color-accent;
+    filter: hue-rotate(var(--hue, 0deg));
+    will-change: translate;
 }
 
 .escort {

@@ -5,10 +5,16 @@ export default defineSchema({
     ships: defineTable({
         shipId: v.string(),
         path: v.string(),
+        name: v.optional(v.string()),
         x: v.number(),
         y: v.number(),
         tilt: v.number(),
         beam: v.boolean(),
+        firedAt: v.optional(v.number()),
+        aimX: v.optional(v.number()),
+        aimY: v.optional(v.number()),
+        damage: v.optional(v.number()),
+        destroyedAt: v.optional(v.number()),
         updatedAt: v.number(),
     })
         .index("by_ship", ["shipId"])

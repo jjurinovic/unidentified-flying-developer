@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Ufo } from "../call-to-action/ufo/Ufo";
 import styles from "./FlyingSaucer.module.scss";
 
@@ -13,6 +13,15 @@ const SCROLL_EDGE = 96;
 const BEAM_LENGTH = 240;
 const BEAM_SAMPLE_INTERVAL = 0.1;
 const FLEET_SMOOTHING = 10;
+const FIRE_COOLDOWN = 0.3;
+const SHOT_SPEED = 900;
+const SHOT_LIFETIME = 1;
+const HULL_RADIUS_X = 0.45;
+const HULL_RADIUS_Y = 0.5;
+const HULL_HITS = 2;
+const WRECK_DURATION = 0.7;
+const PENDING_HIT_MS = 1500;
+const NAME_LENGTH = 20;
 const ABDUCTABLE =
     "h1, h2, h3, h4, p, li, img, svg, a, button, blockquote, figure, time, dt, dd, label";
 
@@ -25,22 +34,62 @@ export interface ShipPosition {
     beam: boolean;
 }
 
+export interface Aim {
+    x: number;
+    y: number;
+}
+
+export interface ShipShot {
+    at: number;
+    aimX: number;
+    aimY: number;
+}
+
 export interface FleetShip extends ShipPosition {
     id: string;
+    name?: string;
+    shot?: ShipShot;
+    damage?: number;
+    destroyed?: boolean;
 }
 
 interface FlyingSaucerProps {
     pilots?: number;
     fleet?: FleetShip[];
-    onTakeoff?: () => void;
+    defaultName?: string;
+    damage?: number;
+    destroyed?: boolean;
+    onTakeoff?: (name: string) => void;
     onMove?: (position: ShipPosition) => void;
+    onFire?: (aim: Aim) => void;
+    onHit?: (id: string) => void;
     onLand?: () => void;
 }
 
+type EscortTarget = Omit<FleetShip, "id">;
+
 interface Escort extends ShipPosition {
-    target: ShipPosition;
+    target: EscortTarget;
+    hitAt: number;
+    localHits: number;
 }
-type Action = "left" | "right" | "up" | "down" | "beam";
+
+interface Shot {
+    element: HTMLElement;
+    owner: string | null;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    age: number;
+}
+
+interface IncomingShot {
+    owner: string;
+    aim: Aim;
+}
+
+type Action = "left" | "right" | "up" | "down" | "beam" | "fire";
 
 const KEYS: Record<string, Action> = {
     ArrowLeft: "left",
@@ -52,6 +101,7 @@ const KEYS: Record<string, Action> = {
     ArrowDown: "down",
     KeyS: "down",
     Space: "beam",
+    KeyX: "fire",
 };
 
 const isEditable = (target: EventTarget | null) =>
@@ -91,8 +141,13 @@ const drop = (element: Element, animation: Animation) => {
 export const FlyingSaucer = ({
     pilots = 0,
     fleet = [],
+    defaultName = "",
+    damage = 0,
+    destroyed = false,
     onTakeoff,
     onMove,
+    onFire,
+    onHit,
     onLand,
 }: FlyingSaucerProps) => {
     const titleId = useId();
@@ -100,13 +155,19 @@ export const FlyingSaucer = ({
     const launcherRef = useRef<HTMLButtonElement>(null);
     const dialogRef = useRef<HTMLDialogElement>(null);
     const shipRef = useRef<HTMLDivElement>(null);
+    const shotsRef = useRef<HTMLDivElement>(null);
     const [phase, setPhase] = useState<Phase>("docked");
-    const callbacksRef = useRef({ onTakeoff, onMove, onLand });
+    const [name, setName] = useState("");
+    const pilotName = name.trim();
+    const callbacksRef = useRef({ onTakeoff, onMove, onFire, onHit, onLand });
+    const pilotRef = useRef({ name: "", damage, destroyed });
     const escortsRef = useRef(new Map<string, Escort>());
     const escortElementsRef = useRef(new Map<string, HTMLElement>());
+    const incomingShotsRef = useRef<IncomingShot[]>([]);
 
     useEffect(() => {
-        callbacksRef.current = { onTakeoff, onMove, onLand };
+        callbacksRef.current = { onTakeoff, onMove, onFire, onHit, onLand };
+        pilotRef.current = { name: pilotName, damage, destroyed };
     });
 
     useEffect(() => {
@@ -119,11 +180,21 @@ export const FlyingSaucer = ({
         }
         for (const { id, ...target } of fleet) {
             const escort = escorts.get(id);
-            if (escort) {
-                escort.target = target;
-            } else {
-                escorts.set(id, { ...target, target });
+            if (!escort) {
+                const { x, y, tilt, beam } = target;
+                escorts.set(id, { x, y, tilt, beam, target, hitAt: -Infinity, localHits: 0 });
+                continue;
             }
+            if (target.shot && target.shot.at !== escort.target.shot?.at) {
+                incomingShotsRef.current.push({
+                    owner: id,
+                    aim: { x: target.shot.aimX, y: target.shot.aimY },
+                });
+            }
+            if (target.damage !== escort.target.damage) {
+                escort.localHits = 0;
+            }
+            escort.target = target;
         }
     }, [fleet]);
 
@@ -131,7 +202,8 @@ export const FlyingSaucer = ({
         const root = rootRef.current;
         const ship = shipRef.current;
         const launcher = launcherRef.current;
-        if (phase !== "flying" || !root || !ship || !launcher) {
+        const layer = shotsRef.current;
+        if (phase !== "flying" || !root || !ship || !launcher || !layer) {
             return;
         }
 
@@ -139,14 +211,17 @@ export const FlyingSaucer = ({
             document.activeElement.blur();
         }
 
-        const dock = launcher.getBoundingClientRect();
         const size = ship.getBoundingClientRect();
         const state = {
-            x: dock.left + dock.width / 2 - size.width / 2,
-            y: dock.top + dock.height / 2 - size.height / 2,
+            x: 0,
+            y: 0,
             vx: 0,
-            vy: -TAKEOFF_SPEED,
+            vy: 0,
             sampleTimer: 0,
+            aimX: 0,
+            aimY: -1,
+            cooldown: 0,
+            wreck: 0,
         };
         const input: Record<Action, boolean> = {
             left: false,
@@ -154,8 +229,99 @@ export const FlyingSaucer = ({
             up: false,
             down: false,
             beam: false,
+            fire: false,
         };
         const abducted = new Map<Element, Animation>();
+        let shots: Shot[] = [];
+        incomingShotsRef.current = [];
+
+        const dock = launcher.getBoundingClientRect();
+        state.x = dock.left + dock.width / 2 - size.width / 2;
+        state.y = dock.top + dock.height / 2 - size.height / 2;
+        state.vy = -TAKEOFF_SPEED;
+
+        const damageOf = (escort: Escort, now: number) =>
+            (escort.target.damage ?? 0) +
+            (now - escort.hitAt < PENDING_HIT_MS ? escort.localHits : 0);
+
+        const isWrecked = (escort: Escort, now: number) =>
+            Boolean(escort.target.destroyed) || damageOf(escort, now) >= HULL_HITS;
+
+        const touchesHull = (shot: Shot, x: number, y: number) =>
+            ((shot.x - x) / (size.width * HULL_RADIUS_X)) ** 2 +
+                ((shot.y - y) / (size.height * HULL_RADIUS_Y)) ** 2 <
+            1;
+
+        const spawnShot = (owner: string | null, x: number, y: number, aim: Aim) => {
+            const element = document.createElement("span");
+            element.className = styles.shot ?? "";
+            if (owner) {
+                element.style.setProperty("--hue", `${hueOf(owner)}deg`);
+            }
+            element.style.rotate = `${Math.atan2(aim.y, aim.x)}rad`;
+            layer.append(element);
+            shots.push({
+                element,
+                owner,
+                x,
+                y,
+                vx: aim.x * SHOT_SPEED,
+                vy: aim.y * SHOT_SPEED,
+                age: 0,
+            });
+        };
+
+        const strike = (shot: Shot, now: number) => {
+            if (shot.owner !== null) {
+                return (
+                    state.wreck <= 0 &&
+                    touchesHull(
+                        shot,
+                        state.x + size.width / 2,
+                        state.y + size.height / 2 + window.scrollY,
+                    )
+                );
+            }
+            for (const [id, escort] of escortsRef.current) {
+                if (
+                    !isWrecked(escort, now) &&
+                    touchesHull(shot, escort.x * window.innerWidth, escort.y)
+                ) {
+                    escort.localHits =
+                        now - escort.hitAt < PENDING_HIT_MS ? escort.localHits + 1 : 1;
+                    escort.hitAt = now;
+                    callbacksRef.current.onHit?.(id);
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        const updateShots = (dt: number) => {
+            const now = performance.now();
+            for (const { owner, aim } of incomingShotsRef.current.splice(0)) {
+                const escort = escortsRef.current.get(owner);
+                if (escort && !isWrecked(escort, now)) {
+                    spawnShot(owner, escort.x * window.innerWidth, escort.y, aim);
+                }
+            }
+            shots = shots.filter((shot) => {
+                shot.age += dt;
+                shot.x += shot.vx * dt;
+                shot.y += shot.vy * dt;
+                if (
+                    shot.age > SHOT_LIFETIME ||
+                    shot.x < 0 ||
+                    shot.x > window.innerWidth ||
+                    strike(shot, now)
+                ) {
+                    shot.element.remove();
+                    return false;
+                }
+                shot.element.style.translate = `${shot.x}px ${shot.y - window.scrollY}px`;
+                return true;
+            });
+        };
 
         const release = (keep: Set<Element> = new Set()) => {
             for (const [element, animation] of abducted) {
@@ -192,9 +358,25 @@ export const FlyingSaucer = ({
         };
 
         const update = (dt: number) => {
+            if (pilotRef.current.destroyed && state.wreck <= 0) {
+                state.wreck = WRECK_DURATION;
+                release();
+            }
+            if (state.wreck > 0) {
+                state.wreck -= dt;
+                if (state.wreck <= 0) {
+                    setPhase("docked");
+                }
+                return;
+            }
+
             const ax = Number(input.right) - Number(input.left);
             const ay = Number(input.down) - Number(input.up);
             const length = Math.hypot(ax, ay) || 1;
+            if (ax !== 0 || ay !== 0) {
+                state.aimX = ax / length;
+                state.aimY = ay / length;
+            }
             state.vx += (ax / length) * ACCELERATION * dt;
             state.vy += (ay / length) * ACCELERATION * dt;
             const damping = Math.exp(-DRAG * dt);
@@ -242,9 +424,23 @@ export const FlyingSaucer = ({
             } else if (abducted.size > 0) {
                 release();
             }
+
+            state.cooldown -= dt;
+            if (input.fire && state.cooldown <= 0) {
+                state.cooldown = FIRE_COOLDOWN;
+                const aim = { x: state.aimX, y: state.aimY };
+                spawnShot(
+                    null,
+                    state.x + size.width / 2,
+                    state.y + size.height / 2 + window.scrollY,
+                    aim,
+                );
+                callbacksRef.current.onFire?.(aim);
+            }
         };
 
         const steerEscorts = (dt: number) => {
+            const now = performance.now();
             const blend = 1 - Math.exp(-FLEET_SMOOTHING * dt);
             for (const [id, escort] of escortsRef.current) {
                 escort.x += (escort.target.x - escort.x) * blend;
@@ -258,14 +454,23 @@ export const FlyingSaucer = ({
                 const left = escort.x * window.innerWidth - size.width / 2;
                 const top = escort.y - window.scrollY - size.height / 2;
                 element.style.transform = `translate3d(${left}px, ${top}px, 0) rotate(${escort.tilt}deg)`;
-                element.toggleAttribute("data-beam", escort.beam);
+                const wrecked = isWrecked(escort, now);
+                element.toggleAttribute("data-beam", escort.beam && !wrecked);
+                element.toggleAttribute("data-damaged", damageOf(escort, now) > 0);
+                element.toggleAttribute("data-destroyed", wrecked);
             }
         };
 
         const draw = () => {
             const tilt = state.vx * TILT;
+            const wrecked = state.wreck > 0;
             ship.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${tilt}deg)`;
-            ship.toggleAttribute("data-beam", input.beam);
+            ship.toggleAttribute("data-beam", input.beam && !wrecked);
+            ship.toggleAttribute("data-damaged", pilotRef.current.damage > 0);
+            ship.toggleAttribute("data-destroyed", wrecked);
+            if (wrecked) {
+                return;
+            }
             callbacksRef.current.onMove?.({
                 x: (state.x + size.width / 2) / window.innerWidth,
                 y: state.y + size.height / 2 + window.scrollY,
@@ -308,11 +513,12 @@ export const FlyingSaucer = ({
             const dt = Math.min((now - last) / 1000, 0.05);
             update(dt);
             steerEscorts(dt);
+            updateShots(dt);
             last = now;
             draw();
             frame = requestAnimationFrame(loop);
         };
-        callbacksRef.current.onTakeoff?.();
+        callbacksRef.current.onTakeoff?.(pilotRef.current.name);
         draw();
         frame = requestAnimationFrame(loop);
 
@@ -322,6 +528,9 @@ export const FlyingSaucer = ({
             window.removeEventListener("keyup", onKey);
             window.removeEventListener("blur", resetInput);
             release();
+            for (const shot of shots) {
+                shot.element.remove();
+            }
             callbacksRef.current.onLand?.();
         };
     }, [phase]);
@@ -331,10 +540,17 @@ export const FlyingSaucer = ({
             setPhase("docked");
             return;
         }
+        if (!name) {
+            setName(defaultName);
+        }
         dialogRef.current?.showModal();
     };
 
-    const fly = () => {
+    const fly = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (!pilotName) {
+            return;
+        }
         dialogRef.current?.close();
         setPhase("flying");
     };
@@ -370,51 +586,75 @@ export const FlyingSaucer = ({
             </button>
 
             <dialog ref={dialogRef} className={styles.briefing} aria-labelledby={titleId}>
-                <p className={styles.eyebrow}>Unidentified flying object</p>
-                <h2 id={titleId} className={styles.title}>
-                    Take the wheel
-                </h2>
-                <p className={styles.text}>
-                    The ship is yours. Fly it around the page and beam up anything that looks
-                    interesting. It all comes back down, promise.
-                </p>
-                {pilots > 0 && (
-                    <p className={styles.radar}>
-                        {pilots} {pilots === 1 ? "pilot is" : "pilots are"} in the air right now.
+                <form onSubmit={fly}>
+                    <p className={styles.eyebrow}>Unidentified flying object</p>
+                    <h2 id={titleId} className={styles.title}>
+                        Take the wheel
+                    </h2>
+                    <p className={styles.text}>
+                        The ship is yours. Fly it around the page and beam up anything that looks
+                        interesting. It all comes back down, promise. Other pilots are fair game:
+                        two hits and they are gone.
                     </p>
-                )}
-                <dl className={styles.controls}>
-                    <div>
-                        <dt>
-                            <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>
-                        </dt>
-                        <dd>Fly</dd>
+                    {pilots > 0 && (
+                        <p className={styles.radar}>
+                            {pilots} {pilots === 1 ? "pilot is" : "pilots are"} in the air right
+                            now.
+                        </p>
+                    )}
+                    <dl className={styles.controls}>
+                        <div>
+                            <dt>
+                                <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>
+                            </dt>
+                            <dd>Fly</dd>
+                        </div>
+                        <div>
+                            <dt>
+                                <kbd>Space</kbd>
+                            </dt>
+                            <dd>Beam up</dd>
+                        </div>
+                        <div>
+                            <dt>
+                                <kbd>X</kbd>
+                            </dt>
+                            <dd>Shoot</dd>
+                        </div>
+                        <div>
+                            <dt>
+                                <kbd>Esc</kbd>
+                            </dt>
+                            <dd>Land</dd>
+                        </div>
+                    </dl>
+                    <label className={styles.field}>
+                        <span className={styles.label}>Pilot name</span>
+                        <input
+                            className={styles.input}
+                            value={name}
+                            onChange={(event) => setName(event.target.value)}
+                            required
+                            pattern=".*\S.*"
+                            maxLength={NAME_LENGTH}
+                            autoComplete="nickname"
+                            spellCheck={false}
+                            autoFocus
+                        />
+                    </label>
+                    <div className={styles.actions}>
+                        <button
+                            type="button"
+                            className={styles.secondary}
+                            onClick={() => dialogRef.current?.close()}
+                        >
+                            Not now
+                        </button>
+                        <button type="submit" className={styles.primary}>
+                            Fly
+                        </button>
                     </div>
-                    <div>
-                        <dt>
-                            <kbd>Space</kbd>
-                        </dt>
-                        <dd>Beam up</dd>
-                    </div>
-                    <div>
-                        <dt>
-                            <kbd>Esc</kbd>
-                        </dt>
-                        <dd>Land</dd>
-                    </div>
-                </dl>
-                <div className={styles.actions}>
-                    <button
-                        type="button"
-                        className={styles.secondary}
-                        onClick={() => dialogRef.current?.close()}
-                    >
-                        Not now
-                    </button>
-                    <button type="button" className={styles.primary} onClick={fly} autoFocus>
-                        Fly
-                    </button>
-                </div>
+                </form>
             </dialog>
 
             {phase === "flying" && (
@@ -436,11 +676,16 @@ export const FlyingSaucer = ({
                         >
                             <span className={styles.beam} />
                             <Ufo />
+                            <span className={styles.explosion} />
+                            {escort.name && <span className={styles.name}>{escort.name}</span>}
                         </div>
                     ))}
+                    <div ref={shotsRef} className={styles.shots} aria-hidden="true" />
                     <div ref={shipRef} className={styles.ship} aria-hidden="true">
                         <span className={styles.beam} />
                         <Ufo />
+                        <span className={styles.explosion} />
+                        <span className={styles.name}>{pilotName}</span>
                     </div>
                 </>
             )}

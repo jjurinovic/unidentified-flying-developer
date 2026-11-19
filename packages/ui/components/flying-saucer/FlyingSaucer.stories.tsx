@@ -9,7 +9,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    "Docks in the bottom right corner on desktop. Click it, press Fly, then use the arrow keys to fly and space to beam things up.",
+                    "Docks in the bottom right corner on desktop. Click it, press Fly, then use the arrow keys to fly, space to beam things up and X to shoot.",
             },
             story: { inline: false, iframeHeight: 480 },
         },
@@ -39,8 +39,18 @@ export const WithFleet: Story = {
     args: {
         pilots: 3,
         fleet: [
-            { id: "ufo-7f3", x: 0.3, y: 160, tilt: -6, beam: true },
-            { id: "ufo-a21", x: 0.7, y: 320, tilt: 4, beam: false },
+            { id: "ufo-7f3", name: "Zorg", x: 0.3, y: 160, tilt: -6, beam: true },
+            { id: "ufo-a21", name: "Mulder", x: 0.7, y: 320, tilt: 4, beam: false },
+        ],
+    },
+};
+
+export const UnderFire: Story = {
+    args: {
+        pilots: 2,
+        fleet: [
+            { id: "ufo-7f3", x: 0.3, y: 200, tilt: 0, beam: false, damage: 1 },
+            { id: "ufo-a21", x: 0.7, y: 200, tilt: 0, beam: false, destroyed: true },
         ],
     },
 };

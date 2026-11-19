@@ -205,13 +205,16 @@ Spam protection is a hidden honeypot field (bots get a fake success), a minimum 
 
 ### Flying saucer
 
-On desktop, a saucer docks in the bottom right corner of every page. Visitors open a short briefing, press Fly and steer it with the arrow keys or WASD; holding space beams up whatever is below. `FlyingSaucer` in `@ufd/ui` only knows about props: the number of pilots for the badge, the other ships to draw, and callbacks for takeoff, movement and landing.
+On desktop, a saucer docks in the bottom right corner of every page. Visitors open a short briefing, enter a pilot name (remembered in `localStorage`), press Fly and steer it with the arrow keys or WASD; holding space beams up whatever is below, and X shoots in the direction of flight. `FlyingSaucer` in `@ufd/ui` only knows about props: the number of pilots for the badge, the other ships to draw, the damage and state of the own ship, and callbacks for takeoff, movement, firing, hits and landing.
 
 `fleet/Fleet.tsx` connects it to [Convex](https://www.convex.dev) so pilots on the same page see each other:
 
 - Visitors who are not flying never open a WebSocket. The badge comes from a single HTTP query (`ships.count`) on page load and after landing.
 - On takeoff, a `ConvexClient` subscribes to `ships.list` for the current path and sends `ships.move` at most five times per second, only when the ship moved, plus a heartbeat every five seconds. Other ships are interpolated between updates.
 - Landing, closing the tab or leaving the page calls `ships.land`. Ships that stopped sending are hidden after twelve seconds and deleted by the next takeoff.
+- Firing calls `ships.fire`, which stores the time and direction of the last shot so other pilots can draw it from that ship. Shots are simulated locally and only the shooter checks for hits, then calls `ships.hit`. The server rejects hits from destroyed ships, between pages, too far apart vertically or more than two seconds after the last shot.
+- Ships take two hits. The first one leaves them sputtering, the second one blows them up: the server stops accepting their `ships.move` calls, the pilot is sent back to the dock right after the explosion and landing removes the wreck.
+- Every ship shows its pilot name underneath. `ships.move` sends it along, trimmed to 20 characters on the server, and moves without a name are ignored.
 - Positions are stored as a fraction of the viewport width and pixels from the top of the document, so ships line up roughly across screen sizes.
 
 Without `NEXT_PUBLIC_CONVEX_URL` the saucer still flies, just alone.
