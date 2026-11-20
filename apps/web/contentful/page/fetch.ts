@@ -12,10 +12,11 @@ export const getPageEntry = async (slug: string) => {
     "use cache";
     cacheLife("max");
 
+    const preview = await isPreview();
     const data = await queryContentful(PageQuery, {
         slug,
         blocksLimit: BLOCKS_LIMIT,
-        preview: await isPreview(),
+        preview,
     });
 
     cacheTag(cacheTags.contentType("page"), ...entryTagsIn(data));
@@ -27,9 +28,10 @@ export const getPageSlugs = async () => {
     cacheLife("max");
     cacheTag(cacheTags.contentType("page"));
 
+    const preview = await isPreview();
     const data = await queryContentful(PageSlugsQuery, {
         limit: SLUGS_LIMIT,
-        preview: await isPreview(),
+        preview,
     });
 
     return normalizePageSlugs(data);

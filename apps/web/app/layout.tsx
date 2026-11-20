@@ -17,8 +17,10 @@ export const generateMetadata = async (): Promise<Metadata> => {
     return { metadataBase: new URL(siteUrl()), ...metadata };
 };
 
-const Preview = async () =>
-    (await isPreview()) ? <PreviewBanner exitAction={exitPreview} /> : null;
+const Preview = async () => {
+    const preview = await isPreview();
+    return preview ? <PreviewBanner exitAction={exitPreview} /> : null;
+};
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
     const { header, footer } = await getSiteSettings();

@@ -9,8 +9,12 @@ export const slugParams = (slugs: string[]) =>
     (slugs.length > 0 ? slugs : [PLACEHOLDER_SLUG]).map((slug) => ({ slug }));
 
 export const pageParams = async () => {
-    const slugs = new Set([HOME_SLUG, ...(await getPageSlugs())]);
+    const pageSlugs = await getPageSlugs();
+    const slugs = new Set([HOME_SLUG, ...pageSlugs]);
     return [...slugs].map((slug) => ({ slug: pageSegments(slug) }));
 };
 
-export const articleParams = async () => slugParams(await getArticleSlugs());
+export const articleParams = async () => {
+    const slugs = await getArticleSlugs();
+    return slugParams(slugs);
+};

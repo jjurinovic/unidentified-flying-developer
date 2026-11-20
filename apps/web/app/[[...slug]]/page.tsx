@@ -13,9 +13,13 @@ export const instant = false;
 export const generateStaticParams = pageParams;
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
-    const slug = pageSlugFromSegments((await params).slug);
-    const page = slug && (await getPageEntry(slug));
-    if (!slug || !page) {
+    const { slug: segments } = await params;
+    const slug = pageSlugFromSegments(segments);
+    if (!slug) {
+        return {};
+    }
+    const page = await getPageEntry(slug);
+    if (!page) {
         return {};
     }
 
@@ -26,8 +30,12 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 };
 
 const ContentPage = async ({ params }: Props) => {
-    const slug = pageSlugFromSegments((await params).slug);
-    const page = slug && (await getPageEntry(slug));
+    const { slug: segments } = await params;
+    const slug = pageSlugFromSegments(segments);
+    if (!slug) {
+        notFound();
+    }
+    const page = await getPageEntry(slug);
     if (!page) {
         notFound();
     }

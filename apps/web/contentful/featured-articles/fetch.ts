@@ -9,7 +9,8 @@ export const getFeaturedArticles = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(FeaturedArticlesQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(FeaturedArticlesQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeFeaturedArticles(data);

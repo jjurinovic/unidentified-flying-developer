@@ -9,7 +9,8 @@ export const getTimeline = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(TimelineQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(TimelineQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeTimeline(data);

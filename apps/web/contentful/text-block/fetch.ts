@@ -9,7 +9,8 @@ export const getTextBlock = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(TextBlockQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(TextBlockQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeTextBlock(data);

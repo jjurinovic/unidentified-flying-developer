@@ -9,7 +9,8 @@ export const getStats = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(StatsQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(StatsQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeStats(data);

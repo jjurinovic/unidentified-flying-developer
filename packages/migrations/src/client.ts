@@ -145,8 +145,9 @@ export const createClient = (config: ContentfulConfig) => {
             fields: EntryFields,
             { publish = true }: { publish?: boolean } = {},
         ) {
+            const localized = await localize(fields);
             const entry = await request<Entry>("POST", "/entries", {
-                body: { fields: await localize(fields) },
+                body: { fields: localized },
                 headers: { "X-Contentful-Content-Type": contentTypeId },
             });
             return publish ? publishEntry(entry) : entry;
@@ -159,8 +160,9 @@ export const createClient = (config: ContentfulConfig) => {
             { publish = true }: { publish?: boolean } = {},
         ) {
             const existing = await getOrNull<Entry>(`/entries/${id}`);
+            const localized = await localize(fields);
             const entry = await request<Entry>("PUT", `/entries/${id}`, {
-                body: { fields: await localize(fields) },
+                body: { fields: localized },
                 headers: existing
                     ? versionHeader(existing.sys.version)
                     : { "X-Contentful-Content-Type": contentTypeId },

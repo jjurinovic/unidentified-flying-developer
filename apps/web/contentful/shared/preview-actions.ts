@@ -7,6 +7,7 @@ export const exitPreview = async () => {
     const draft = await draftMode();
     draft.disable();
 
-    const referer = (await headers()).get("referer");
+    const requestHeaders = await headers();
+    const referer = requestHeaders.get("referer");
     redirect(referer ? new URL(referer).pathname : "/");
 };

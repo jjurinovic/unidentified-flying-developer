@@ -12,10 +12,11 @@ export const getSiteSettings = async () => {
     "use cache";
     cacheLife("max");
 
+    const preview = await isPreview();
     const data = await queryContentful(SiteSettingsQuery, {
         id: SITE_SETTINGS_ENTRY_ID,
         navigationLimit: NAVIGATION_LIMIT,
-        preview: await isPreview(),
+        preview,
     });
 
     cacheTag(cacheTags.entry(SITE_SETTINGS_ENTRY_ID), ...entryTagsIn(data));

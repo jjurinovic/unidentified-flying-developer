@@ -22,16 +22,34 @@ export const blockMarkdown = {
         const articleList = await getArticleList(id);
         return articleList ? articleListToMarkdown(articleList) : "";
     },
-    AskTheAlien: async (id) => askTheAlienToMarkdown(await getAskTheAlien(id)),
+    AskTheAlien: async (id) => {
+        const askTheAlien = await getAskTheAlien(id);
+        return askTheAlienToMarkdown(askTheAlien);
+    },
     CallToAction: async (id) => {
         const callToAction = await getCallToAction(id);
         return callToAction ? callToActionToMarkdown(callToAction) : "";
     },
-    Faq: async (id) => faqToMarkdown(await getFaq(id)),
-    FeaturedArticles: async (id) => featuredArticlesToMarkdown(await getFeaturedArticles(id)),
-    Stats: async (id) => statsToMarkdown(await getStats(id)),
-    TextBlock: async (id) => textBlockToMarkdown(await getTextBlock(id)),
-    Timeline: async (id) => timelineToMarkdown(await getTimeline(id)),
+    Faq: async (id) => {
+        const faq = await getFaq(id);
+        return faqToMarkdown(faq);
+    },
+    FeaturedArticles: async (id) => {
+        const featuredArticles = await getFeaturedArticles(id);
+        return featuredArticlesToMarkdown(featuredArticles);
+    },
+    Stats: async (id) => {
+        const stats = await getStats(id);
+        return statsToMarkdown(stats);
+    },
+    TextBlock: async (id) => {
+        const textBlock = await getTextBlock(id);
+        return textBlockToMarkdown(textBlock);
+    },
+    Timeline: async (id) => {
+        const timeline = await getTimeline(id);
+        return timelineToMarkdown(timeline);
+    },
 } satisfies Record<PageBlockTypename, BlockMarkdown>;
 
 export const blocksToMarkdown = (blocks: BlockReference[]): Promise<string[]> =>

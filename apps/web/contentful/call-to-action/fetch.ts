@@ -9,7 +9,8 @@ export const getCallToAction = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(CallToActionQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(CallToActionQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeCallToAction(data);

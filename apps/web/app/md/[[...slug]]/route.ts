@@ -8,11 +8,16 @@ import { pageParams } from "@/lib/static-params";
 export const generateStaticParams = pageParams;
 
 export const GET = async (_request: Request, { params }: RouteContext<"/md/[[...slug]]">) => {
-    const slug = pageSlugFromSegments((await params).slug);
-    const page = slug && (await getPageEntry(slug));
+    const { slug: segments } = await params;
+    const slug = pageSlugFromSegments(segments);
+    if (!slug) {
+        return markdownNotFound();
+    }
+    const page = await getPageEntry(slug);
     if (!page) {
         return markdownNotFound();
     }
 
-    return markdownResponse(pageToMarkdown(page, await blocksToMarkdown(page.blocks)));
+    const blocks = await blocksToMarkdown(page.blocks);
+    return markdownResponse(pageToMarkdown(page, blocks));
 };

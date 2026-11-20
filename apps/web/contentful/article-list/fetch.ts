@@ -20,10 +20,11 @@ export const getArticleCards = async ({
     "use cache";
     cacheLife("max");
 
+    const preview = await isPreview();
     const data = await queryContentful(ArticlesQuery, {
         limit: limit ?? DEFAULT_LIMIT,
         where: categoryId ? { category: { sys: { id: categoryId } } } : {},
-        preview: await isPreview(),
+        preview,
     });
 
     cacheTag(cacheTags.contentType("article"), ...entryTagsIn(data));
@@ -42,7 +43,8 @@ export const getArticleListSettings = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(ArticleListQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(ArticleListQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
     return normalizeArticleListSettings(data);

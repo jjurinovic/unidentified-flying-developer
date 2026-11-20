@@ -10,7 +10,8 @@ export const getFaq = async (id: string): Promise<FaqProps> => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(FaqQuery, { id, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(FaqQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
 

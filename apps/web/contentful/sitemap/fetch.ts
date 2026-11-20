@@ -11,7 +11,8 @@ export const getSitemapEntries = async () => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(SitemapQuery, { limit: LIMIT, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(SitemapQuery, { limit: LIMIT, preview });
 
     cacheTag(cacheTags.contentType("page"), cacheTags.contentType("article"), ...entryTagsIn(data));
     return normalizeSitemap(data);

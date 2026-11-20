@@ -11,7 +11,8 @@ export const getArticle = async (slug: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(ArticleQuery, { slug, preview: await isPreview() });
+    const preview = await isPreview();
+    const data = await queryContentful(ArticleQuery, { slug, preview });
 
     cacheTag(cacheTags.contentType("article"), ...entryTagsIn(data));
     return normalizeArticle(data);
@@ -22,9 +23,10 @@ export const getArticleSlugs = async () => {
     cacheLife("max");
     cacheTag(cacheTags.contentType("article"));
 
+    const preview = await isPreview();
     const data = await queryContentful(ArticleSlugsQuery, {
         limit: SLUGS_LIMIT,
-        preview: await isPreview(),
+        preview,
     });
 
     return normalizeArticleSlugs(data);
