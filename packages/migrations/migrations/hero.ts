@@ -67,5 +67,20 @@ export const getHeroMigration = (): ComponentMigration => ({
         4: (migration) => {
             migration.editContentType("hero").name("🧱 Block › Hero");
         },
+        5: (migration) => {
+            const hero = migration.editContentType("hero");
+
+            hero.createField("character")
+                .name("Character")
+                .type("Link")
+                .linkType("Asset")
+                .validations(imageValidations);
+
+            hero.moveField("character").afterField("backgroundImage");
+            hero.changeFieldControl("character", "builtin", "assetLinkEditor", {
+                helpText:
+                    "A cut-out with a transparent background (PNG or WebP). When set, it is shown over an animated space scene instead of the background image.",
+            });
+        },
     },
 });

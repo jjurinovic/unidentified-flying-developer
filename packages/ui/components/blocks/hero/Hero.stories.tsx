@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ufoImage } from "../../../.storybook/fixtures";
+import { alienImage, ufoImage } from "../../../.storybook/fixtures";
 import { Hero } from "./Hero";
 
 const meta = {
@@ -21,6 +21,13 @@ export const Default: Story = {};
 
 export const FocalPoint: Story = {
     args: { image: { ...ufoImage, focalPoint: { x: 85, y: 50 } } },
+};
+
+export const WithCharacter: Story = {
+    args: {
+        image: undefined,
+        character: alienImage,
+    },
 };
 
 export const WithoutImage: Story = { args: { image: undefined } };

@@ -8,6 +8,13 @@ export const ufoImage: ImageData = {
     alt: "A flying saucer hovering over an empty field at night",
 };
 
+export const alienImage: ImageData = {
+    src: "/alien-developer.webp",
+    width: 1726,
+    height: 1729,
+    alt: "A green alien in a hoodie typing at a desk with floating code screens, a saucer-shaped mug and a small cactus",
+};
+
 const text = (value: string, ...marks: ("bold" | "italic" | "underline" | "code")[]) => ({
     type: "text" as const,
     value,

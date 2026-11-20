@@ -1,5 +1,5 @@
 import { graphql } from "../graphql";
-import { FocalImageFragment } from "../shared/image";
+import { FocalImageFragment, ImageFragment } from "../shared/image";
 import { LinkTargetFragment } from "../shared/link";
 
 export const HeroFragment = graphql(
@@ -13,11 +13,14 @@ export const HeroFragment = graphql(
             backgroundImage {
                 ...FocalImage
             }
+            character {
+                ...Image
+            }
             ctaLabel
             ctaTarget {
                 ...LinkTarget
             }
         }
     `,
-    [FocalImageFragment, LinkTargetFragment],
+    [FocalImageFragment, ImageFragment, LinkTargetFragment],
 );

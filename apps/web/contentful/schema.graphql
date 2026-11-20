@@ -615,6 +615,8 @@ input AssetFilter {
 type AssetLinkingCollections {
   entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
   entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  heroCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): HeroCollection
+  heroCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): HeroCursorCollection
   imageWithFocalPointCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): ImageWithFocalPointCollection
   imageWithFocalPointCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): ImageWithFocalPointCursorCollection
 }
@@ -1437,6 +1439,7 @@ enum FeaturedArticlesOrder {
 type Hero implements Entry & _Node {
   _id: ID!
   backgroundImage(locale: String, preview: Boolean, useFallbackLocale: Boolean, where: ImageWithFocalPointFilter): ImageWithFocalPoint
+  character(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
   contentfulMetadata: ContentfulMetadata!
   ctaLabel(locale: String, useFallbackLocale: Boolean): String
   ctaTarget(locale: String, preview: Boolean, useFallbackLocale: Boolean): HeroCtaTarget
@@ -1467,6 +1470,7 @@ input HeroFilter {
   OR: [HeroFilter]
   backgroundImage: cfImageWithFocalPointNestedFilter
   backgroundImage_exists: Boolean
+  character_exists: Boolean
   contentfulMetadata: ContentfulMetadataFilter
   ctaLabel: String
   ctaLabel_contains: String
@@ -3504,6 +3508,7 @@ input cfHeroNestedFilter {
   AND: [cfHeroNestedFilter]
   OR: [cfHeroNestedFilter]
   backgroundImage_exists: Boolean
+  character_exists: Boolean
   contentfulMetadata: ContentfulMetadataFilter
   ctaLabel: String
   ctaLabel_contains: String

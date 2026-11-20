@@ -72,6 +72,18 @@
     }
 }
 
+.text {
+    display: contents;
+
+    .scene & {
+        @include up(md) {
+            display: grid;
+            gap: $space-4;
+            justify-items: start;
+        }
+    }
+}
+
 .headline {
     max-width: 16ch;
     margin: 0;
@@ -188,4 +200,190 @@
     50% {
         transform: translateY(-#{$space-2});
     }
+}
+
+.scene {
+    background: $color-bg;
+
+    &::after {
+        background: linear-gradient(to top, $color-bg, color.change($color-bg, $alpha: 0) 35%);
+
+        @include up(md) {
+            background: linear-gradient(to top, $color-bg, color.change($color-bg, $alpha: 0) 35%);
+        }
+    }
+
+    .content {
+        @include up(md) {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            align-items: center;
+        }
+    }
+
+    .headline {
+        @include up(md) {
+            max-width: none;
+            font-size: $font-size-hero-split;
+        }
+    }
+}
+
+.space {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, $color-text 55%, transparent);
+}
+
+.nebula {
+    position: absolute;
+    inset: -25%;
+    background:
+        radial-gradient(
+            circle at 70% 40%,
+            color.change($color-accent, $alpha: 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 30% 70%,
+            color.change(color.adjust($color-accent, $hue: 80deg), $alpha: 0.1),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            color.change(color.adjust($color-accent, $hue: 110deg), $alpha: 0.08),
+            transparent 30%
+        );
+    filter: blur($space-5);
+    animation: nebula-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-drift {
+    to {
+        transform: translate(-6%, 4%) rotate(8deg) scale(1.1);
+    }
+}
+
+%stars {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+}
+
+.starsFar {
+    @extend %stars;
+
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, $color-text, transparent),
+        radial-gradient(1px 1px at 90px 140px, color.change($color-text, $alpha: 0.6), transparent),
+        radial-gradient(1px 1px at 160px 60px, $color-text, transparent),
+        radial-gradient(
+            1px 1px at 130px 190px,
+            color.change($color-accent, $alpha: 0.8),
+            transparent
+        );
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.starsNear {
+    @extend %stars;
+
+    background-image:
+        radial-gradient(1.5px 1.5px at 50px 80px, $color-text, transparent),
+        radial-gradient(
+            2px 2px at 250px 200px,
+            color.change($color-accent, $alpha: 0.9),
+            transparent
+        ),
+        radial-gradient(
+            1.5px 1.5px at 180px 290px,
+            color.change($color-text, $alpha: 0.8),
+            transparent
+        );
+    background-size: 320px 320px;
+    animation: star-drift 90s linear infinite;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes star-drift {
+    to {
+        background-position: -320px 320px;
+    }
+}
+
+.hud {
+    position: absolute;
+    top: $header-offset;
+    left: 0;
+    height: calc(100% - #{$header-offset} - #{$space-4});
+    aspect-ratio: 2 / 3;
+    fill: none;
+    stroke: color.change($color-accent, $alpha: 0.25);
+    stroke-width: 1.5;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: hud-draw 2.4s ease-out 0.3s forwards;
+}
+
+@keyframes hud-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.character {
+    order: -1;
+    justify-self: center;
+    width: min(100%, 26rem);
+    filter: drop-shadow(0 0 $space-5 color.change($color-accent, $alpha: 0.12));
+    animation: character-hover 6s ease-in-out infinite;
+
+    @include up(md) {
+        order: 0;
+        grid-column: 2;
+        justify-self: end;
+        width: 100%;
+        max-width: 44rem;
+    }
+}
+
+.characterImage {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes character-hover {
+    50% {
+        transform: translateY(-#{$space-2});
+    }
+}
+
+@include reduced-motion {
+    .nebula,
+    .starsFar,
+    .starsNear,
+    .character {
+        animation: none;
+    }
+
+    .hud {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}
+
+.initial {
+    color: $color-accent;
 }
