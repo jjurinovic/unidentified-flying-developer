@@ -21,6 +21,7 @@ const NAME_KEY = "ufd:pilot-name";
 interface Flight {
     client: ConvexClient;
     shipId: string;
+    token: string;
     name: string;
     lastSentAt: number;
     lastSent: ShipPosition | null;
@@ -95,6 +96,7 @@ export const Fleet = () => {
         flightRef.current = {
             client: new ConvexClient(CONVEX_URL),
             shipId: crypto.randomUUID(),
+            token: `${crypto.randomUUID()}${crypto.randomUUID()}`.replaceAll("-", ""),
             name,
             lastSentAt: 0,
             lastSent: null,
@@ -116,6 +118,7 @@ export const Fleet = () => {
         flight.client
             .mutation(api.ships.move, {
                 shipId: flight.shipId,
+                token: flight.token,
                 path: pathRef.current,
                 name: flight.name,
                 ...position,
@@ -129,7 +132,7 @@ export const Fleet = () => {
             return;
         }
         flight.client
-            .mutation(api.ships.fire, { shipId: flight.shipId, aimX: aim.x, aimY: aim.y })
+            .mutation(api.ships.fire, { token: flight.token, aimX: aim.x, aimY: aim.y })
             .catch(() => undefined);
     }, []);
 
@@ -139,7 +142,7 @@ export const Fleet = () => {
             return;
         }
         flight.client
-            .mutation(api.ships.hit, { shipId: flight.shipId, targetId })
+            .mutation(api.ships.hit, { token: flight.token, targetId })
             .catch(() => undefined);
     }, []);
 
@@ -152,7 +155,7 @@ export const Fleet = () => {
         setFlying(false);
         setHull({ damage: 0, destroyed: false });
         flight.client
-            .mutation(api.ships.land, { shipId: flight.shipId })
+            .mutation(api.ships.land, { token: flight.token })
             .catch(() => undefined)
             .finally(() => flight.client.close());
     }, []);

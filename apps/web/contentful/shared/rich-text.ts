@@ -1,5 +1,9 @@
 import type { ImageData } from "@ufd/ui/primitives/image/Image";
-import type { RichTextBlockType, RichTextMark, RichTextNode } from "@ufd/ui/primitives/rich-text/RichText";
+import type {
+    RichTextBlockType,
+    RichTextMark,
+    RichTextNode,
+} from "@ufd/ui/primitives/rich-text/RichText";
 import { readFragment, type FragmentOf } from "../graphql";
 import { ImageFragment, normalizeImage } from "./image";
 import { LinkTargetFragment, normalizeHref } from "./link";

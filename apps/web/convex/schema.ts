@@ -4,6 +4,7 @@ import { v } from "convex/values";
 export default defineSchema({
     ships: defineTable({
         shipId: v.string(),
+        token: v.string(),
         path: v.string(),
         name: v.optional(v.string()),
         x: v.number(),
@@ -18,6 +19,7 @@ export default defineSchema({
         updatedAt: v.number(),
     })
         .index("by_ship", ["shipId"])
+        .index("by_token", ["token"])
         .index("by_path", ["path"])
         .index("by_updated", ["updatedAt"]),
 });

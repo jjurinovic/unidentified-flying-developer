@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
         loaderFile: "./contentful/shared/image-loader.ts",
     },
     transpilePackages: ["@ufd/ui"],
+    headers: async () => [
+        {
+            source: "/:path*",
+            headers: [
+                { key: "X-Content-Type-Options", value: "nosniff" },
+                { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+                { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+                { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+                {
+                    key: "Content-Security-Policy",
+                    value: "frame-ancestors 'self' https://app.contentful.com",
+                },
+            ],
+        },
+    ],
     rewrites: async () => [
         { source: "/index.md", destination: "/md" },
         { source: "/blog/:slug([^/]+)\\.md", destination: "/md/blog/:slug" },

@@ -15,10 +15,18 @@ const NAME_LENGTH = 20;
 const clamp = (value: number, min: number, max: number) =>
     Number.isFinite(value) ? Math.min(Math.max(value, min), max) : min;
 
+const ID_LENGTH = 64;
+
 const findShip = (ctx: MutationCtx, shipId: string) =>
     ctx.db
         .query("ships")
         .withIndex("by_ship", (q) => q.eq("shipId", shipId))
+        .unique();
+
+const findOwnShip = (ctx: MutationCtx, token: string) =>
+    ctx.db
+        .query("ships")
+        .withIndex("by_token", (q) => q.eq("token", token))
         .unique();
 
 export const list = query({
@@ -77,6 +85,7 @@ export const count = query({
 export const move = mutation({
     args: {
         shipId: v.string(),
+        token: v.string(),
         path: v.string(),
         name: v.string(),
         x: v.number(),
@@ -84,9 +93,16 @@ export const move = mutation({
         tilt: v.number(),
         beam: v.boolean(),
     },
-    handler: async (ctx, { shipId, path, name, x, y, tilt, beam }) => {
+    handler: async (ctx, { shipId, token, path, name, x, y, tilt, beam }) => {
         const pilot = name.trim().slice(0, NAME_LENGTH);
-        if (!pilot || shipId.length > 64 || path.length > 256 || !path.startsWith("/")) {
+        if (
+            !pilot ||
+            shipId.length > ID_LENGTH ||
+            token.length < 32 ||
+            token.length > ID_LENGTH ||
+            path.length > 256 ||
+            !path.startsWith("/")
+        ) {
             return;
         }
 
@@ -100,12 +116,16 @@ export const move = mutation({
             beam,
             updatedAt: now,
         };
-        const ship = await findShip(ctx, shipId);
+        const ship = await findOwnShip(ctx, token);
 
         if (ship) {
-            if (ship.destroyedAt === undefined) {
+            if (ship.shipId === shipId && ship.destroyedAt === undefined) {
                 await ctx.db.patch(ship._id, position);
             }
+            return;
+        }
+
+        if (await findShip(ctx, shipId)) {
             return;
         }
 
@@ -117,14 +137,14 @@ export const move = mutation({
             await ctx.db.delete(_id);
         }
 
-        await ctx.db.insert("ships", { shipId, ...position });
+        await ctx.db.insert("ships", { shipId, token, ...position });
     },
 });
 
 export const fire = mutation({
-    args: { shipId: v.string(), aimX: v.number(), aimY: v.number() },
-    handler: async (ctx, { shipId, aimX, aimY }) => {
-        const ship = await findShip(ctx, shipId);
+    args: { token: v.string(), aimX: v.number(), aimY: v.number() },
+    handler: async (ctx, { token, aimX, aimY }) => {
+        const ship = await findOwnShip(ctx, token);
         const now = Date.now();
         const length = Math.hypot(aimX, aimY);
 
@@ -143,14 +163,10 @@ export const fire = mutation({
 });
 
 export const hit = mutation({
-    args: { shipId: v.string(), targetId: v.string() },
-    handler: async (ctx, { shipId, targetId }) => {
-        if (shipId === targetId) {
-            return;
-        }
-
+    args: { token: v.string(), targetId: v.string() },
+    handler: async (ctx, { token, targetId }) => {
         const [shooter, target] = await Promise.all([
-            findShip(ctx, shipId),
+            findOwnShip(ctx, token),
             findShip(ctx, targetId),
         ]);
         const now = Date.now();
@@ -158,16 +174,19 @@ export const hit = mutation({
         if (
             !shooter ||
             !target ||
+            shooter._id === target._id ||
+            shooter.firedAt === undefined ||
             shooter.destroyedAt !== undefined ||
             target.destroyedAt !== undefined ||
             shooter.path !== target.path ||
-            now - (shooter.firedAt ?? 0) > SHOT_TRAVEL_MS ||
+            now - shooter.firedAt > SHOT_TRAVEL_MS ||
             Math.abs(shooter.y - target.y) > SHOT_RANGE
         ) {
             return;
         }
 
         const damage = (target.damage ?? 0) + 1;
+        await ctx.db.patch(shooter._id, { firedAt: undefined, aimX: undefined, aimY: undefined });
         await ctx.db.patch(
             target._id,
             damage >= HULL_HITS ? { damage, destroyedAt: now } : { damage },
@@ -176,9 +195,9 @@ export const hit = mutation({
 });
 
 export const land = mutation({
-    args: { shipId: v.string() },
-    handler: async (ctx, { shipId }) => {
-        const ship = await findShip(ctx, shipId);
+    args: { token: v.string() },
+    handler: async (ctx, { token }) => {
+        const ship = await findOwnShip(ctx, token);
 
         if (ship) {
             await ctx.db.delete(ship._id);
