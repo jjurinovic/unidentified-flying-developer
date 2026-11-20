@@ -5,7 +5,13 @@
         "build": {
             "dependsOn": ["^build"],
             "inputs": ["$TURBO_DEFAULT$", ".env*"],
-            "env": ["CONTENTFUL_*", "NEXT_PUBLIC_CONVEX_URL"],
+            "env": [
+                "CONTENTFUL_*",
+                "NEXT_PUBLIC_CONVEX_URL",
+                "SITE_URL",
+                "VERCEL_ENV",
+                "VERCEL_PROJECT_PRODUCTION_URL"
+            ],
             "outputs": [".next/**", "!.next/cache/**"]
         },
         "typecheck": {

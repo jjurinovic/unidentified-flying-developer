@@ -1,0 +1,41 @@
+@use "@ufd/ui/styles" as *;
+
+.error {
+    @include content;
+
+    display: grid;
+    gap: $space-3;
+    justify-items: start;
+    padding-block: calc(#{$header-offset} + #{$space-5}) $space-5;
+}
+
+.code {
+    @include eyebrow;
+
+    margin: 0;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-display;
+    line-height: $line-height-tight;
+}
+
+.text {
+    max-width: $text-width;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-lg;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+    align-items: center;
+}
+
+.link {
+    color: $color-accent;
+    font-weight: $font-weight-semibold;
+}

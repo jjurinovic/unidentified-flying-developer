@@ -42,13 +42,19 @@ Next.js loads `.env*` files from `apps/web/`, not from the repo root.
 
 ### Contentful
 
-| Variable                          | Where to find it                                   |
-| --------------------------------- | -------------------------------------------------- |
-| `CONTENTFUL_SPACE_ID`             | Settings → General settings                        |
-| `CONTENTFUL_ENVIRONMENT`          | Usually `master`                                   |
-| `CONTENTFUL_ACCESS_TOKEN`         | Settings → API keys → Content Delivery API token   |
-| `CONTENTFUL_PREVIEW_ACCESS_TOKEN` | Settings → API keys → Content Preview API token    |
+| Variable                          | Where to find it                                           |
+| --------------------------------- | ---------------------------------------------------------- |
+| `CONTENTFUL_SPACE_ID`             | Settings → General settings                                |
+| `CONTENTFUL_ENVIRONMENT`          | Usually `master`                                           |
+| `CONTENTFUL_ACCESS_TOKEN`         | Settings → API keys → Content Delivery API token           |
+| `CONTENTFUL_PREVIEW_ACCESS_TOKEN` | Settings → API keys → Content Preview API token            |
 | `CONTENTFUL_MANAGEMENT_TOKEN`     | Personal access token, see [Ask the alien](#ask-the-alien) |
+
+### Site
+
+| Variable   | Where to find it                                                                                                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL` | The public URL, e.g. `https://example.com`. On Vercel it falls back to the production domain, locally to `http://localhost:3000` |
 
 ### Convex
 
@@ -131,11 +137,13 @@ npm run build-storybook   # static build in packages/ui/storybook-static
 
 ```
 apps/web/
-    app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate
+    app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate,
+                              sitemap.xml, robots.txt, error and global-error
     components/
         page-default/         PageDefault: hero, title and the blocks passed as children
         page-article/         PageArticle: a blog article
         page-not-found/       PageNotFound: the 404 page with the Shoot the 404 game
+        page-error/           PageError: the error page with a retry button
     blocks/
         Block.tsx             picks the block for a Contentful __typename
         registry.ts           __typename → block component
@@ -189,6 +197,12 @@ Set up a webhook in Contentful (Settings → Webhooks):
 | Triggers | Entry and Asset: Publish, Unpublish, Delete                          |
 | Filter   | Environment ID equals the environment the site reads from            |
 | Header   | Secret header `x-revalidate-secret` = `CONTENTFUL_REVALIDATE_SECRET` |
+
+### Sitemap, robots and errors
+
+`app/sitemap.ts` lists every page and article, without the ones whose SEO entry has `noIndex`, with the publish date as `lastmod`. It reads `getSitemapEntries` from `contentful/sitemap/fetch.ts`, so it is prerendered and revalidated by the same webhook as the pages. `app/robots.ts` allows everything except `/api/` and points to the sitemap; on Vercel preview deployments (`VERCEL_ENV=preview`) it disallows everything so they are not indexed. Both use `SITE_URL` at build time, which is also the `metadataBase` in the root layout.
+
+`app/error.tsx` catches errors inside the root layout, for example a failed Contentful query, and shows `PageError` with the header and footer still in place. `app/global-error.tsx` covers errors in the root layout itself and renders its own `<html>` with the same page.
 
 ### Preview
 

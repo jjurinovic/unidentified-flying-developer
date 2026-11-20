@@ -9,11 +9,12 @@ import { exitPreview } from "@/contentful/shared/preview-actions";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { CONTACT_PATH } from "@/lib/routes";
+import { siteUrl } from "@/lib/site";
 import "./globals.scss";
 
 export const generateMetadata = async (): Promise<Metadata> => {
     const { metadata } = await getSiteSettings();
-    return metadata;
+    return { metadataBase: new URL(siteUrl()), ...metadata };
 };
 
 const Preview = async () =>
