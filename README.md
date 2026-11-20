@@ -1,20 +1,33 @@
-# Unidentified Flying Developer
+<p align="center">
+    <img src="apps/web/app/icon.svg" alt="Unidentified Flying Developer logo" width="120" />
+</p>
 
-A just-for-fun demo project: the website of a fictional alien developer who lands on Earth to ship software. It exists to show how a headless CMS site can be built end to end, from the content model to the components, caching and a few playful extras.
+<h1 align="center">Unidentified Flying Developer</h1>
 
-Live at [ufd.jjurinovic.com](https://ufd.jjurinovic.com).
+<p align="center">
+    A just-for-fun demo site for a fictional alien developer who lands on Earth to ship software.
+    <br />
+    <a href="https://ufd.jjurinovic.com"><strong>ufd.jjurinovic.com</strong></a>
+</p>
 
+<p align="center">
+    <a href="https://github.com/jjurinovic/unidentified-flying-developer/actions/workflows/ci.yml"><img src="https://github.com/jjurinovic/unidentified-flying-developer/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+</p>
+
+> [!NOTE]
 > All content on the site, both text and images, is AI-generated.
+
+It shows how a headless CMS site can be built end to end, from the content model to the components, caching and a few playful extras.
 
 ## What's inside
 
-- **Pages and a blog from Contentful.** Editors build pages from blocks (hero, stats, timeline, FAQ, featured articles, call to action, rich text) and write articles. Publishing in Contentful revalidates exactly the pages that use the changed entry.
-- **Draft preview.** Editors can see unpublished changes on the real site before publishing.
-- **Ask the alien.** Visitors send questions through a form; they land in Contentful as drafts and show up on the site once answered.
-- **Flying saucer.** On desktop, visitors can fly a saucer around the page, see other pilots on the same page in real time and shoot at them.
-- **Shoot the 404.** The not-found page is a small game.
-- **SEO and machine-readable content.** Sitemap, robots.txt, share images, [`llms.txt`](https://llmstxt.org) and a Markdown version of every page (add `.md` to the URL).
-- **Versioned content model.** Contentful content types are created and changed through migrations in the repo, not by hand.
+- 📄 **Pages and a blog from Contentful.** Editors build pages from blocks (hero, stats, timeline, FAQ, featured articles, call to action, rich text) and write articles. Publishing in Contentful revalidates exactly the pages that use the changed entry.
+- 👀 **Draft preview.** Editors can see unpublished changes on the real site before publishing.
+- 👽 **Ask the alien.** Visitors send questions through a form; they land in Contentful as drafts and show up on the site once answered.
+- 🛸 **Flying saucer.** On desktop, visitors can fly a saucer around the page, see other pilots on the same page in real time and shoot at them.
+- 🎯 **Shoot the 404.** The not-found page is a small game.
+- 🔎 **SEO and machine-readable content.** Sitemap, robots.txt, share images, [`llms.txt`](https://llmstxt.org) and a Markdown version of every page (add `.md` to the URL).
+- 🧬 **Versioned content model.** Contentful content types are created and changed through migrations in the repo, not by hand.
 
 ## Tech stack
 
