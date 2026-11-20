@@ -7,15 +7,3 @@
 .content {
     @include content;
 }
-
-.contentBelowHeader {
-    @include content;
-
-    padding-top: $header-offset;
-}
-
-.title {
-    margin: $space-5 0 $space-3;
-    font-size: $font-size-display;
-    line-height: $line-height-tight;
-}

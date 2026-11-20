@@ -10,10 +10,7 @@ export interface PageDefaultProps {
 
 export const PageDefault = ({ title, hero, children }: PageDefaultProps) => (
     <main className={styles.page}>
-        {hero && <Hero {...hero} />}
-        <div className={hero ? styles.content : styles.contentBelowHeader}>
-            {!hero && <h1 className={styles.title}>{title}</h1>}
-            {children}
-        </div>
+        <Hero {...(hero ?? { headline: title })} />
+        <div className={styles.content}>{children}</div>
     </main>
 );

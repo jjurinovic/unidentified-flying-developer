@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Image, type ImageData } from "../../primitives/image/Image";
+import { Ufo } from "../../primitives/ufo/Ufo";
 import styles from "./Hero.module.scss";
 
 export interface HeroProps {
@@ -10,8 +11,15 @@ export interface HeroProps {
 }
 
 export const Hero = ({ headline, subline, image, cta }: HeroProps) => (
-    <section className={styles.hero}>
-        {image && <Image image={image} sizes="100vw" fill preload className={styles.background} />}
+    <section className={image ? styles.hero : `${styles.hero} ${styles.compact}`}>
+        {image ? (
+            <Image image={image} sizes="100vw" fill preload className={styles.background} />
+        ) : (
+            <span className={styles.sighting} aria-hidden="true">
+                <span className={styles.beam} />
+                <Ufo className={styles.ufo} />
+            </span>
+        )}
         <div className={styles.content}>
             <h1 className={styles.headline}>{headline}</h1>
             {subline && <p className={styles.subline}>{subline}</p>}
