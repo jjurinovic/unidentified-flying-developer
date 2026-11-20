@@ -106,11 +106,11 @@
     transition: translate $transition-fast;
 
     .link:hover & {
-        translate: 2px -2px;
+        translate: 2px 0;
     }
 }
 
-.summary {
+.teaser {
     margin: 0;
     color: $color-muted;
 }

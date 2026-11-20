@@ -1,24 +1,24 @@
 import { graphql } from "../graphql";
 import { FocalImageFragment } from "../shared/image";
 
-export const FeaturedProjectsQuery = graphql(
+export const FeaturedArticlesQuery = graphql(
     `
-        query FeaturedProjects($id: String!, $preview: Boolean!) {
-            featuredProjects(id: $id, preview: $preview) {
+        query FeaturedArticles($id: String!, $preview: Boolean!) {
+            featuredArticles(id: $id, preview: $preview) {
                 sys {
                     id
                 }
                 title
-                projectsCollection(limit: 3) {
+                articlesCollection(limit: 3) {
                     items {
                         sys {
                             id
                         }
                         title
-                        summary
+                        slug
+                        teaser
                         tags
-                        url
-                        image {
+                        cover {
                             ...FocalImage
                         }
                     }

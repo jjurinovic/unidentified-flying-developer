@@ -1,7 +1,7 @@
 import type { PageBlockTypename } from "@/contentful/page/normalize";
 import { ArticleListBlock } from "./article-list/ArticleListBlock";
 import { CallToActionBlock } from "./call-to-action/CallToActionBlock";
-import { FeaturedProjectsBlock } from "./featured-projects/FeaturedProjectsBlock";
+import { FeaturedArticlesBlock } from "./featured-articles/FeaturedArticlesBlock";
 import { GuestbookBlock } from "./guestbook/GuestbookBlock";
 import { StatsBlock } from "./stats/StatsBlock";
 import { TextBlockBlock } from "./text-block/TextBlockBlock";
@@ -11,7 +11,7 @@ import type { BlockComponent } from "./types";
 export const blockComponents = {
     ArticleList: ArticleListBlock,
     CallToAction: CallToActionBlock,
-    FeaturedProjects: FeaturedProjectsBlock,
+    FeaturedArticles: FeaturedArticlesBlock,
     Guestbook: GuestbookBlock,
     Stats: StatsBlock,
     TextBlock: TextBlockBlock,

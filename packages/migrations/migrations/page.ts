@@ -1,4 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
+import { replaceFeaturedProjects } from "./featuredArticles.ts";
 
 export const getPageMigration = (): ComponentMigration => ({
     component: "page",
@@ -148,6 +149,36 @@ export const getPageMigration = (): ComponentMigration => ({
                         },
                     ],
                 });
+        },
+        8: {
+            migrate: (migration) => {
+                migration
+                    .editContentType("page")
+                    .editField("blocks")
+                    .items({
+                        type: "Link",
+                        linkType: "Entry",
+                        validations: [
+                            {
+                                linkContentType: [
+                                    "textBlock",
+                                    "articleList",
+                                    "stats",
+                                    "featuredArticles",
+                                    "callToAction",
+                                    "timeline",
+                                    "guestbook",
+                                ],
+                            },
+                        ],
+                    });
+            },
+
+            content: replaceFeaturedProjects,
+        },
+        9: (migration) => {
+            migration.deleteContentType("featuredProjects");
+            migration.deleteContentType("project");
         },
     },
 });

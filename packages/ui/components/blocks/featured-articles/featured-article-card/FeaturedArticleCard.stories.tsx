@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ufoImage } from "../../../../.storybook/fixtures";
-import { ProjectCard } from "./ProjectCard";
+import { FeaturedArticleCard } from "./FeaturedArticleCard";
 
 const meta = {
-    title: "Blocks/FeaturedProjects/ProjectCard",
-    component: ProjectCard,
+    title: "Blocks/FeaturedArticles/FeaturedArticleCard",
+    component: FeaturedArticleCard,
     args: {
-        title: "Roswell API",
-        summary: "Recovered from a crash site, now handles every request at 03:14.",
+        title: "Abducted by a race condition",
+        href: "/blog/abducted-by-a-race-condition",
+        teaser: "Two requests left at 03:14. Only one came back.",
         image: ufoImage,
         tags: ["Node", "GraphQL"],
-        url: "https://example.com",
         sizes: "360px",
     },
     decorators: [
@@ -20,7 +20,7 @@ const meta = {
             </div>
         ),
     ],
-} satisfies Meta<typeof ProjectCard>;
+} satisfies Meta<typeof FeaturedArticleCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -29,4 +29,4 @@ export const Default: Story = {};
 
 export const WithoutImage: Story = { args: { image: undefined } };
 
-export const WithoutLink: Story = { args: { url: undefined } };
+export const WithoutTags: Story = { args: { tags: [] } };

@@ -105,5 +105,21 @@ export const getArticleMigration = (): ComponentMigration => ({
         3: (migration) => {
             migration.editContentType("article").deleteField("coverImage");
         },
+        4: (migration) => {
+            const article = migration.editContentType("article");
+
+            article
+                .createField("tags")
+                .name("Tags")
+                .type("Array")
+                .validations([{ size: { max: 4 } }])
+                .items({ type: "Symbol", validations: [{ size: { max: 20 } }] });
+
+            article.moveField("tags").afterField("category");
+            article.changeFieldControl("tags", "builtin", "tagEditor", {
+                helpText:
+                    "Up to four, e.g. the stack: Next.js, Contentful. Shown on featured cards.",
+            });
+        },
     },
 });

@@ -2,15 +2,15 @@ import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, entryTagsIn } from "../shared/cache-tags";
 import { queryContentful } from "../shared/client";
 import { isPreview } from "../shared/preview";
-import { normalizeFeaturedProjects } from "./normalize";
-import { FeaturedProjectsQuery } from "./query";
+import { normalizeFeaturedArticles } from "./normalize";
+import { FeaturedArticlesQuery } from "./query";
 
-export const getFeaturedProjects = async (id: string) => {
+export const getFeaturedArticles = async (id: string) => {
     "use cache";
     cacheLife("max");
 
-    const data = await queryContentful(FeaturedProjectsQuery, { id, preview: await isPreview() });
+    const data = await queryContentful(FeaturedArticlesQuery, { id, preview: await isPreview() });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeFeaturedProjects(data);
+    return normalizeFeaturedArticles(data);
 };

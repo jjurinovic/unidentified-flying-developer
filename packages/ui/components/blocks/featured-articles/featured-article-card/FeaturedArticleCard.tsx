@@ -1,19 +1,20 @@
+import Link from "next/link";
 import { Image, type ImageData } from "../../../primitives/image/Image";
-import styles from "./ProjectCard.module.scss";
+import styles from "./FeaturedArticleCard.module.scss";
 
-export interface ProjectCardProps {
+export interface FeaturedArticleCardProps {
     title: string;
-    summary?: string;
+    href: string;
+    teaser?: string;
     image?: ImageData;
     tags: string[];
-    url?: string;
 }
 
-interface Props extends ProjectCardProps {
+interface Props extends FeaturedArticleCardProps {
     sizes: string;
 }
 
-export const ProjectCard = ({ title, summary, image, tags, url, sizes }: Props) => (
+export const FeaturedArticleCard = ({ title, href, teaser, image, tags, sizes }: Props) => (
     <article className={styles.card}>
         <div className={styles.media}>
             {image ? (
@@ -35,18 +36,14 @@ export const ProjectCard = ({ title, summary, image, tags, url, sizes }: Props) 
                 </ul>
             )}
             <h3 className={styles.title}>
-                {url ? (
-                    <a href={url} target="_blank" rel="noreferrer" className={styles.link}>
-                        {title}
-                        <span className={styles.arrow} aria-hidden="true">
-                            ↗
-                        </span>
-                    </a>
-                ) : (
-                    title
-                )}
+                <Link href={href} className={styles.link}>
+                    {title}
+                    <span className={styles.arrow} aria-hidden="true">
+                        →
+                    </span>
+                </Link>
             </h3>
-            {summary && <p className={styles.summary}>{summary}</p>}
+            {teaser && <p className={styles.teaser}>{teaser}</p>}
         </div>
     </article>
 );
