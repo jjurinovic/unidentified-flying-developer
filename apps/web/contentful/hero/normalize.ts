@@ -3,6 +3,7 @@ import { readFragment, type FragmentOf } from "../graphql";
 import { normalizeFocalImage, normalizeImage } from "../shared/image";
 import { normalizeHref } from "../shared/link";
 import { HeroFragment } from "./query";
+import { markdownBlocks, markdownHeading, markdownLink } from "../shared/markdown";
 
 export const normalizeHero = (
     data: FragmentOf<typeof HeroFragment> | null | undefined,
@@ -22,3 +23,6 @@ export const normalizeHero = (
         cta: hero.ctaLabel && ctaHref ? { label: hero.ctaLabel, href: ctaHref } : undefined,
     };
 };
+
+export const heroToMarkdown = ({ headline, subline, cta }: HeroProps): string =>
+    markdownBlocks(markdownHeading(1, headline), subline, cta && markdownLink(cta.label, cta.href));

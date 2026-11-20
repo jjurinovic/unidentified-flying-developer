@@ -1,6 +1,7 @@
 import type { FaqProps } from "@ufd/ui/blocks/faq/Faq";
 import type { ResultOf } from "../graphql";
 import type { FaqQuery } from "./query";
+import { markdownBlocks, markdownHeading } from "../shared/markdown";
 
 export const normalizeFaq = (data: ResultOf<typeof FaqQuery>): FaqProps => ({
     title: data.faq?.title ?? undefined,
@@ -11,3 +12,12 @@ export const normalizeFaq = (data: ResultOf<typeof FaqQuery>): FaqProps => ({
             : [],
     ),
 });
+
+export const faqToMarkdown = ({ title, intro, items }: FaqProps): string =>
+    markdownBlocks(
+        markdownHeading(2, title),
+        intro,
+        ...items.map(({ question, answer }) =>
+            markdownBlocks(markdownHeading(3, question), answer),
+        ),
+    );

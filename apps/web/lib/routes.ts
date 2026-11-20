@@ -17,3 +17,5 @@ export const pageSlugFromSegments = (segments: string[] | undefined): string | n
     }
     return null;
 };
+
+export const markdownPath = (path: string): string => (path === "/" ? "/index.md" : `${path}.md`);

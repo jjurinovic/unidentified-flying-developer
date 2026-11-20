@@ -1,6 +1,7 @@
 import type { TimelineProps } from "@ufd/ui/blocks/timeline/Timeline";
 import type { ResultOf } from "../graphql";
 import type { TimelineQuery } from "./query";
+import { markdownBlocks, markdownHeading, markdownMeta } from "../shared/markdown";
 
 export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): TimelineProps => ({
     title: data.timeline?.title ?? undefined,
@@ -17,3 +18,15 @@ export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): Timelin
             : [],
     ),
 });
+
+export const timelineToMarkdown = ({ title, entries }: TimelineProps): string =>
+    markdownBlocks(
+        markdownHeading(2, title),
+        ...entries.map(({ period, title: entryTitle, place, description }) =>
+            markdownBlocks(
+                markdownHeading(3, entryTitle),
+                markdownMeta(period, place),
+                description,
+            ),
+        ),
+    );

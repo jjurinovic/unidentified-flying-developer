@@ -138,7 +138,8 @@ npm run build-storybook   # static build in packages/ui/storybook-static
 ```
 apps/web/
     app/                      routes: /[[...slug]] (home and pages), /blog/[slug], /api/draft, /api/revalidate,
-                              sitemap.xml, robots.txt, error and global-error
+                              sitemap.xml, robots.txt, llms.txt, error and global-error,
+                              md/ (Markdown versions of pages and articles)
     components/
         page-default/         PageDefault: hero, title and the blocks passed as children
         page-article/         PageArticle: a blog article
@@ -147,6 +148,7 @@ apps/web/
     blocks/
         Block.tsx             picks the block for a Contentful __typename
         registry.ts           __typename → block component
+        markdown.ts           __typename → Markdown for the block
         stats/StatsBlock.tsx  fetches its data and renders the @ufd/ui component, one folder per block
     contentful/
         shared/               GraphQL client, cache tags, preview, image/link/rich text normalizers
@@ -159,7 +161,7 @@ packages/ui/components/       components with plain props, no knowledge of Conte
 Each Contentful module has three files:
 
 - `query.ts`: gql.tada queries and fragments, typed from the Contentful schema.
-- `normalize.ts`: pure functions that turn query results into component props. This is the only place that knows the shape of Contentful data.
+- `normalize.ts`: pure functions that turn query results into component props. This is the only place that knows the shape of Contentful data. It also exports `<name>ToMarkdown`, which turns those same props into Markdown, so the Markdown version always shows what the page shows.
 - `fetch.ts`: cached data functions (`"use cache"`, cache tags, preview) that the routes call.
 
 Routes only call `fetch.ts` and render a page layout from `apps/web/components/`. The page query returns the blocks as `{ typename, id }` references, and the route renders a `<Block>` for each. `Block` looks up the block in `blocks/registry.ts`; every block is an async server component that loads its own data through its `fetch.ts`, so sibling blocks load in parallel and each has its own cache tags. A block whose entry is missing renders nothing. The UI package itself stays free of routing and CMS concerns, so it can be developed and tested without a CMS.
@@ -169,7 +171,8 @@ Routes only call `fetch.ts` and render a page layout from `apps/web/components/`
 1. Add the content type in `packages/migrations/migrations/<name>.ts` and a `page:<next>` step that allows it in `page.blocks`. Run the migration and regenerate the schema.
 2. Add the `@ufd/ui` component with its stories.
 3. Add `apps/web/contentful/<name>/` with `query.ts`, `normalize.ts` and `fetch.ts`.
-4. Add `apps/web/blocks/<name>/<Name>Block.tsx` and register it in `blocks/registry.ts`. Until it is registered, typecheck fails with the missing `__typename`.
+4. Add `<name>ToMarkdown` to `normalize.ts`.
+5. Add `apps/web/blocks/<name>/<Name>Block.tsx` and register it in `blocks/registry.ts` and `blocks/markdown.ts`. Until it is registered in both, typecheck fails with the missing `__typename`.
 
 ### GraphQL types
 
@@ -198,9 +201,13 @@ Set up a webhook in Contentful (Settings → Webhooks):
 | Filter   | Environment ID equals the environment the site reads from            |
 | Header   | Secret header `x-revalidate-secret` = `CONTENTFUL_REVALIDATE_SECRET` |
 
-### Sitemap, robots and errors
+### Sitemap, robots, llms.txt and errors
 
 `app/sitemap.ts` lists every page and article, without the ones whose SEO entry has `noIndex`, with the publish date as `lastmod`. It reads `getSitemapEntries` from `contentful/sitemap/fetch.ts`, so it is prerendered and revalidated by the same webhook as the pages. `app/robots.ts` allows everything except `/api/` and points to the sitemap; on Vercel preview deployments (`VERCEL_ENV=preview`) it disallows everything so they are not indexed. Both use `SITE_URL` at build time, which is also the `metadataBase` in the root layout.
+
+`app/llms.txt/route.ts` serves [`/llms.txt`](https://llmstxt.org): the site name and tagline from Site settings, then the pages (home first) and the articles (newest first) as Markdown links with their SEO description or teaser. Entries with `noIndex` are left out. The data comes from `contentful/llms/fetch.ts`, so the file is prerendered and revalidated like the sitemap.
+
+Every page and article also has a Markdown version: add `.md` to the URL (`/about.md`, `/blog/<slug>.md`, and `/index.md` for the home page). Rewrites in `next.config.ts` map these to the route handlers in `app/md/`, which load the page with the same `fetch.ts` functions and render it with the `<name>ToMarkdown` functions from each module. Blocks are rendered through `blocks/markdown.ts`. The HTML pages point to their Markdown version with `<link rel="alternate" type="text/markdown">`, and `llms.txt` links to the Markdown versions. Shared helpers, including rich text to Markdown, are in `contentful/shared/markdown.ts`.
 
 `app/error.tsx` catches errors inside the root layout, for example a failed Contentful query, and shows `PageError` with the header and footer still in place. `app/global-error.tsx` covers errors in the root layout itself and renders its own `<html>` with the same page.
 

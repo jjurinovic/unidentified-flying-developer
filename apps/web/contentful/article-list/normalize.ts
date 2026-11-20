@@ -8,6 +8,15 @@ import {
     type ArticleListQuery,
     type ArticlesQuery,
 } from "./query";
+import type { ArticleListProps } from "@ufd/ui/blocks/article-list/ArticleList";
+import {
+    markdownBlocks,
+    markdownDate,
+    markdownHeading,
+    markdownLink,
+    markdownList,
+    markdownMeta,
+} from "../shared/markdown";
 
 export interface ArticleListSettings {
     title?: string;
@@ -53,3 +62,16 @@ export const normalizeArticleCards = (data: ResultOf<typeof ArticlesQuery>): Art
             },
         ];
     });
+
+export const articleListToMarkdown = ({ title, articles }: ArticleListProps): string =>
+    markdownBlocks(
+        markdownHeading(2, title),
+        markdownList(
+            articles.map(({ title: articleTitle, href, teaser, publishedAt, category }) => {
+                const meta = markdownMeta(markdownDate(publishedAt), category?.name);
+                return [markdownLink(articleTitle, href) + (meta ? ` (${meta})` : ""), teaser]
+                    .filter(Boolean)
+                    .join(": ");
+            }),
+        ),
+    );

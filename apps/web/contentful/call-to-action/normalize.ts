@@ -2,6 +2,7 @@ import type { CallToActionProps } from "@ufd/ui/blocks/call-to-action/CallToActi
 import type { ResultOf } from "../graphql";
 import { normalizeHref } from "../shared/link";
 import type { CallToActionQuery } from "./query";
+import { markdownBlocks, markdownHeading, markdownLink } from "../shared/markdown";
 
 export const normalizeCallToAction = (
     data: ResultOf<typeof CallToActionQuery>,
@@ -23,3 +24,16 @@ export const normalizeCallToAction = (
                 : undefined,
     };
 };
+
+export const callToActionToMarkdown = ({
+    eyebrow,
+    headline,
+    text,
+    action,
+}: CallToActionProps): string =>
+    markdownBlocks(
+        eyebrow && `_${eyebrow}_`,
+        markdownHeading(2, headline),
+        text,
+        action && markdownLink(action.label, action.href),
+    );

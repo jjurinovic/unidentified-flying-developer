@@ -1,6 +1,7 @@
 import type { AskTheAlienProps } from "@ufd/ui/blocks/ask-the-alien/AskTheAlien";
 import type { ResultOf } from "../graphql";
 import type { AnsweredQuestionsQuery, AskTheAlienQuery } from "./query";
+import { markdownBlocks, markdownDate, markdownHeading, markdownMeta } from "../shared/markdown";
 
 export const normalizeTransmissions = (
     data: ResultOf<typeof AnsweredQuestionsQuery>,
@@ -24,3 +25,20 @@ export const normalizeAskTheAlien = (data: ResultOf<typeof AskTheAlienQuery>) =>
     intro: data.askTheAlien?.intro ?? undefined,
     limit: data.askTheAlien?.limit ?? undefined,
 });
+
+export const askTheAlienToMarkdown = ({
+    title,
+    intro,
+    transmissions,
+}: Omit<AskTheAlienProps, "action">): string =>
+    markdownBlocks(
+        markdownHeading(2, title),
+        intro,
+        ...transmissions.map(({ name, question, answer, askedAt }) =>
+            markdownBlocks(
+                markdownHeading(3, question),
+                `_${markdownMeta(name, markdownDate(askedAt))}_`,
+                answer,
+            ),
+        ),
+    );

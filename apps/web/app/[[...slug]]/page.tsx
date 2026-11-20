@@ -2,21 +2,27 @@ import { Block } from "@/blocks/Block";
 import { PageDefault } from "@/components/page-default/PageDefault";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPageEntry, getPageSlugs } from "@/contentful/page/fetch";
-import { HOME_SLUG, pageSegments, pageSlugFromSegments } from "@/lib/routes";
+import { getPageEntry } from "@/contentful/page/fetch";
+import { markdownPath, pagePath, pageSlugFromSegments } from "@/lib/routes";
+import { pageParams } from "@/lib/static-params";
 
 type Props = PageProps<"/[[...slug]]">;
 
 export const instant = false;
 
-export const generateStaticParams = async () => {
-    const slugs = new Set([HOME_SLUG, ...(await getPageSlugs())]);
-    return [...slugs].map((slug) => ({ slug: pageSegments(slug) }));
-};
+export const generateStaticParams = pageParams;
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
     const slug = pageSlugFromSegments((await params).slug);
-    return (slug && (await getPageEntry(slug))?.metadata) || {};
+    const page = slug && (await getPageEntry(slug));
+    if (!slug || !page) {
+        return {};
+    }
+
+    return {
+        ...page.metadata,
+        alternates: { types: { "text/markdown": markdownPath(pagePath(slug)) } },
+    };
 };
 
 const ContentPage = async ({ params }: Props) => {

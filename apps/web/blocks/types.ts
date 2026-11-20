@@ -5,3 +5,5 @@ export interface BlockProps {
 }
 
 export type BlockComponent = (props: BlockProps) => Promise<ReactNode>;
+
+export type BlockMarkdown = (id: string) => Promise<string>;

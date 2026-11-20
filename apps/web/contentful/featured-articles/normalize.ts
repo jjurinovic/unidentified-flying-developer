@@ -3,6 +3,7 @@ import type { ResultOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import { articlePath } from "@/lib/routes";
 import type { FeaturedArticlesQuery } from "./query";
+import { markdownBlocks, markdownHeading, markdownLink, markdownList } from "../shared/markdown";
 
 export const normalizeFeaturedArticles = (
     data: ResultOf<typeof FeaturedArticlesQuery>,
@@ -22,3 +23,13 @@ export const normalizeFeaturedArticles = (
             : [],
     ),
 });
+
+export const featuredArticlesToMarkdown = ({ title, articles }: FeaturedArticlesProps): string =>
+    markdownBlocks(
+        markdownHeading(2, title),
+        markdownList(
+            articles.map(({ title: articleTitle, href, teaser }) =>
+                [markdownLink(articleTitle, href), teaser].filter(Boolean).join(": "),
+            ),
+        ),
+    );

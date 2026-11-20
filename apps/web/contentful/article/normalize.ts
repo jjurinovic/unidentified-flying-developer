@@ -5,6 +5,14 @@ import { normalizeSeo } from "../seo/normalize";
 import { normalizeFocalImage } from "../shared/image";
 import { normalizeRichText } from "../shared/rich-text";
 import type { ArticleQuery, ArticleSlugsQuery } from "./query";
+import {
+    markdownBlocks,
+    markdownDate,
+    markdownHeading,
+    markdownImage,
+    markdownMeta,
+    richTextToMarkdown,
+} from "../shared/markdown";
 
 export interface Article {
     content: PageArticleProps;
@@ -36,3 +44,22 @@ export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article |
 
 export const normalizeArticleSlugs = (data: ResultOf<typeof ArticleSlugsQuery>): string[] =>
     (data.articleCollection?.items ?? []).flatMap((item) => (item?.slug ? [item.slug] : []));
+
+export const articleToMarkdown = ({
+    title,
+    teaser,
+    publishedAt,
+    author,
+    category,
+    coverImage,
+    content,
+}: PageArticleProps): string => {
+    const meta = markdownMeta(markdownDate(publishedAt), author, category);
+    return markdownBlocks(
+        markdownHeading(1, title),
+        meta && `_${meta}_`,
+        teaser && `> ${teaser}`,
+        coverImage && markdownImage(coverImage),
+        richTextToMarkdown(content),
+    );
+};

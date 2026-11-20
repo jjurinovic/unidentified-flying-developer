@@ -6,8 +6,8 @@ Next.js + Contentful showcase site for the fictional "Unidentified Flying Develo
 
 - `packages/ui`: all building blocks, grouped in `components/layout`, `blocks`, `primitives` and `features`. Plain props only, no data fetching, no knowledge of Contentful. Every component has a `<Name>.stories.tsx`.
 - `apps/web/components/`: page layouts (`PageDefault`, `PageArticle`, `PageNotFound`) that compose `@ufd/ui` components for one route type. No data fetching, no stories.
-- `apps/web/blocks/`: one async `<Name>Block.tsx` per page block that calls its `fetch.ts` and renders the `@ufd/ui` component. `registry.ts` maps each Contentful `__typename` to its block and fails typecheck when one is missing; `Block.tsx` picks the block.
-- `apps/web/contentful/<module>/`: `query.ts` (gql.tada), `normalize.ts` (returns the props of a component), `fetch.ts` (cached data functions). `page/normalize.ts` only returns `{ typename, id }` references to blocks.
+- `apps/web/blocks/`: one async `<Name>Block.tsx` per page block that calls its `fetch.ts` and renders the `@ufd/ui` component. `registry.ts` maps each Contentful `__typename` to its block and fails typecheck when one is missing; `Block.tsx` picks the block. `markdown.ts` does the same for the Markdown version.
+- `apps/web/contentful/<module>/`: `query.ts` (gql.tada), `normalize.ts` (returns the props of a component, plus `<name>ToMarkdown` that turns those props into Markdown), `fetch.ts` (cached data functions). `page/normalize.ts` only returns `{ typename, id }` references to blocks.
 - `apps/web/app/`: routes only call `fetch.ts` and render a page layout with `<Block>` children.
 - `apps/web/convex/`: Convex functions for the flying saucer fleet. `apps/web/fleet/` connects `@ufd/ui/features/flying-saucer/FlyingSaucer` to them. Nothing else uses Convex.
 - Every function in `fetch.ts` uses `"use cache"`, `cacheLife("max")`, `cacheTag(...entryTagsIn(data))` and reads preview from `isPreview()`.

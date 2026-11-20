@@ -1,10 +1,11 @@
 import type { HeroProps } from "@ufd/ui/blocks/hero/Hero";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
-import { normalizeHero } from "../hero/normalize";
+import { heroToMarkdown, normalizeHero } from "../hero/normalize";
 import { normalizeSeo } from "../seo/normalize";
 import { HOME_SLUG } from "@/lib/routes";
 import type { PageQuery, PageSlugsQuery } from "./query";
+import { markdownBlocks, markdownHeading } from "../shared/markdown";
 
 type PageItem = NonNullable<
     NonNullable<ResultOf<typeof PageQuery>["pageCollection"]>["items"][number]
@@ -45,3 +46,6 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
 
 export const normalizePageSlugs = (data: ResultOf<typeof PageSlugsQuery>): string[] =>
     (data.pageCollection?.items ?? []).flatMap((item) => (item?.slug ? [item.slug] : []));
+
+export const pageToMarkdown = ({ title, hero }: PageEntry, blocks: string[]): string =>
+    markdownBlocks(hero ? heroToMarkdown(hero) : markdownHeading(1, title), ...blocks);
