@@ -396,6 +396,124 @@ enum ArticleOrder {
   title_DESC
 }
 
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/askTheAlien)
+"""
+type AskTheAlien implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  intro(locale: String, useFallbackLocale: Boolean): String
+  limit(locale: String, useFallbackLocale: Boolean): Int
+  linkedFrom(allowedLocales: [String]): AskTheAlienLinkingCollections
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type AskTheAlienCollection {
+  items: [AskTheAlien]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type AskTheAlienCursorCollection {
+  items: [AskTheAlien]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input AskTheAlienFilter {
+  AND: [AskTheAlienFilter]
+  OR: [AskTheAlienFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  intro: String
+  intro_contains: String
+  intro_exists: Boolean
+  intro_in: [String]
+  intro_not: String
+  intro_not_contains: String
+  intro_not_in: [String]
+  limit: Int
+  limit_exists: Boolean
+  limit_gt: Int
+  limit_gte: Int
+  limit_in: [Int]
+  limit_lt: Int
+  limit_lte: Int
+  limit_not: Int
+  limit_not_in: [Int]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type AskTheAlienLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  pageCollection(limit: Int = 100, locale: String, order: [AskTheAlienLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
+  pageCursorCollection(limit: Int = 100, locale: String, order: [AskTheAlienLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
+}
+
+enum AskTheAlienLinkingCollectionsPageCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum AskTheAlienLinkingCollectionsPageCursorCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum AskTheAlienOrder {
+  internalName_ASC
+  internalName_DESC
+  limit_ASC
+  limit_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
 """Represents a binary file in a space. An asset can be any file type."""
 type Asset implements _Node {
   _id: ID!
@@ -1161,124 +1279,6 @@ enum FeaturedArticlesOrder {
 }
 
 """
-[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/guestbook)
-"""
-type Guestbook implements Entry & _Node {
-  _id: ID!
-  contentfulMetadata: ContentfulMetadata!
-  internalName(locale: String, useFallbackLocale: Boolean): String
-  intro(locale: String, useFallbackLocale: Boolean): String
-  limit(locale: String, useFallbackLocale: Boolean): Int
-  linkedFrom(allowedLocales: [String]): GuestbookLinkingCollections
-  sys: Sys!
-  title(locale: String, useFallbackLocale: Boolean): String
-}
-
-type GuestbookCollection {
-  items: [Guestbook]!
-  limit: Int!
-  skip: Int!
-  total: Int!
-}
-
-type GuestbookCursorCollection {
-  items: [Guestbook]!
-  limit: Int!
-  pages: CursorPages!
-}
-
-input GuestbookFilter {
-  AND: [GuestbookFilter]
-  OR: [GuestbookFilter]
-  contentfulMetadata: ContentfulMetadataFilter
-  internalName: String
-  internalName_contains: String
-  internalName_exists: Boolean
-  internalName_in: [String]
-  internalName_not: String
-  internalName_not_contains: String
-  internalName_not_in: [String]
-  intro: String
-  intro_contains: String
-  intro_exists: Boolean
-  intro_in: [String]
-  intro_not: String
-  intro_not_contains: String
-  intro_not_in: [String]
-  limit: Int
-  limit_exists: Boolean
-  limit_gt: Int
-  limit_gte: Int
-  limit_in: [Int]
-  limit_lt: Int
-  limit_lte: Int
-  limit_not: Int
-  limit_not_in: [Int]
-  sys: SysFilter
-  title: String
-  title_contains: String
-  title_exists: Boolean
-  title_in: [String]
-  title_not: String
-  title_not_contains: String
-  title_not_in: [String]
-}
-
-type GuestbookLinkingCollections {
-  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
-  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
-  pageCollection(limit: Int = 100, locale: String, order: [GuestbookLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
-  pageCursorCollection(limit: Int = 100, locale: String, order: [GuestbookLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
-}
-
-enum GuestbookLinkingCollectionsPageCollectionOrder {
-  slug_ASC
-  slug_DESC
-  sys_firstPublishedAt_ASC
-  sys_firstPublishedAt_DESC
-  sys_id_ASC
-  sys_id_DESC
-  sys_publishedAt_ASC
-  sys_publishedAt_DESC
-  sys_publishedVersion_ASC
-  sys_publishedVersion_DESC
-  title_ASC
-  title_DESC
-}
-
-enum GuestbookLinkingCollectionsPageCursorCollectionOrder {
-  slug_ASC
-  slug_DESC
-  sys_firstPublishedAt_ASC
-  sys_firstPublishedAt_DESC
-  sys_id_ASC
-  sys_id_DESC
-  sys_publishedAt_ASC
-  sys_publishedAt_DESC
-  sys_publishedVersion_ASC
-  sys_publishedVersion_DESC
-  title_ASC
-  title_DESC
-}
-
-enum GuestbookOrder {
-  internalName_ASC
-  internalName_DESC
-  limit_ASC
-  limit_DESC
-  sys_firstPublishedAt_ASC
-  sys_firstPublishedAt_DESC
-  sys_id_ASC
-  sys_id_DESC
-  sys_publishedAt_ASC
-  sys_publishedAt_DESC
-  sys_publishedVersion_ASC
-  sys_publishedVersion_DESC
-  title_ASC
-  title_DESC
-}
-
-"""
 [See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/hero)
 """
 type Hero implements Entry & _Node {
@@ -1855,7 +1855,7 @@ input PageBlocksFilter {
   sys: SysFilter
 }
 
-union PageBlocksItem = ArticleList | CallToAction | FeaturedArticles | Guestbook | Stats | TextBlock | Timeline
+union PageBlocksItem = ArticleList | AskTheAlien | CallToAction | FeaturedArticles | Stats | TextBlock | Timeline
 
 type PageCollection {
   items: [Page]!
@@ -2051,6 +2051,9 @@ type Query {
   articleList(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): ArticleList
   articleListCollection(limit: Int = 100, locale: String, order: [ArticleListOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: ArticleListFilter): ArticleListCollection
   articleListCursorCollection(limit: Int = 100, locale: String, order: [ArticleListOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: ArticleListFilter): ArticleListCursorCollection
+  askTheAlien(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): AskTheAlien
+  askTheAlienCollection(limit: Int = 100, locale: String, order: [AskTheAlienOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: AskTheAlienFilter): AskTheAlienCollection
+  askTheAlienCursorCollection(limit: Int = 100, locale: String, order: [AskTheAlienOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: AskTheAlienFilter): AskTheAlienCursorCollection
   asset(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
   assetCollection(limit: Int = 100, locale: String, order: [AssetOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: AssetFilter): AssetCollection
   assetCursorCollection(limit: Int = 100, locale: String, order: [AssetOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: AssetFilter): AssetCursorCollection
@@ -2068,9 +2071,6 @@ type Query {
   featuredArticles(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): FeaturedArticles
   featuredArticlesCollection(limit: Int = 100, locale: String, order: [FeaturedArticlesOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: FeaturedArticlesFilter): FeaturedArticlesCollection
   featuredArticlesCursorCollection(limit: Int = 100, locale: String, order: [FeaturedArticlesOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: FeaturedArticlesFilter): FeaturedArticlesCursorCollection
-  guestbook(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Guestbook
-  guestbookCollection(limit: Int = 100, locale: String, order: [GuestbookOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: GuestbookFilter): GuestbookCollection
-  guestbookCursorCollection(limit: Int = 100, locale: String, order: [GuestbookOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: GuestbookFilter): GuestbookCursorCollection
   hero(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Hero
   heroCollection(limit: Int = 100, locale: String, order: [HeroOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: HeroFilter): HeroCollection
   heroCursorCollection(limit: Int = 100, locale: String, order: [HeroOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: HeroFilter): HeroCursorCollection
@@ -2083,12 +2083,12 @@ type Query {
   page(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Page
   pageCollection(limit: Int = 100, locale: String, order: [PageOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: PageFilter): PageCollection
   pageCursorCollection(limit: Int = 100, locale: String, order: [PageOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: PageFilter): PageCursorCollection
+  question(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Question
+  questionCollection(limit: Int = 100, locale: String, order: [QuestionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: QuestionFilter): QuestionCollection
+  questionCursorCollection(limit: Int = 100, locale: String, order: [QuestionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: QuestionFilter): QuestionCursorCollection
   seo(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Seo
   seoCollection(limit: Int = 100, locale: String, order: [SeoOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: SeoFilter): SeoCollection
   seoCursorCollection(limit: Int = 100, locale: String, order: [SeoOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: SeoFilter): SeoCursorCollection
-  sighting(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Sighting
-  sightingCollection(limit: Int = 100, locale: String, order: [SightingOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: SightingFilter): SightingCollection
-  sightingCursorCollection(limit: Int = 100, locale: String, order: [SightingOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: SightingFilter): SightingCursorCollection
   siteSettings(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): SiteSettings
   siteSettingsCollection(limit: Int = 100, locale: String, order: [SiteSettingsOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: SiteSettingsFilter): SiteSettingsCollection
   siteSettingsCursorCollection(limit: Int = 100, locale: String, order: [SiteSettingsOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: SiteSettingsFilter): SiteSettingsCursorCollection
@@ -2107,6 +2107,88 @@ type Query {
   timelineEntry(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): TimelineEntry
   timelineEntryCollection(limit: Int = 100, locale: String, order: [TimelineEntryOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntryCollection
   timelineEntryCursorCollection(limit: Int = 100, locale: String, order: [TimelineEntryOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: TimelineEntryFilter): TimelineEntryCursorCollection
+}
+
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/question)
+"""
+type Question implements Entry & _Node {
+  _id: ID!
+  answer(locale: String, useFallbackLocale: Boolean): String
+  contentfulMetadata: ContentfulMetadata!
+  email(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): QuestionLinkingCollections
+  name(locale: String, useFallbackLocale: Boolean): String
+  question(locale: String, useFallbackLocale: Boolean): String
+  sys: Sys!
+}
+
+type QuestionCollection {
+  items: [Question]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type QuestionCursorCollection {
+  items: [Question]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input QuestionFilter {
+  AND: [QuestionFilter]
+  OR: [QuestionFilter]
+  answer: String
+  answer_contains: String
+  answer_exists: Boolean
+  answer_in: [String]
+  answer_not: String
+  answer_not_contains: String
+  answer_not_in: [String]
+  contentfulMetadata: ContentfulMetadataFilter
+  email: String
+  email_contains: String
+  email_exists: Boolean
+  email_in: [String]
+  email_not: String
+  email_not_contains: String
+  email_not_in: [String]
+  name: String
+  name_contains: String
+  name_exists: Boolean
+  name_in: [String]
+  name_not: String
+  name_not_contains: String
+  name_not_in: [String]
+  question: String
+  question_contains: String
+  question_exists: Boolean
+  question_in: [String]
+  question_not: String
+  question_not_contains: String
+  question_not_in: [String]
+  sys: SysFilter
+}
+
+type QuestionLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+}
+
+enum QuestionOrder {
+  email_ASC
+  email_DESC
+  name_ASC
+  name_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
 }
 
 interface ResourceLink {
@@ -2305,90 +2387,6 @@ enum SeoOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
-}
-
-"""
-[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/sighting)
-"""
-type Sighting implements Entry & _Node {
-  _id: ID!
-  contentfulMetadata: ContentfulMetadata!
-  kind(locale: String, useFallbackLocale: Boolean): String
-  linkedFrom(allowedLocales: [String]): SightingLinkingCollections
-  location(locale: String, useFallbackLocale: Boolean): String
-  message(locale: String, useFallbackLocale: Boolean): String
-  name(locale: String, useFallbackLocale: Boolean): String
-  sys: Sys!
-}
-
-type SightingCollection {
-  items: [Sighting]!
-  limit: Int!
-  skip: Int!
-  total: Int!
-}
-
-type SightingCursorCollection {
-  items: [Sighting]!
-  limit: Int!
-  pages: CursorPages!
-}
-
-input SightingFilter {
-  AND: [SightingFilter]
-  OR: [SightingFilter]
-  contentfulMetadata: ContentfulMetadataFilter
-  kind: String
-  kind_contains: String
-  kind_exists: Boolean
-  kind_in: [String]
-  kind_not: String
-  kind_not_contains: String
-  kind_not_in: [String]
-  location: String
-  location_contains: String
-  location_exists: Boolean
-  location_in: [String]
-  location_not: String
-  location_not_contains: String
-  location_not_in: [String]
-  message: String
-  message_contains: String
-  message_exists: Boolean
-  message_in: [String]
-  message_not: String
-  message_not_contains: String
-  message_not_in: [String]
-  name: String
-  name_contains: String
-  name_exists: Boolean
-  name_in: [String]
-  name_not: String
-  name_not_contains: String
-  name_not_in: [String]
-  sys: SysFilter
-}
-
-type SightingLinkingCollections {
-  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
-  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
-}
-
-enum SightingOrder {
-  kind_ASC
-  kind_DESC
-  location_ASC
-  location_DESC
-  name_ASC
-  name_DESC
-  sys_firstPublishedAt_ASC
-  sys_firstPublishedAt_DESC
-  sys_id_ASC
-  sys_id_DESC
-  sys_publishedAt_ASC
-  sys_publishedAt_DESC
-  sys_publishedVersion_ASC
-  sys_publishedVersion_DESC
 }
 
 """

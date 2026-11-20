@@ -1,5 +1,7 @@
 import type { ComponentMigration } from "../src/types.ts";
+import { replaceContactGuestbook } from "./askTheAlien.ts";
 import { replaceFeaturedProjects } from "./featuredArticles.ts";
+import { deleteGuestbookEntries } from "./guestbook.ts";
 
 export const getPageMigration = (): ComponentMigration => ({
     component: "page",
@@ -182,6 +184,62 @@ export const getPageMigration = (): ComponentMigration => ({
         },
         10: (migration) => {
             migration.editContentType("page").name("📄 Page › Page");
+        },
+        11: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [
+                        {
+                            linkContentType: [
+                                "textBlock",
+                                "articleList",
+                                "stats",
+                                "featuredArticles",
+                                "callToAction",
+                                "timeline",
+                                "guestbook",
+                                "askTheAlien",
+                            ],
+                        },
+                    ],
+                });
+        },
+        12: {
+            content: replaceContactGuestbook,
+        },
+        13: {
+            migrate: (migration) => {
+                migration
+                    .editContentType("page")
+                    .editField("blocks")
+                    .items({
+                        type: "Link",
+                        linkType: "Entry",
+                        validations: [
+                            {
+                                linkContentType: [
+                                    "textBlock",
+                                    "articleList",
+                                    "stats",
+                                    "featuredArticles",
+                                    "callToAction",
+                                    "timeline",
+                                    "askTheAlien",
+                                ],
+                            },
+                        ],
+                    });
+            },
+
+            content: deleteGuestbookEntries,
+        },
+        14: (migration) => {
+            migration.deleteContentType("guestbook");
+            migration.deleteContentType("sighting");
         },
     },
 });

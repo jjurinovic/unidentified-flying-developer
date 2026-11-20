@@ -1,6 +1,7 @@
 import type { ComponentMigration } from "../src/types.ts";
 import { getArticleListMigration } from "./articleList.ts";
 import { getArticleMigration } from "./article.ts";
+import { getAskTheAlienMigration } from "./askTheAlien.ts";
 import { getAuthorMigration } from "./author.ts";
 import { getCallToActionMigration } from "./callToAction.ts";
 import { getCategoryMigration } from "./category.ts";
@@ -10,6 +11,7 @@ import { getGuestbookMigration } from "./guestbook.ts";
 import { getHeroMigration } from "./hero.ts";
 import { getPageMigration } from "./page.ts";
 import { getProjectMigration } from "./project.ts";
+import { getQuestionMigration } from "./question.ts";
 import { getSeoMigration } from "./seo.ts";
 import { getTextBlockMigration } from "./textBlock.ts";
 import { getTimelineMigration } from "./timeline.ts";
@@ -38,6 +40,8 @@ export const migrations: ComponentMigration[] = [
     getTimelineMigration(),
     getSightingMigration(),
     getGuestbookMigration(),
+    getQuestionMigration(),
+    getAskTheAlienMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),

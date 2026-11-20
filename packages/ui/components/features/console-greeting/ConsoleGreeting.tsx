@@ -33,7 +33,7 @@ export const ConsoleGreeting = ({ siteName, reportHref }: ConsoleGreetingProps) 
         const report = new URL(reportHref, window.location.origin).href;
 
         console.log(
-            `%c${ALIEN}\n%c${siteName}\n%cLooking under the hood? Frequently sighted in production, never confirmed.\nSpotted something? Report a sighting: ${report}`,
+            `%c${ALIEN}\n%c${siteName}\n%cLooking under the hood? Frequently sighted in production, never confirmed.\nGot a question? Ask the alien: ${report}`,
             `color: ${accent}; font-family: ${font}; line-height: 1.2;`,
             `color: ${accent}; font-size: 20px; font-weight: 700; padding: 4px 0;`,
             `color: ${muted}; font-family: ${font}; line-height: 1.6;`,

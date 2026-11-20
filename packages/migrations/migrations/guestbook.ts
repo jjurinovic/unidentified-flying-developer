@@ -1,3 +1,4 @@
+import type { ContentfulClient } from "../src/client.ts";
 import type { ComponentMigration } from "../src/types.ts";
 
 export const getGuestbookMigration = (): ComponentMigration => ({
@@ -40,3 +41,13 @@ export const getGuestbookMigration = (): ComponentMigration => ({
         },
     },
 });
+
+export const deleteGuestbookEntries = async (client: ContentfulClient) => {
+    for (const contentType of ["guestbook", "sighting"]) {
+        const { items } = await client.getEntries({ content_type: contentType, limit: "1000" });
+        for (const entry of items) {
+            await client.deleteEntry(entry.sys.id);
+            console.log(`  deleted ${contentType} ${entry.sys.id}`);
+        }
+    }
+};

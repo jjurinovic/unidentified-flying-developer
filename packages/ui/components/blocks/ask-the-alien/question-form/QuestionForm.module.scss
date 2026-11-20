@@ -11,6 +11,38 @@
     background: $color-surface;
 }
 
+.channel {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+    margin: 0;
+    color: $color-accent;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.signal {
+    width: $space-2;
+    height: $space-2;
+    border-radius: $radius-full;
+    background: $color-accent;
+    box-shadow: 0 0 0 0 color.change($color-accent, $alpha: 0.6);
+    animation: ping 2.4s ease-out infinite;
+
+    @include reduced-motion {
+        animation: none;
+    }
+}
+
+@keyframes ping {
+    70%,
+    100% {
+        box-shadow: 0 0 0 $space-2 color.change($color-accent, $alpha: 0);
+    }
+}
+
 .row {
     display: grid;
     gap: $space-3;
@@ -23,18 +55,27 @@
 .field {
     display: grid;
     gap: $space-1;
+    align-content: start;
 }
 
 .label {
-    padding: 0;
     color: $color-text;
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
 }
 
-.optional {
+.optional,
+.hint,
+.count {
     color: $color-muted;
+    font-size: $font-size-sm;
     font-weight: $font-weight-regular;
+}
+
+.count {
+    justify-self: end;
+    font-family: $font-family-mono;
+    font-variant-numeric: tabular-nums;
 }
 
 .input,
@@ -64,54 +105,8 @@
 }
 
 .textarea {
+    font-family: $font-family-mono;
     resize: vertical;
-}
-
-.kinds {
-    display: grid;
-    gap: $space-2;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-2;
-}
-
-.chip {
-    display: inline-flex;
-    gap: $space-1;
-    align-items: center;
-    padding: $space-2 $space-3;
-    border: 1px solid $color-border;
-    border-radius: $radius-full;
-    font-size: $font-size-sm;
-    cursor: pointer;
-    transition:
-        background-color $transition-fast,
-        border-color $transition-fast,
-        color $transition-fast;
-
-    &:hover {
-        border-color: color.change($color-accent, $alpha: 0.5);
-    }
-
-    &:has(.radio:checked) {
-        border-color: $color-accent;
-        background: $color-accent;
-        color: $color-on-accent;
-    }
-
-    &:has(.radio:focus-visible) {
-        @include focus-ring;
-    }
-}
-
-.radio {
-    @include visually-hidden;
 }
 
 .error {

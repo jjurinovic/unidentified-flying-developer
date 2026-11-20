@@ -1,6 +1,6 @@
 @use "../../../styles" as *;
 
-.guestbook {
+.askTheAlien {
     display: grid;
     gap: $space-5;
     padding-block: $space-5 $space-4;
@@ -33,55 +33,38 @@
     font-size: $font-size-lg;
 }
 
-.reports {
+.log {
     display: grid;
     gap: $space-4;
 }
 
-.counts {
-    @include reset-list;
-
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+.logHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0;
+    padding-block: $space-3;
     border-block: 1px solid $color-border;
-
-    @include up(md) {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-.count {
-    display: grid;
-    gap: $space-1;
-    padding: $space-3 $space-3 $space-3 0;
-}
-
-.countValue {
-    font-size: $font-size-xl;
-    font-weight: $font-weight-bold;
-    font-variant-numeric: tabular-nums;
-}
-
-.countLabel {
     color: $color-muted;
     font-family: $font-family-mono;
     font-size: $font-size-sm;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.logCount {
+    color: $color-text;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
 }
 
 .list {
     @include reset-list;
 
-    columns: 1;
-    column-gap: $space-3;
-
-    @include up(md) {
-        columns: 2;
-    }
-
-    > * {
-        margin-bottom: $space-3;
-        break-inside: avoid;
-    }
+    display: grid;
+    gap: $space-3;
 }
 
 .empty {
