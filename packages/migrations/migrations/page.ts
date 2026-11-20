@@ -241,5 +241,28 @@ export const getPageMigration = (): ComponentMigration => ({
             migration.deleteContentType("guestbook");
             migration.deleteContentType("sighting");
         },
+        15: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [
+                        {
+                            linkContentType: [
+                                "textBlock",
+                                "articleList",
+                                "stats",
+                                "featuredArticles",
+                                "callToAction",
+                                "timeline",
+                                "askTheAlien",
+                                "faq",
+                            ],
+                        },
+                    ],
+                });
+        },
     },
 });

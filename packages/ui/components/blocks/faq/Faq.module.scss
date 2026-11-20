@@ -1,0 +1,105 @@
+@use "../../../styles" as *;
+
+.faq {
+    display: grid;
+    gap: $space-4;
+    padding-block: $space-5 $space-4;
+
+    @include up(lg) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
+        gap: $space-5;
+    }
+}
+
+.header {
+    display: grid;
+    gap: $space-3;
+
+    @include up(lg) {
+        position: sticky;
+        top: $header-offset;
+    }
+}
+
+.title {
+    @include eyebrow;
+
+    margin: 0;
+}
+
+.intro {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-lg;
+}
+
+.list {
+    border-top: 1px solid $color-border;
+
+    @include up(lg) {
+        grid-column: 2;
+    }
+}
+
+.item {
+    border-bottom: 1px solid $color-border;
+}
+
+.question {
+    display: flex;
+    gap: $space-3;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: $space-3;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    list-style: none;
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &:hover {
+        color: $color-accent;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.icon {
+    position: relative;
+    flex-shrink: 0;
+    width: $space-3;
+    height: $space-3;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 50% 0 auto;
+        height: 2px;
+        background: currentcolor;
+        transition: transform $transition-fast;
+    }
+
+    &::after {
+        transform: rotate(90deg);
+    }
+
+    .item[open] &::after {
+        transform: rotate(0deg);
+    }
+}
+
+.answer {
+    margin: 0;
+    padding-bottom: $space-3;
+    color: $color-muted;
+    line-height: $line-height-relaxed;
+    white-space: pre-line;
+}

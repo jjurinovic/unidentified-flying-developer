@@ -5,6 +5,7 @@ import { getAskTheAlienMigration } from "./askTheAlien.ts";
 import { getAuthorMigration } from "./author.ts";
 import { getCallToActionMigration } from "./callToAction.ts";
 import { getCategoryMigration } from "./category.ts";
+import { getFaqMigration } from "./faq.ts";
 import { getFeaturedArticlesMigration } from "./featuredArticles.ts";
 import { getFeaturedProjectsMigration } from "./featuredProjects.ts";
 import { getGuestbookMigration } from "./guestbook.ts";
@@ -42,6 +43,7 @@ export const migrations: ComponentMigration[] = [
     getGuestbookMigration(),
     getQuestionMigration(),
     getAskTheAlienMigration(),
+    getFaqMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),
