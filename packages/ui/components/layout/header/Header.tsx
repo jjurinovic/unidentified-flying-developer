@@ -13,7 +13,7 @@ export const Header = ({ siteName, navigation }: HeaderProps) => {
     const brand = <Brand siteName={siteName} />;
 
     return (
-        <header className={styles.header}>
+        <header className={styles.header} style={{ viewTransitionName: "site-header" }}>
             <div className={styles.bar}>
                 {brand}
                 {navigation.length > 0 && (

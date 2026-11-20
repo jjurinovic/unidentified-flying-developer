@@ -1,4 +1,5 @@
 @use "index" as *;
+@use "view-transitions";
 
 :root {
     --color-accent: #{$color-accent};
