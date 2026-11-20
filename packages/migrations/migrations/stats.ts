@@ -30,5 +30,8 @@ export const getStatsMigration = (): ComponentMigration => ({
                 helpText: 'Shown as a small label above the figures, e.g. "Case file #001".',
             });
         },
+        2: (migration) => {
+            migration.editContentType("stats").name("🧱 Block › Stats");
+        },
     },
 });

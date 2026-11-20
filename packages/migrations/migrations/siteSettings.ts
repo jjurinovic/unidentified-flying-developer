@@ -82,5 +82,8 @@ export const getSiteSettingsMigration = (): ComponentMigration => ({
                     "Profile URLs shown in the footer, comma separated. Labels come from the domain.",
             });
         },
+        3: (migration) => {
+            migration.editContentType("siteSettings").name("⚙️ Settings › Site settings");
+        },
     },
 });

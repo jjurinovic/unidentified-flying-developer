@@ -69,5 +69,8 @@ export const getSeoMigration = (): ComponentMigration => ({
         3: (migration) => {
             migration.editContentType("seo").deleteField("image");
         },
+        4: (migration) => {
+            migration.editContentType("seo").name("⚙️ Settings › SEO");
+        },
     },
 });

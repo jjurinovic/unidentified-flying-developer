@@ -22,5 +22,8 @@ export const getCategoryMigration = (): ComponentMigration => ({
 
             category.changeFieldControl("slug", "builtin", "slugEditor");
         },
+        2: (migration) => {
+            migration.editContentType("category").name("🏷️ Taxonomy › Category");
+        },
     },
 });

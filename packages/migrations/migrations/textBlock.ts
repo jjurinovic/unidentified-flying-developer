@@ -24,5 +24,8 @@ export const getTextBlockMigration = (): ComponentMigration => ({
                 .localized(true)
                 .validations(richTextValidations);
         },
+        2: (migration) => {
+            migration.editContentType("textBlock").name("🧱 Block › Text block");
+        },
     },
 });

@@ -45,5 +45,8 @@ export const getAuthorMigration = (): ComponentMigration => ({
         3: (migration) => {
             migration.editContentType("author").deleteField("avatar");
         },
+        4: (migration) => {
+            migration.editContentType("author").name("🏷️ Taxonomy › Author");
+        },
     },
 });

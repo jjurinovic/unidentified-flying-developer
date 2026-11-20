@@ -50,5 +50,8 @@ export const getArticleListMigration = (): ComponentMigration => ({
                 helpText: "Shows category chips above the list. Ignored when a category is set.",
             });
         },
+        3: (migration) => {
+            migration.editContentType("articleList").name("🧱 Block › Article list");
+        },
     },
 });

@@ -34,5 +34,8 @@ export const getTimelineMigration = (): ComponentMigration => ({
                 helpText: "Newest first. The first entry is marked as current.",
             });
         },
+        2: (migration) => {
+            migration.editContentType("timeline").name("🧱 Block › Timeline");
+        },
     },
 });

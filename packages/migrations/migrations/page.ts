@@ -180,5 +180,8 @@ export const getPageMigration = (): ComponentMigration => ({
             migration.deleteContentType("featuredProjects");
             migration.deleteContentType("project");
         },
+        10: (migration) => {
+            migration.editContentType("page").name("📄 Page › Page");
+        },
     },
 });

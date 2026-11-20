@@ -27,5 +27,8 @@ export const getStatMigration = (): ComponentMigration => ({
                 helpText: 'Short and bold, e.g. "1 337", "03:14" or "∞".',
             });
         },
+        2: (migration) => {
+            migration.editContentType("stat").name("🧱 Block › Stats › Stat");
+        },
     },
 });

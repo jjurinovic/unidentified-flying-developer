@@ -40,5 +40,8 @@ export const getTimelineEntryMigration = (): ComponentMigration => ({
                 helpText: "Company, team or location.",
             });
         },
+        2: (migration) => {
+            migration.editContentType("timelineEntry").name("🧱 Block › Timeline › Timeline entry");
+        },
     },
 });

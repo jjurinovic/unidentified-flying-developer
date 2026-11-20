@@ -37,6 +37,9 @@ export const getFeaturedArticlesMigration = (): ComponentMigration => ({
                 helpText: "The first article is shown big.",
             });
         },
+        2: (migration) => {
+            migration.editContentType("featuredArticles").name("🧱 Block › Featured articles");
+        },
     },
 });
 

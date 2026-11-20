@@ -284,6 +284,7 @@ export const migrations: ComponentMigration[] = [getPersonMigration(), getBlogPo
 
 - A step is either a schema function or `{ migrate, content }`. Schema changes are shown as a plan and applied only after you confirm.
 - Steps run component by component in the order of `index.ts`, and within a component by ascending key. List content types that others link to first.
+- Content type names start with their group, so Contentful lists them together: `⚙️ Settings`, `🏷️ Taxonomy`, `📄 Page` or `🧱 Block`. An item that only lives inside a block also names that block, e.g. `🧱 Block › Stats › Stat`.
 - Applied steps are recorded as `person:1`, `person:2`... in a `migrationLog` content type, created on the first run. That way the whole team and every environment share the same history.
 - See the [contentful-migration reference](https://github.com/contentful/contentful-migration#reference-documentation) for everything the schema API can do (editing and moving fields, changing field ids, `transformEntries`, `deriveLinkedEntries`, editor interfaces).
 - Applied migrations are recorded as entries of a `migrationLog` content type, created on the first run. That way the whole team and every environment share the same history.

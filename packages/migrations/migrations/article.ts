@@ -121,5 +121,8 @@ export const getArticleMigration = (): ComponentMigration => ({
                     "Up to four, e.g. the stack: Next.js, Contentful. Shown on featured cards.",
             });
         },
+        5: (migration) => {
+            migration.editContentType("article").name("📄 Page › Article");
+        },
     },
 });

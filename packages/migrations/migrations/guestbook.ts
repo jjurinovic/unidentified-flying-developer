@@ -35,5 +35,8 @@ export const getGuestbookMigration = (): ComponentMigration => ({
                 helpText: "How many published sightings to show. Defaults to 24.",
             });
         },
+        2: (migration) => {
+            migration.editContentType("guestbook").name("🧱 Block › Guestbook");
+        },
     },
 });

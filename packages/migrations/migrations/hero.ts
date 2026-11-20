@@ -64,5 +64,8 @@ export const getHeroMigration = (): ComponentMigration => ({
         3: (migration) => {
             migration.editContentType("hero").deleteField("image");
         },
+        4: (migration) => {
+            migration.editContentType("hero").name("🧱 Block › Hero");
+        },
     },
 });

@@ -43,5 +43,8 @@ export const getSightingMigration = (): ComponentMigration => ({
 
             sighting.changeFieldControl("kind", "builtin", "dropdown");
         },
+        2: (migration) => {
+            migration.editContentType("sighting").name("🧱 Block › Guestbook › Sighting");
+        },
     },
 });

@@ -61,5 +61,8 @@ export const getCallToActionMigration = (): ComponentMigration => ({
                 helpText: "Used when no target is set, e.g. mailto:hello@example.com.",
             });
         },
+        2: (migration) => {
+            migration.editContentType("callToAction").name("🧱 Block › Call to action");
+        },
     },
 });
