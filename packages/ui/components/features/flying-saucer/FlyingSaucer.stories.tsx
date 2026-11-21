@@ -9,7 +9,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    "Docks in the bottom right corner on desktop. Click it, press Fly, then use the arrow keys to fly, space to beam things up and X to shoot.",
+                    "Docks in the bottom right corner on desktop. Click it, press Fly, then use the arrow keys to fly, shift to warp, space to beam things up and X to shoot. Fly into the black hole at the bottom of the page to come out at the top.",
             },
             story: { inline: false, iframeHeight: 480 },
         },

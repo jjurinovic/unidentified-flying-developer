@@ -10,6 +10,11 @@ $shot-length: $space-4;
 $shot-width: $space-1;
 $explosion-size: $space-6 * 1.5;
 $explosion-duration: 700ms;
+$hole-size: $space-6 * 2;
+$hole-void: color.scale($color-bg, $lightness: -100%);
+$warp-duration: 900ms;
+$emerge-duration: 600ms;
+$trail-length: $space-6 * 1.5;
 
 .flyingSaucer {
     display: none;
@@ -211,7 +216,8 @@ $explosion-duration: 700ms;
     translate: -50% $space-1;
     transition: opacity $transition-fast;
 
-    .ship[data-destroyed] & {
+    .ship[data-destroyed] &,
+    .ship[data-warping] & {
         opacity: 0;
     }
 }
@@ -315,14 +321,201 @@ $explosion-duration: 700ms;
     }
 }
 
-.ship > svg {
-    .ship[data-damaged] & {
+.ship {
+    > svg {
+        transition: scale $transition-fast;
+    }
+
+    &[data-boosting] > svg {
+        scale: 1.12 0.9;
+    }
+
+    &[data-damaged] > svg,
+    &[data-exhausted] > svg {
         filter: drop-shadow(0 0 $space-2 $color-error);
         animation: sputter 0.4s steps(2) infinite;
     }
 
-    .ship[data-destroyed] & {
+    &[data-destroyed] > svg {
         animation: wreck $explosion-duration ease-in forwards;
+    }
+
+    &[data-warping] > svg {
+        animation: spaghettify $warp-duration ease-in forwards;
+    }
+
+    &[data-emerging] > svg {
+        animation: emerge $emerge-duration ease-out;
+    }
+}
+
+.trail {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: $trail-length;
+    height: $space-3;
+    border-radius: $radius-full;
+    background: linear-gradient(to right, color.change($color-accent, $alpha: 0.45), transparent);
+    filter: blur(2px);
+    opacity: 0;
+    transform-origin: 0 50%;
+    translate: 0 -50%;
+    rotate: calc(var(--heading, 0rad) + 180deg);
+    scale: 0 1;
+    transition:
+        opacity $transition-fast,
+        scale $transition-fast;
+
+    .ship[data-boosting] & {
+        opacity: 1;
+        scale: 1 1;
+    }
+}
+
+.flash {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: $hole-size;
+    aspect-ratio: 1;
+    border-radius: $radius-full;
+    background: radial-gradient(
+        circle,
+        $color-text,
+        color.change($color-accent-hover, $alpha: 0.4) 35%,
+        transparent 70%
+    );
+    opacity: 0;
+    translate: -50% -50%;
+    scale: 0;
+
+    .ship[data-emerging] & {
+        animation: white-hole $emerge-duration ease-out forwards;
+    }
+}
+
+.holeTrack {
+    @include content;
+
+    position: fixed;
+    inset-inline: 0;
+    top: calc(#{$hole-size} / -2);
+    z-index: 37;
+    pointer-events: none;
+    will-change: translate;
+}
+
+.blackHole {
+    position: relative;
+    width: $hole-size;
+    margin-left: auto;
+    aspect-ratio: 1;
+    border-radius: $radius-full;
+    background: radial-gradient(
+        circle,
+        color.change($color-accent, $alpha: 0.1) 30%,
+        color.change($color-accent, $alpha: 0.03) 50%,
+        transparent 70%
+    );
+    transition: scale $transition-base;
+    animation: appear $transition-base backwards;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 10%;
+        border-radius: inherit;
+        background: conic-gradient(
+            color.change($color-accent, $alpha: 0.45),
+            transparent 30%,
+            color.change($color-accent-hover, $alpha: 0.35) 50%,
+            transparent 80%,
+            color.change($color-accent, $alpha: 0.45)
+        );
+        mask: radial-gradient(circle, transparent 42%, black 46% 64%, transparent 70%);
+        filter: blur(1px);
+        animation: spin 3s linear infinite;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 32%;
+        border-radius: inherit;
+        background: $hole-void;
+        box-shadow:
+            0 0 $space-3 $hole-void,
+            0 0 0 1px color.change($color-accent-hover, $alpha: 0.25);
+    }
+
+    &[data-pulling] {
+        scale: 1.15;
+    }
+
+    &[data-feeding] {
+        scale: 1.35;
+
+        &::before {
+            animation-duration: 0.6s;
+        }
+    }
+}
+
+@keyframes spaghettify {
+    40% {
+        scale: 0.7 0.4;
+        rotate: 180deg;
+    }
+
+    80% {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 0;
+        scale: 0.05;
+        rotate: 720deg;
+        filter: blur(2px);
+    }
+}
+
+@keyframes emerge {
+    from {
+        opacity: 0;
+        scale: 0;
+        rotate: -360deg;
+    }
+
+    60% {
+        scale: 1.2;
+    }
+}
+
+@keyframes white-hole {
+    0% {
+        opacity: 1;
+        scale: 0.2;
+    }
+
+    to {
+        opacity: 0;
+        scale: 2;
+    }
+}
+
+@keyframes spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        scale: 0;
     }
 }
 
