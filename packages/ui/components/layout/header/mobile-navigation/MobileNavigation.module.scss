@@ -101,6 +101,10 @@ html:has(.menu[open]) {
         background: transparent;
     }
 
+    &:focus-visible {
+        outline: none;
+    }
+
     @include reduced-motion {
         transition: none;
     }

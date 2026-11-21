@@ -29,6 +29,7 @@ export const MobileNavigation = ({ brand, navigation }: MobileNavigationProps) =
 
     const openMenu = () => {
         dialog.current?.showModal();
+        dialog.current?.focus();
         setOpen(true);
     };
 
@@ -70,6 +71,7 @@ export const MobileNavigation = ({ brand, navigation }: MobileNavigationProps) =
                 ref={dialog}
                 id={id}
                 className={styles.menu}
+                tabIndex={-1}
                 aria-label="Menu"
                 onClick={closeOnLinkClick}
                 onClose={() => setOpen(false)}
