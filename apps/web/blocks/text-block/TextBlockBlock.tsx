@@ -4,5 +4,5 @@ import type { BlockProps } from "../types";
 
 export const TextBlockBlock = async ({ id }: BlockProps) => {
     const textBlock = await getTextBlock(id);
-    return <TextBlock {...textBlock} />;
+    return textBlock && <TextBlock {...textBlock} />;
 };

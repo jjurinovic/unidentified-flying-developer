@@ -4,7 +4,7 @@ import type { ResultOf } from "../graphql";
 import { heroToMarkdown, normalizeHero } from "../hero/normalize";
 import { normalizeSeo } from "../seo/normalize";
 import { HOME_SLUG } from "@/lib/routes";
-import type { PageQuery, PageSlugsQuery } from "./query";
+import type { PageQuery } from "./query";
 import { markdownBlocks, markdownHeading } from "../shared/markdown";
 
 type PageItem = NonNullable<
@@ -43,9 +43,6 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
         }),
     };
 };
-
-export const normalizePageSlugs = (data: ResultOf<typeof PageSlugsQuery>): string[] =>
-    (data.pageCollection?.items ?? []).flatMap((item) => (item?.slug ? [item.slug] : []));
 
 export const pageToMarkdown = ({ title, hero }: PageEntry, blocks: string[]): string =>
     markdownBlocks(hero ? heroToMarkdown(hero) : markdownHeading(1, title), ...blocks);

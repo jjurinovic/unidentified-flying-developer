@@ -5,5 +5,5 @@ import type { BlockProps } from "../types";
 
 export const AskTheAlienBlock = async ({ id }: BlockProps) => {
     const askTheAlien = await getAskTheAlien(id);
-    return <AskTheAlien {...askTheAlien} action={submitQuestion} />;
+    return askTheAlien && <AskTheAlien {...askTheAlien} action={submitQuestion} />;
 };

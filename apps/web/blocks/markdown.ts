@@ -17,39 +17,23 @@ import { getTimeline } from "@/contentful/timeline/fetch";
 import { timelineToMarkdown } from "@/contentful/timeline/normalize";
 import type { BlockMarkdown } from "./types";
 
+const markdownOf = async <Props>(
+    data: Promise<Props | null>,
+    toMarkdown: (props: Props) => string,
+): Promise<string> => {
+    const props = await data;
+    return props ? toMarkdown(props) : "";
+};
+
 export const blockMarkdown = {
-    ArticleList: async (id) => {
-        const articleList = await getArticleList(id);
-        return articleList ? articleListToMarkdown(articleList) : "";
-    },
-    AskTheAlien: async (id) => {
-        const askTheAlien = await getAskTheAlien(id);
-        return askTheAlienToMarkdown(askTheAlien);
-    },
-    CallToAction: async (id) => {
-        const callToAction = await getCallToAction(id);
-        return callToAction ? callToActionToMarkdown(callToAction) : "";
-    },
-    Faq: async (id) => {
-        const faq = await getFaq(id);
-        return faqToMarkdown(faq);
-    },
-    FeaturedArticles: async (id) => {
-        const featuredArticles = await getFeaturedArticles(id);
-        return featuredArticlesToMarkdown(featuredArticles);
-    },
-    Stats: async (id) => {
-        const stats = await getStats(id);
-        return statsToMarkdown(stats);
-    },
-    TextBlock: async (id) => {
-        const textBlock = await getTextBlock(id);
-        return textBlockToMarkdown(textBlock);
-    },
-    Timeline: async (id) => {
-        const timeline = await getTimeline(id);
-        return timelineToMarkdown(timeline);
-    },
+    ArticleList: (id) => markdownOf(getArticleList(id), articleListToMarkdown),
+    AskTheAlien: (id) => markdownOf(getAskTheAlien(id), askTheAlienToMarkdown),
+    CallToAction: (id) => markdownOf(getCallToAction(id), callToActionToMarkdown),
+    Faq: (id) => markdownOf(getFaq(id), faqToMarkdown),
+    FeaturedArticles: (id) => markdownOf(getFeaturedArticles(id), featuredArticlesToMarkdown),
+    Stats: (id) => markdownOf(getStats(id), statsToMarkdown),
+    TextBlock: (id) => markdownOf(getTextBlock(id), textBlockToMarkdown),
+    Timeline: (id) => markdownOf(getTimeline(id), timelineToMarkdown),
 } satisfies Record<PageBlockTypename, BlockMarkdown>;
 
 export const blocksToMarkdown = (blocks: BlockReference[]): Promise<string[]> =>

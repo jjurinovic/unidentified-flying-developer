@@ -53,13 +53,3 @@ export const ArticleQuery = graphql(
     `,
     [FocalImageFragment, ImageFragment, LinkTargetFragment, SeoFragment],
 );
-
-export const ArticleSlugsQuery = graphql(`
-    query ArticleSlugs($limit: Int!, $preview: Boolean!) {
-        articleCollection(limit: $limit, preview: $preview) {
-            items {
-                slug
-            }
-        }
-    }
-`);

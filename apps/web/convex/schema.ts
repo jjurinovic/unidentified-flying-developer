@@ -20,6 +20,6 @@ export default defineSchema({
     })
         .index("by_ship", ["shipId"])
         .index("by_token", ["token"])
-        .index("by_path", ["path"])
+        .index("by_path_updated", ["path", "updatedAt"])
         .index("by_updated", ["updatedAt"]),
 });

@@ -6,7 +6,8 @@ import {
     type FleetShip,
     type ShipPosition,
 } from "@ufd/ui/features/flying-saucer/FlyingSaucer";
-import { ConvexClient, ConvexHttpClient } from "convex/browser";
+import type { ConvexClient } from "convex/browser";
+import type { FunctionReturnType } from "convex/server";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { api } from "@/convex/_generated/api";
@@ -17,6 +18,8 @@ const HEARTBEAT_MS = 5000;
 const LOST_SIGNAL_MS = 12_000;
 const REFRESH_MS = 2000;
 const NAME_KEY = "ufd:pilot-name";
+
+type Ship = FunctionReturnType<typeof api.ships.list>[number];
 
 interface Flight {
     client: ConvexClient;
@@ -31,6 +34,8 @@ interface Signal {
     updatedAt: number;
     seenAt: number;
 }
+
+const loadConvex = () => import("convex/browser");
 
 const readName = () => {
     try {
@@ -60,10 +65,17 @@ const hasMoved = (from: ShipPosition | null, to: ShipPosition) =>
     Math.abs(from.y - to.y) > 1 ||
     Math.abs(from.tilt - to.tilt) > 0.5;
 
+const send = (flight: Flight | null, call: (flight: Flight) => Promise<unknown>) => {
+    if (flight) {
+        call(flight).catch(() => undefined);
+    }
+};
+
 export const Fleet = () => {
     const path = usePathname() ?? "/";
     const pathRef = useRef(path);
     const flightRef = useRef<Flight | null>(null);
+    const launchRef = useRef(0);
     const [flying, setFlying] = useState(false);
     const [pilots, setPilots] = useState(0);
     const [fleet, setFleet] = useState<FleetShip[]>([]);
@@ -79,8 +91,10 @@ export const Fleet = () => {
             return;
         }
         let active = true;
-        new ConvexHttpClient(CONVEX_URL)
-            .query(api.ships.count, {})
+        loadConvex()
+            .then(({ ConvexHttpClient }) =>
+                new ConvexHttpClient(CONVEX_URL).query(api.ships.count, {}),
+            )
             .then((count) => active && setPilots(count))
             .catch(() => undefined);
         return () => {
@@ -93,15 +107,23 @@ export const Fleet = () => {
         if (!CONVEX_URL) {
             return;
         }
-        flightRef.current = {
-            client: new ConvexClient(CONVEX_URL),
-            shipId: crypto.randomUUID(),
-            token: `${crypto.randomUUID()}${crypto.randomUUID()}`.replaceAll("-", ""),
-            name,
-            lastSentAt: 0,
-            lastSent: null,
-        };
-        setFlying(true);
+        const launch = ++launchRef.current;
+        loadConvex()
+            .then(({ ConvexClient }) => {
+                if (launch !== launchRef.current) {
+                    return;
+                }
+                flightRef.current = {
+                    client: new ConvexClient(CONVEX_URL),
+                    shipId: crypto.randomUUID(),
+                    token: `${crypto.randomUUID()}${crypto.randomUUID()}`.replaceAll("-", ""),
+                    name,
+                    lastSentAt: 0,
+                    lastSent: null,
+                };
+                setFlying(true);
+            })
+            .catch(() => undefined);
     }, []);
 
     const move = useCallback((position: ShipPosition) => {
@@ -115,38 +137,31 @@ export const Fleet = () => {
         }
         flight.lastSentAt = now;
         flight.lastSent = position;
-        flight.client
-            .mutation(api.ships.move, {
-                shipId: flight.shipId,
-                token: flight.token,
+        send(flight, ({ client, shipId, token, name }) =>
+            client.mutation(api.ships.move, {
+                shipId,
+                token,
                 path: pathRef.current,
-                name: flight.name,
+                name,
                 ...position,
-            })
-            .catch(() => undefined);
+            }),
+        );
     }, []);
 
     const fire = useCallback((aim: Aim) => {
-        const flight = flightRef.current;
-        if (!flight) {
-            return;
-        }
-        flight.client
-            .mutation(api.ships.fire, { token: flight.token, aimX: aim.x, aimY: aim.y })
-            .catch(() => undefined);
+        send(flightRef.current, ({ client, token }) =>
+            client.mutation(api.ships.fire, { token, aimX: aim.x, aimY: aim.y }),
+        );
     }, []);
 
     const hit = useCallback((targetId: string) => {
-        const flight = flightRef.current;
-        if (!flight) {
-            return;
-        }
-        flight.client
-            .mutation(api.ships.hit, { token: flight.token, targetId })
-            .catch(() => undefined);
+        send(flightRef.current, ({ client, token }) =>
+            client.mutation(api.ships.hit, { token, targetId }),
+        );
     }, []);
 
     const land = useCallback(() => {
+        launchRef.current += 1;
         const flight = flightRef.current;
         if (!flight) {
             return;
@@ -154,10 +169,9 @@ export const Fleet = () => {
         flightRef.current = null;
         setFlying(false);
         setHull({ damage: 0, destroyed: false });
-        flight.client
-            .mutation(api.ships.land, { token: flight.token })
-            .catch(() => undefined)
-            .finally(() => flight.client.close());
+        send(flight, ({ client, token }) =>
+            client.mutation(api.ships.land, { token }).finally(() => client.close()),
+        );
     }, []);
 
     useEffect(() => {
@@ -167,28 +181,15 @@ export const Fleet = () => {
         }
 
         const signals = new Map<string, Signal>();
-        let ships: (ShipPosition & Omit<FleetShip, "id"> & { shipId: string })[] = [];
+        let ships: Ship[] = [];
 
         const refresh = () => {
             const lost = Date.now() - LOST_SIGNAL_MS;
             setFleet(
-                ships
-                    .filter(
-                        (ship) =>
-                            ship.shipId !== flight.shipId &&
-                            (signals.get(ship.shipId)?.seenAt ?? 0) > lost,
-                    )
-                    .map(({ shipId, name, x, y, tilt, beam, shot, damage, destroyed }) => ({
-                        id: shipId,
-                        name,
-                        x,
-                        y,
-                        tilt,
-                        beam,
-                        shot,
-                        damage,
-                        destroyed,
-                    })),
+                ships.filter(
+                    (ship) =>
+                        ship.id !== flight.shipId && (signals.get(ship.id)?.seenAt ?? 0) > lost,
+                ),
             );
         };
 
@@ -196,15 +197,15 @@ export const Fleet = () => {
             const now = Date.now();
             const latest = Math.max(...result.map((ship) => ship.updatedAt));
             for (const ship of result) {
-                const signal = signals.get(ship.shipId);
+                const signal = signals.get(ship.id);
                 if (signal?.updatedAt === ship.updatedAt) {
                     continue;
                 }
                 const fresh = signal || latest - ship.updatedAt < LOST_SIGNAL_MS;
-                signals.set(ship.shipId, { updatedAt: ship.updatedAt, seenAt: fresh ? now : 0 });
+                signals.set(ship.id, { updatedAt: ship.updatedAt, seenAt: fresh ? now : 0 });
             }
             ships = result;
-            const own = result.find((ship) => ship.shipId === flight.shipId);
+            const own = result.find((ship) => ship.id === flight.shipId);
             setHull({ damage: own?.damage ?? 0, destroyed: own?.destroyed ?? false });
             refresh();
         });

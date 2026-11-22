@@ -34,13 +34,3 @@ export const PageQuery = graphql(
     `,
     [HeroFragment, SeoFragment],
 );
-
-export const PageSlugsQuery = graphql(`
-    query PageSlugs($limit: Int!, $preview: Boolean!) {
-        pageCollection(limit: $limit, preview: $preview) {
-            items {
-                slug
-            }
-        }
-    }
-`);

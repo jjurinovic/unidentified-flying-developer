@@ -1,9 +1,10 @@
 import { v } from "convex/values";
-import { mutation, query, type MutationCtx } from "./_generated/server";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 
 const STALE_MS = 30_000;
 const MAX_SHIPS_PER_PAGE = 20;
 const MAX_PILOTS = 99;
+const CLEANUP_BATCH = 100;
 const MAX_TILT = 30;
 const MAX_Y = 1_000_000;
 const FIRE_COOLDOWN_MS = 200;
@@ -34,7 +35,8 @@ export const list = query({
     handler: async (ctx, { path }) => {
         const ships = await ctx.db
             .query("ships")
-            .withIndex("by_path", (q) => q.eq("path", path))
+            .withIndex("by_path_updated", (q) => q.eq("path", path))
+            .order("desc")
             .take(MAX_SHIPS_PER_PAGE);
 
         return ships.map(
@@ -52,7 +54,7 @@ export const list = query({
                 destroyedAt,
                 updatedAt,
             }) => ({
-                shipId,
+                id: shipId,
                 name: name ?? "",
                 x,
                 y,
@@ -73,11 +75,7 @@ export const list = query({
 export const count = query({
     args: {},
     handler: async (ctx) => {
-        const ships = await ctx.db
-            .query("ships")
-            .withIndex("by_updated", (q) => q.gte("updatedAt", Date.now() - STALE_MS))
-            .take(MAX_PILOTS);
-
+        const ships = await ctx.db.query("ships").take(MAX_PILOTS);
         return ships.length;
     },
 });
@@ -127,14 +125,6 @@ export const move = mutation({
 
         if (await findShip(ctx, shipId)) {
             return;
-        }
-
-        const stale = await ctx.db
-            .query("ships")
-            .withIndex("by_updated", (q) => q.lt("updatedAt", now - STALE_MS))
-            .take(MAX_SHIPS_PER_PAGE);
-        for (const { _id } of stale) {
-            await ctx.db.delete(_id);
         }
 
         await ctx.db.insert("ships", { shipId, token, ...position });
@@ -201,6 +191,20 @@ export const land = mutation({
 
         if (ship) {
             await ctx.db.delete(ship._id);
+        }
+    },
+});
+
+export const clearStale = internalMutation({
+    args: {},
+    handler: async (ctx) => {
+        const stale = await ctx.db
+            .query("ships")
+            .withIndex("by_updated", (q) => q.lt("updatedAt", Date.now() - STALE_MS))
+            .take(CLEANUP_BATCH);
+
+        for (const { _id } of stale) {
+            await ctx.db.delete(_id);
         }
     },
 });

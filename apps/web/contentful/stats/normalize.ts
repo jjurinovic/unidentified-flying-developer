@@ -3,12 +3,19 @@ import type { ResultOf } from "../graphql";
 import type { StatsQuery } from "./query";
 import { markdownBlocks, markdownHeading, markdownList } from "../shared/markdown";
 
-export const normalizeStats = (data: ResultOf<typeof StatsQuery>): StatsProps => ({
-    title: data.stats?.title ?? undefined,
-    items: (data.stats?.itemsCollection?.items ?? []).flatMap((item) =>
-        item?.value && item.label ? [{ value: item.value, label: item.label }] : [],
-    ),
-});
+export const normalizeStats = (data: ResultOf<typeof StatsQuery>): StatsProps | null => {
+    const stats = data.stats;
+    if (!stats) {
+        return null;
+    }
+
+    return {
+        title: stats.title ?? undefined,
+        items: (stats.itemsCollection?.items ?? []).flatMap((item) =>
+            item?.value && item.label ? [{ value: item.value, label: item.label }] : [],
+        ),
+    };
+};
 
 export const statsToMarkdown = ({ title, items }: StatsProps): string =>
     markdownBlocks(

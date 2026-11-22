@@ -1,13 +1,13 @@
 import { graphql } from "../graphql";
 
 export const StatsQuery = graphql(`
-    query Stats($id: String!, $preview: Boolean!) {
+    query Stats($id: String!, $itemsLimit: Int!, $preview: Boolean!) {
         stats(id: $id, preview: $preview) {
             sys {
                 id
             }
             title
-            itemsCollection(limit: 4) {
+            itemsCollection(limit: $itemsLimit) {
                 items {
                     sys {
                         id

@@ -8,24 +8,27 @@ import { AnsweredQuestionsQuery, AskTheAlienQuery } from "./query";
 
 const DEFAULT_LIMIT = 24;
 
-export const getAskTheAlien = async (id: string): Promise<Omit<AskTheAlienProps, "action">> => {
+export const getAskTheAlien = async (
+    id: string,
+): Promise<Omit<AskTheAlienProps, "action"> | null> => {
     "use cache";
     cacheLife("max");
 
     const preview = await isPreview();
     const askTheAlienData = await queryContentful(AskTheAlienQuery, { id, preview });
     const askTheAlien = normalizeAskTheAlien(askTheAlienData);
+
+    cacheTag(cacheTags.entry(id), ...entryTagsIn(askTheAlienData));
+    if (!askTheAlien) {
+        return null;
+    }
+
     const questionsData = await queryContentful(AnsweredQuestionsQuery, {
         limit: askTheAlien.limit ?? DEFAULT_LIMIT,
         preview,
     });
 
-    cacheTag(
-        cacheTags.entry(id),
-        cacheTags.contentType("question"),
-        ...entryTagsIn(askTheAlienData),
-        ...entryTagsIn(questionsData),
-    );
+    cacheTag(cacheTags.contentType("question"), ...entryTagsIn(questionsData));
 
     return {
         title: askTheAlien.title,

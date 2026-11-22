@@ -6,12 +6,14 @@ import { isPreview } from "../shared/preview";
 import { normalizeFaq } from "./normalize";
 import { FaqQuery } from "./query";
 
-export const getFaq = async (id: string): Promise<FaqProps> => {
+const QUESTIONS_LIMIT = 20;
+
+export const getFaq = async (id: string): Promise<FaqProps | null> => {
     "use cache";
     cacheLife("max");
 
     const preview = await isPreview();
-    const data = await queryContentful(FaqQuery, { id, preview });
+    const data = await queryContentful(FaqQuery, { id, questionsLimit: QUESTIONS_LIMIT, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
 

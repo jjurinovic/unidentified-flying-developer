@@ -4,5 +4,5 @@ import type { BlockProps } from "../types";
 
 export const TimelineBlock = async ({ id }: BlockProps) => {
     const timeline = await getTimeline(id);
-    return <Timeline {...timeline} />;
+    return timeline && <Timeline {...timeline} />;
 };

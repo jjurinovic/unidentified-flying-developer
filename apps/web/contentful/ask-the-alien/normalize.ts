@@ -20,11 +20,18 @@ export const normalizeTransmissions = (
             : [],
     );
 
-export const normalizeAskTheAlien = (data: ResultOf<typeof AskTheAlienQuery>) => ({
-    title: data.askTheAlien?.title ?? undefined,
-    intro: data.askTheAlien?.intro ?? undefined,
-    limit: data.askTheAlien?.limit ?? undefined,
-});
+export const normalizeAskTheAlien = (data: ResultOf<typeof AskTheAlienQuery>) => {
+    const askTheAlien = data.askTheAlien;
+    if (!askTheAlien) {
+        return null;
+    }
+
+    return {
+        title: askTheAlien.title ?? undefined,
+        intro: askTheAlien.intro ?? undefined,
+        limit: askTheAlien.limit ?? undefined,
+    };
+};
 
 export const askTheAlienToMarkdown = ({
     title,

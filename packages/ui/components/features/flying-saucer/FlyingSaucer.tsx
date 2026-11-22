@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Ufo } from "../../primitives/ufo/Ufo";
-import { Airspace } from "./airspace/Airspace";
 import { Briefing } from "./briefing/Briefing";
 import styles from "./FlyingSaucer.module.scss";
+
+const loadAirspace = () => import("./airspace/Airspace");
+
+const Airspace = lazy(() => loadAirspace().then((module) => ({ default: module.Airspace })));
 
 type Phase = "docked" | "flying";
 
@@ -72,6 +75,7 @@ export const FlyingSaucer = ({
         if (!name) {
             setName(defaultName);
         }
+        void loadAirspace();
         setBriefing(true);
     };
 
@@ -120,19 +124,21 @@ export const FlyingSaucer = ({
             />
 
             {phase === "flying" && (
-                <Airspace
-                    launcherRef={launcherRef}
-                    pilotName={name.trim()}
-                    fleet={fleet}
-                    damage={damage}
-                    destroyed={destroyed}
-                    onTakeoff={onTakeoff}
-                    onMove={onMove}
-                    onFire={onFire}
-                    onHit={onHit}
-                    onLand={onLand}
-                    onDock={() => setPhase("docked")}
-                />
+                <Suspense>
+                    <Airspace
+                        launcherRef={launcherRef}
+                        pilotName={name.trim()}
+                        fleet={fleet}
+                        damage={damage}
+                        destroyed={destroyed}
+                        onTakeoff={onTakeoff}
+                        onMove={onMove}
+                        onFire={onFire}
+                        onHit={onHit}
+                        onLand={onLand}
+                        onDock={() => setPhase("docked")}
+                    />
+                </Suspense>
             )}
         </div>
     );

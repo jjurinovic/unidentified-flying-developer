@@ -1,5 +1,5 @@
-import { getLlmsIndex } from "@/contentful/llms/fetch";
-import type { LlmsLink } from "@/contentful/llms/normalize";
+import { getContentIndex } from "@/contentful/content-index/fetch";
+import { llmsIndex, type LlmsLink } from "@/contentful/content-index/normalize";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { markdownResponse } from "@/lib/markdown-response";
 import { markdownPath } from "@/lib/routes";
@@ -20,10 +20,11 @@ const section = (heading: string, links: LlmsLink[]) =>
           ];
 
 export const GET = async () => {
-    const [{ header, footer, metadata }, { pages, articles }] = await Promise.all([
+    const [{ header, footer, metadata }, index] = await Promise.all([
         getSiteSettings(),
-        getLlmsIndex(),
+        getContentIndex(),
     ]);
+    const { pages, articles } = llmsIndex(index);
     const description = metadata.description;
 
     const text = [

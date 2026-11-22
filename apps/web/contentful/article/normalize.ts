@@ -4,7 +4,7 @@ import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";
 import { normalizeFocalImage } from "../shared/image";
 import { normalizeRichText } from "../shared/rich-text";
-import type { ArticleQuery, ArticleSlugsQuery } from "./query";
+import type { ArticleQuery } from "./query";
 import {
     markdownBlocks,
     markdownDate,
@@ -41,9 +41,6 @@ export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article |
         }),
     };
 };
-
-export const normalizeArticleSlugs = (data: ResultOf<typeof ArticleSlugsQuery>): string[] =>
-    (data.articleCollection?.items ?? []).flatMap((item) => (item?.slug ? [item.slug] : []));
 
 export const articleToMarkdown = ({
     title,

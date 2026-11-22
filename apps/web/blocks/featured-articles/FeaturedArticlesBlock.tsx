@@ -4,5 +4,5 @@ import type { BlockProps } from "../types";
 
 export const FeaturedArticlesBlock = async ({ id }: BlockProps) => {
     const featuredArticles = await getFeaturedArticles(id);
-    return <FeaturedArticles {...featuredArticles} />;
+    return featuredArticles && <FeaturedArticles {...featuredArticles} />;
 };

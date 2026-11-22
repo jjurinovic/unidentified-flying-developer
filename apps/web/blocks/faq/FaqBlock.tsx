@@ -4,5 +4,5 @@ import type { BlockProps } from "../types";
 
 export const FaqBlock = async ({ id }: BlockProps) => {
     const faq = await getFaq(id);
-    return <Faq {...faq} />;
+    return faq && <Faq {...faq} />;
 };

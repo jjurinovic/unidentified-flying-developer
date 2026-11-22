@@ -3,13 +3,13 @@ import { FocalImageFragment } from "../shared/image";
 
 export const FeaturedArticlesQuery = graphql(
     `
-        query FeaturedArticles($id: String!, $preview: Boolean!) {
+        query FeaturedArticles($id: String!, $articlesLimit: Int!, $preview: Boolean!) {
             featuredArticles(id: $id, preview: $preview) {
                 sys {
                     id
                 }
                 title
-                articlesCollection(limit: 3) {
+                articlesCollection(limit: $articlesLimit) {
                     items {
                         sys {
                             id
