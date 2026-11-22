@@ -203,7 +203,12 @@
 }
 
 .scene {
+    align-items: stretch;
     background: $color-bg;
+
+    @include up(md) {
+        align-items: center;
+    }
 
     &::after {
         background: linear-gradient(to top, $color-bg, color.change($color-bg, $alpha: 0) 35%);
@@ -214,7 +219,10 @@
     }
 
     .content {
+        grid-template-rows: 1fr;
+
         @include up(md) {
+            grid-template-rows: none;
             grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
             align-items: center;
         }
@@ -344,8 +352,9 @@
 
 .character {
     order: -1;
+    align-self: center;
     justify-self: center;
-    width: min(100%, 26rem);
+    width: min(65%, 20rem);
     filter: drop-shadow(0 0 $space-5 color.change($color-accent, $alpha: 0.12));
     animation: character-hover 6s ease-in-out infinite;
 
