@@ -32,8 +32,7 @@ export const markdownMeta = (...parts: Part[]): string =>
 export const markdownDate = (isoDate: string | undefined): string | undefined =>
     isoDate ? formatDate(isoDate) : undefined;
 
-export const markdownImage = (image: ImageData): string =>
-    `![${image.alt}](${image.src.startsWith("//") ? `https:${image.src}` : image.src})`;
+export const markdownImage = (image: ImageData): string => `![${image.alt}](${image.src})`;
 
 const wrap = (text: string, marker: string): string => {
     const match = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);

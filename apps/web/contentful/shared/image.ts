@@ -38,7 +38,7 @@ export const normalizeImage = (
     }
 
     return {
-        src: asset.url,
+        src: asset.url.startsWith("//") ? `https:${asset.url}` : asset.url,
         width: asset.width,
         height: asset.height,
         alt: asset.description || asset.title || "",
