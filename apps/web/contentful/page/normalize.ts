@@ -28,6 +28,7 @@ export interface PageEntry {
 
 export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | null => {
     const page = data.pageCollection?.items[0];
+
     if (!page?.title) {
         return null;
     }

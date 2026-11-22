@@ -40,12 +40,15 @@ export const normalizeSeo = (
     if (title) {
         metadata.title = title;
     }
+
     if (description) {
         metadata.description = description;
     }
+
     if (seo?.noIndex) {
         metadata.robots = { index: false, follow: false };
     }
+
     if (image) {
         metadata.openGraph = {
             images: [

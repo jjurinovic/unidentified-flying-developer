@@ -28,6 +28,7 @@ export const submitQuestion = async (
     }
 
     const startedAt = Number(read("startedAt"));
+
     if (!startedAt || Date.now() - startedAt < MIN_FILL_TIME_MS) {
         return {
             status: "error",
@@ -37,16 +38,19 @@ export const submitQuestion = async (
     }
 
     const errors: Partial<Record<QuestionField, string>> = {};
+
     if (!values.question) {
         errors.question = "Ask something, anything.";
     } else if (values.question.length > MAX_LENGTH.question) {
         errors.question = `Keep it under ${MAX_LENGTH.question} characters.`;
     }
+
     if (!values.name) {
         errors.name = "Every signal needs a name, even a made-up one.";
     } else if (values.name.length > MAX_LENGTH.name) {
         errors.name = `Keep it under ${MAX_LENGTH.name} characters.`;
     }
+
     if (
         values.email &&
         (values.email.length > MAX_LENGTH.email || !EMAIL_PATTERN.test(values.email))

@@ -8,6 +8,7 @@ export const generateStaticParams = articleParams;
 export const GET = async (_request: Request, { params }: RouteContext<"/md/blog/[slug]">) => {
     const { slug } = await params;
     const article = await getArticle(slug);
+
     if (!article) {
         return markdownNotFound();
     }

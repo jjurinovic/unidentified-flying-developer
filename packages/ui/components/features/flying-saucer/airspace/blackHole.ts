@@ -34,6 +34,7 @@ export const createBlackHole = (hole: HTMLElement, size: Size) => {
         flight.x += (x - size.width / 2 - flight.x) * blend;
         flight.y += (y - size.height / 2 - flight.y) * blend;
         flight.warp -= dt;
+
         if (flight.warp <= 0) {
             emerge(flight);
         }
@@ -45,11 +46,13 @@ export const createBlackHole = (hole: HTMLElement, size: Size) => {
         const dy = y - (flight.y + size.height / 2);
         const distance = Math.hypot(dx, dy);
         flight.pulled = distance < HOLE_PULL_RADIUS;
+
         if (distance < HOLE_HORIZON) {
             flight.warp = WARP_DURATION;
             flight.pulled = false;
             return;
         }
+
         if (flight.pulled) {
             const force = HOLE_GRAVITY * (1 - distance / HOLE_PULL_RADIUS) ** 2;
             flight.vx += (dx / distance) * force * dt;

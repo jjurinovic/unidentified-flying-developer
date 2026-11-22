@@ -41,14 +41,17 @@ export const syncEscorts = (
     }
     for (const { id, ...target } of fleet) {
         const escort = escorts.get(id);
+
         if (!escort) {
             const { x, y, tilt, beam } = target;
             escorts.set(id, { x, y, tilt, beam, target, hitAt: -Infinity, localHits: 0 });
             continue;
         }
+
         if (target.shot && target.shot.at !== escort.target.shot?.at) {
             onShot({ owner: id, aim: { x: target.shot.aimX, y: target.shot.aimY } });
         }
+
         if (target.damage !== escort.target.damage) {
             escort.localHits = 0;
         }
@@ -72,6 +75,7 @@ export const steerEscorts = (
         escort.tilt += (escort.target.tilt - escort.tilt) * blend;
         escort.beam = escort.target.beam;
         const element = elements.get(id);
+
         if (!element) {
             continue;
         }

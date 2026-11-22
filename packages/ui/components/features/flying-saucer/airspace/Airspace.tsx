@@ -67,6 +67,7 @@ export const Airspace = ({
         const layer = shotsRef.current;
         const hole = holeRef.current;
         const holeTrack = holeTrackRef.current;
+
         if (!root || !ship || !launcher || !layer || !hole || !holeTrack) {
             return;
         }
@@ -95,14 +96,17 @@ export const Airspace = ({
                 flight.warp = 0;
                 beam.release();
             }
+
             if (flight.wreck > 0) {
                 flight.wreck -= dt;
+
                 if (flight.wreck <= 0) {
                     callbacksRef.current.onDock();
                 }
                 return;
             }
             flight.emerge = Math.max(flight.emerge - dt, 0);
+
             if (flight.warp > 0) {
                 blackHole.warp(flight, dt);
                 return;
@@ -110,6 +114,7 @@ export const Airspace = ({
 
             steer(flight, input, dt);
             blackHole.pull(flight, dt);
+
             if (flight.warp > 0) {
                 beam.release();
                 return;
@@ -123,6 +128,7 @@ export const Airspace = ({
             }
 
             const aim = combat.fire(flight, input.fire, dt);
+
             if (aim) {
                 callbacksRef.current.onFire?.(aim);
             }
@@ -148,6 +154,7 @@ export const Airspace = ({
             ship.toggleAttribute("data-emerging", flight.emerge > 0);
             ship.toggleAttribute("data-damaged", pilotRef.current.damage > 0);
             ship.toggleAttribute("data-destroyed", wrecked);
+
             if (wrecked) {
                 return;
             }

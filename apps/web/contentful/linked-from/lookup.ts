@@ -18,6 +18,7 @@ const assetIsOnArticleCards = async (id: string) => {
         preview: false,
     });
     const images = data.asset?.linkedFrom?.imageWithFocalPointCollection;
+
     if (!images || images.total > images.items.length) {
         return true;
     }
@@ -40,6 +41,7 @@ export const isOnArticleCards = async ({
         if (type && ASSET_TYPES.has(type)) {
             return await assetIsOnArticleCards(id);
         }
+
         if (contentTypeId === FOCAL_IMAGE_CONTENT_TYPE) {
             return await focalImageIsOnArticleCards(id);
         }

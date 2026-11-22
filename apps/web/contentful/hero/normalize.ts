@@ -9,6 +9,7 @@ export const normalizeHero = (
     data: FragmentOf<typeof HeroFragment> | null | undefined,
 ): HeroProps | undefined => {
     const hero = readFragment(HeroFragment, data);
+
     if (!hero?.headline) {
         return undefined;
     }

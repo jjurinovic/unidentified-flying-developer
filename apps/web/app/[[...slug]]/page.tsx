@@ -15,10 +15,12 @@ export const generateStaticParams = pageParams;
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
     const { slug: segments } = await params;
     const slug = pageSlugFromSegments(segments);
+
     if (!slug) {
         return {};
     }
     const page = await getPageEntry(slug);
+
     if (!page) {
         return {};
     }
@@ -32,10 +34,12 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 const ContentPage = async ({ params }: Props) => {
     const { slug: segments } = await params;
     const slug = pageSlugFromSegments(segments);
+
     if (!slug) {
         notFound();
     }
     const page = await getPageEntry(slug);
+
     if (!page) {
         notFound();
     }

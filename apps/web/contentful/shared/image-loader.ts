@@ -4,6 +4,7 @@ const CONTENTFUL_IMAGES_HOST = "images.ctfassets.net";
 
 const contentfulImageLoader = ({ src, width, quality }: ImageLoaderProps) => {
     const url = new URL(src, "https://localhost");
+
     if (url.hostname !== CONTENTFUL_IMAGES_HOST) {
         return src;
     }

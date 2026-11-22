@@ -9,6 +9,7 @@ import { CELL, PLAYER_SIZE, type World } from "./world";
 
 export const createRenderer = (canvas: HTMLCanvasElement, theme: HTMLElement) => {
     const context = canvas.getContext("2d");
+
     if (!context) {
         return null;
     }
@@ -77,6 +78,7 @@ export const createRenderer = (canvas: HTMLCanvasElement, theme: HTMLElement) =>
 
     const drawBullets = (world: World) => {
         context.fillStyle = colors.player;
+
         if (world.bullet) {
             context.fillRect(world.bullet.x - 0.75, world.bullet.y, 1.5, 5);
         }

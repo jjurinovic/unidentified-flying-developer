@@ -14,11 +14,13 @@ export const entryTagsIn = (data: unknown): string[] => {
             value.forEach(visit);
             return;
         }
+
         if (value === null || typeof value !== "object") {
             return;
         }
 
         const sys = (value as { sys?: { id?: unknown } }).sys;
+
         if (typeof sys?.id === "string") {
             ids.add(sys.id);
         }

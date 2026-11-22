@@ -5,6 +5,7 @@ import { markdownBlocks, markdownHeading, markdownList } from "../shared/markdow
 
 export const normalizeStats = (data: ResultOf<typeof StatsQuery>): StatsProps | null => {
     const stats = data.stats;
+
     if (!stats) {
         return null;
     }

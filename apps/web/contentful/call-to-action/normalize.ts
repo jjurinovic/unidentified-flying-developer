@@ -8,6 +8,7 @@ export const normalizeCallToAction = (
     data: ResultOf<typeof CallToActionQuery>,
 ): CallToActionProps | null => {
     const callToAction = data.callToAction;
+
     if (!callToAction?.headline) {
         return null;
     }

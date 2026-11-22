@@ -18,12 +18,14 @@ export const DesktopNavigation = ({ navigation }: DesktopNavigationProps) => {
     useLayoutEffect(() => {
         const nav = navRef.current;
         const indicator = indicatorRef.current;
+
         if (!nav || !indicator) {
             return;
         }
 
         const place = () => {
             const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+
             if (!active) {
                 delete nav.dataset.indicator;
                 return;

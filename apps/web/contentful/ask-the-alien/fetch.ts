@@ -19,6 +19,7 @@ export const getAskTheAlien = async (
     const askTheAlien = normalizeAskTheAlien(askTheAlienData);
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(askTheAlienData));
+
     if (!askTheAlien) {
         return null;
     }

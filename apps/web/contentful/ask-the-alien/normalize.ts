@@ -22,6 +22,7 @@ export const normalizeTransmissions = (
 
 export const normalizeAskTheAlien = (data: ResultOf<typeof AskTheAlienQuery>) => {
     const askTheAlien = data.askTheAlien;
+
     if (!askTheAlien) {
         return null;
     }

@@ -29,6 +29,7 @@ export const normalizeArticleListSettings = (
     data: ResultOf<typeof ArticleListQuery>,
 ): ArticleListSettings | null => {
     const block = readFragment(ArticleListFragment, data.articleList);
+
     if (!block) {
         return null;
     }
@@ -44,6 +45,7 @@ export const normalizeArticleListSettings = (
 export const normalizeArticleCards = (data: ResultOf<typeof ArticlesQuery>): ArticleCardProps[] =>
     (data.articleCollection?.items ?? []).flatMap((item) => {
         const article = readFragment(ArticleCardFragment, item);
+
         if (!article?.title || !article.slug) {
             return [];
         }

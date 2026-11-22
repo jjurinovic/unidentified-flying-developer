@@ -9,6 +9,7 @@ export const normalizeFeaturedArticles = (
     data: ResultOf<typeof FeaturedArticlesQuery>,
 ): FeaturedArticlesProps | null => {
     const featuredArticles = data.featuredArticles;
+
     if (!featuredArticles) {
         return null;
     }

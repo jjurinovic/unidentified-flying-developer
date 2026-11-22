@@ -51,6 +51,7 @@ export const replaceContactGuestbook = async (client: ContentfulClient) => {
         limit: "1",
     });
     const page = pages[0];
+
     if (!page) {
         console.log("  no contact page, skipped");
         return;
@@ -77,6 +78,7 @@ export const replaceContactGuestbook = async (client: ContentfulClient) => {
             ),
         ]),
     );
+
     if (JSON.stringify(replacedBlocks) === JSON.stringify(blocks)) {
         console.log("  contact page has no guestbook, skipped");
         return;
@@ -87,6 +89,7 @@ export const replaceContactGuestbook = async (client: ContentfulClient) => {
         body: { fields: { ...page.fields, blocks: replacedBlocks } },
         headers: { "X-Contentful-Version": String(page.sys.version) },
     });
+
     if (wasPublished) {
         await client.publishEntry(updated);
     }

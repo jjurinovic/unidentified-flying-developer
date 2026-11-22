@@ -72,6 +72,7 @@ export const FlyingSaucer = ({
             setPhase("docked");
             return;
         }
+
         if (!name) {
             setName(defaultName);
         }

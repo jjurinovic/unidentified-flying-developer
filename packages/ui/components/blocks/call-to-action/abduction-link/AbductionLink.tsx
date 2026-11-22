@@ -40,6 +40,7 @@ export const AbductionLink = ({ href, label, className }: AbductionLinkProps) =>
         }
 
         event.preventDefault();
+
         if (scene.dataset.abducting) {
             return;
         }
@@ -55,6 +56,7 @@ export const AbductionLink = ({ href, label, className }: AbductionLinkProps) =>
             `${to.top + to.height / 2 - (from.top + from.height / 2)}px`,
         );
         scene.dataset.abducting = "true";
+
         if (internal) {
             router.prefetch(href);
         }

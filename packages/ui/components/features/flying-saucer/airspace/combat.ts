@@ -44,6 +44,7 @@ export const createCombat = ({ layer, size, escorts, onHit }: CombatOptions) => 
     const spawn = (owner: string | null, x: number, y: number, aim: Aim) => {
         const element = document.createElement("span");
         element.className = styles.shot ?? "";
+
         if (owner) {
             element.style.setProperty("--hue", `${hueOf(owner)}deg`);
         }
@@ -87,6 +88,7 @@ export const createCombat = ({ layer, size, escorts, onHit }: CombatOptions) => 
 
     const fire = (flight: Flight, firing: boolean, dt: number) => {
         flight.cooldown -= dt;
+
         if (!firing || flight.cooldown > 0) {
             return null;
         }
@@ -100,6 +102,7 @@ export const createCombat = ({ layer, size, escorts, onHit }: CombatOptions) => 
         const now = performance.now();
         for (const { owner, aim } of incoming.splice(0)) {
             const escort = escorts.get(owner);
+
             if (escort && !isWrecked(escort, now)) {
                 spawn(owner, escort.x * window.innerWidth, escort.y, aim);
             }
@@ -108,6 +111,7 @@ export const createCombat = ({ layer, size, escorts, onHit }: CombatOptions) => 
             shot.age += dt;
             shot.x += shot.vx * dt;
             shot.y += shot.vy * dt;
+
             if (
                 shot.age > SHOT_LIFETIME ||
                 shot.x < 0 ||

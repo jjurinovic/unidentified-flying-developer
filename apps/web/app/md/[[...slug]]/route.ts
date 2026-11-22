@@ -10,10 +10,12 @@ export const generateStaticParams = pageParams;
 export const GET = async (_request: Request, { params }: RouteContext<"/md/[[...slug]]">) => {
     const { slug: segments } = await params;
     const slug = pageSlugFromSegments(segments);
+
     if (!slug) {
         return markdownNotFound();
     }
     const page = await getPageEntry(slug);
+
     if (!page) {
         return markdownNotFound();
     }

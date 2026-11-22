@@ -20,6 +20,7 @@ export const normalizeHref = (
     data: FragmentOf<typeof LinkTargetFragment> | null | undefined,
 ): string | undefined => {
     const target = readFragment(LinkTargetFragment, data);
+
     if (!target || !("slug" in target) || !target.slug) {
         return undefined;
     }

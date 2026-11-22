@@ -89,6 +89,7 @@ export const replaceFeaturedProjects = async (client: ContentfulClient) => {
                 }),
             ]),
         );
+
         if (JSON.stringify(replacedBlocks) === JSON.stringify(blocks)) {
             continue;
         }
@@ -98,6 +99,7 @@ export const replaceFeaturedProjects = async (client: ContentfulClient) => {
             body: { fields: { ...page.fields, blocks: replacedBlocks } },
             headers: { "X-Contentful-Version": String(page.sys.version) },
         });
+
         if (wasPublished) {
             await client.publishEntry(updated);
         }

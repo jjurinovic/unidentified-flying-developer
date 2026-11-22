@@ -99,6 +99,7 @@ export const createClient = (config: ContentfulConfig) => {
                 "/locales",
             );
             const found = items.find((locale) => locale.default);
+
             if (!found) {
                 throw new Error("Environment has no default locale.");
             }
@@ -172,9 +173,11 @@ export const createClient = (config: ContentfulConfig) => {
 
         async deleteEntry(id: string) {
             const existing = await getOrNull<Entry>(`/entries/${id}`);
+
             if (!existing) {
                 return;
             }
+
             if (existing.sys.publishedVersion) {
                 await request("DELETE", `/entries/${id}/published`);
             }

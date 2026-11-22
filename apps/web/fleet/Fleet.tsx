@@ -104,6 +104,7 @@ export const Fleet = () => {
 
     const takeoff = useCallback((name: string) => {
         saveName(name);
+
         if (!CONVEX_URL) {
             return;
         }
@@ -129,9 +130,11 @@ export const Fleet = () => {
     const move = useCallback((position: ShipPosition) => {
         const flight = flightRef.current;
         const now = performance.now();
+
         if (!flight || now - flight.lastSentAt < SEND_INTERVAL_MS) {
             return;
         }
+
         if (!hasMoved(flight.lastSent, position) && now - flight.lastSentAt < HEARTBEAT_MS) {
             return;
         }
@@ -163,6 +166,7 @@ export const Fleet = () => {
     const land = useCallback(() => {
         launchRef.current += 1;
         const flight = flightRef.current;
+
         if (!flight) {
             return;
         }
@@ -176,6 +180,7 @@ export const Fleet = () => {
 
     useEffect(() => {
         const flight = flightRef.current;
+
         if (!flying || !flight) {
             return;
         }
@@ -198,6 +203,7 @@ export const Fleet = () => {
             const latest = Math.max(...result.map((ship) => ship.updatedAt));
             for (const ship of result) {
                 const signal = signals.get(ship.id);
+
                 if (signal?.updatedAt === ship.updatedAt) {
                     continue;
                 }

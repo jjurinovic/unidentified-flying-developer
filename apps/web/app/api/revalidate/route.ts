@@ -15,21 +15,25 @@ interface ContentfulWebhookPayload {
 
 export const POST = async (request: NextRequest) => {
     const secret = request.headers.get("x-revalidate-secret");
+
     if (!secretsMatch(secret, contentfulConfig.revalidateSecret)) {
         return Response.json({ error: "Invalid secret" }, { status: 401 });
     }
 
     const payload = (await request.json().catch(() => null)) as ContentfulWebhookPayload | null;
     const sys = payload?.sys;
+
     if (!sys?.id) {
         return Response.json({ error: "Payload has no sys.id" }, { status: 400 });
     }
 
     const tags = [cacheTags.entry(sys.id)];
     const contentTypeId = sys.contentType?.sys?.id;
+
     if (contentTypeId) {
         tags.push(cacheTags.contentType(contentTypeId));
     }
+
     if (await isOnArticleCards({ id: sys.id, type: sys.type, contentTypeId })) {
         tags.push(cacheTags.articleCards());
     }

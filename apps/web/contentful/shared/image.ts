@@ -33,6 +33,7 @@ export const normalizeImage = (
     data: FragmentOf<typeof ImageFragment> | null | undefined,
 ): ImageData | undefined => {
     const asset = readFragment(ImageFragment, data);
+
     if (!asset?.url || !asset.width || !asset.height) {
         return undefined;
     }
@@ -50,6 +51,7 @@ const toPercent = (value: number, size: number) =>
 
 const normalizeFocalPoint = (value: unknown, image: ImageData): FocalPoint | undefined => {
     const point = (value as { focalPoint?: { x?: unknown; y?: unknown } } | null)?.focalPoint;
+
     if (typeof point?.x !== "number" || typeof point.y !== "number") {
         return undefined;
     }
@@ -62,6 +64,7 @@ export const normalizeFocalImage = (
 ): ImageData | undefined => {
     const entry = readFragment(FocalImageFragment, data);
     const image = normalizeImage(entry?.image);
+
     if (!image) {
         return undefined;
     }

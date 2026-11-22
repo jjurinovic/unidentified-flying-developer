@@ -14,6 +14,7 @@ export const generateMetadata = async ({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> => {
     const { slug } = await params;
     const article = await getArticle(slug);
+
     if (!article) {
         return {};
     }
@@ -27,6 +28,7 @@ export const generateMetadata = async ({
 const ArticlePage = async ({ params }: PageProps<"/blog/[slug]">) => {
     const { slug } = await params;
     const article = await getArticle(slug);
+
     if (!article) {
         notFound();
     }

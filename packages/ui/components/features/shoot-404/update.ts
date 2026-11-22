@@ -18,6 +18,7 @@ const movePlayer = (world: World, input: Input, dt: number) => {
 
 const firePlayerBullet = (world: World, input: Input, dt: number) => {
     world.cooldown -= dt;
+
     if ((input.fire || input.touching) && !world.bullet && world.cooldown <= 0) {
         world.bullet = { x: world.playerX, y: world.playerY - PLAYER_SIZE / 2 };
         world.cooldown = FIRE_COOLDOWN;
@@ -38,6 +39,7 @@ const movePlayerBullet = (world: World, dt: number) => {
             y >= world.offsetY + block.y &&
             y <= world.offsetY + block.y + CELL,
     );
+
     if (hit) {
         hit.alive = false;
         world.bullet = null;
@@ -71,6 +73,7 @@ const moveFormation = (world: World, formation: Formation, progress: number, dt:
     world.offsetX += world.direction * (10 + 50 * progress) * dt;
     const left = world.offsetX + formation.left;
     const right = world.offsetX + formation.right;
+
     if (
         (world.direction === 1 && right >= world.width - 4) ||
         (world.direction === -1 && left <= 4)
@@ -82,6 +85,7 @@ const moveFormation = (world: World, formation: Formation, progress: number, dt:
 
 const fireEnemyBullet = (world: World, progress: number, dt: number) => {
     world.enemyTimer -= dt;
+
     if (world.enemyTimer > 0) {
         return;
     }
@@ -104,6 +108,7 @@ const moveEnemyBullets = (world: World, dt: number) => {
             Math.abs(bullet.y - world.playerY) < PLAYER_SIZE / 2,
     );
     world.enemyBullets = world.enemyBullets.filter((bullet) => bullet.y < world.height);
+
     if (playerHit) {
         world.enemyBullets = [];
         world.lives -= 1;
@@ -116,6 +121,7 @@ export const update = (world: World, input: Input, dt: number): Phase => {
     movePlayerBullet(world, dt);
 
     const formation = measureFormation(world);
+
     if (formation.count === 0) {
         return "won";
     }

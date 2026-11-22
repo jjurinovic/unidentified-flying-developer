@@ -93,6 +93,7 @@ export const move = mutation({
     },
     handler: async (ctx, { shipId, token, path, name, x, y, tilt, beam }) => {
         const pilot = name.trim().slice(0, NAME_LENGTH);
+
         if (
             !pilot ||
             shipId.length > ID_LENGTH ||

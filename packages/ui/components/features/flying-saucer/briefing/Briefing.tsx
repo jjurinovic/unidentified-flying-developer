@@ -27,9 +27,11 @@ export const Briefing = ({
 
     useEffect(() => {
         const dialog = dialogRef.current;
+
         if (!dialog || dialog.open === open) {
             return;
         }
+
         if (open) {
             dialog.showModal();
         } else {
@@ -39,6 +41,7 @@ export const Briefing = ({
 
     const fly = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
         if (name.trim()) {
             onFly();
         }

@@ -38,6 +38,7 @@ const planSteps = (components: ComponentMigration[]): PlannedStep[] => {
         return Object.entries(steps)
             .map(([key, step]) => {
                 const version = Number(key);
+
                 if (!Number.isInteger(version) || version < 1) {
                     throw new Error(
                         `"${component}" has invalid migration key "${key}". Use 1, 2, 3...`,
@@ -137,6 +138,7 @@ const main = async () => {
 
         if (step.migrate) {
             const accepted = await applySchema(config, step.migrate, skipConfirmation);
+
             if (!accepted) {
                 console.log(`\nStopped at ${step.id}. Later migrations were not run.`);
                 process.exitCode = 1;

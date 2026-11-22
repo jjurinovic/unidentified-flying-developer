@@ -11,15 +11,19 @@ const previewPath = (type: string | null, slug: string | null): string | null =>
     if (!slug) {
         return null;
     }
+
     if (type === "page" && slug === HOME_SLUG) {
         return pagePath(slug);
     }
+
     if (!SLUG_PATTERN.test(slug)) {
         return null;
     }
+
     if (type === "page") {
         return pagePath(slug);
     }
+
     if (type === "article") {
         return articlePath(slug);
     }
@@ -34,6 +38,7 @@ export const GET = async (request: NextRequest) => {
     }
 
     const path = previewPath(searchParams.get("type"), searchParams.get("slug"));
+
     if (!path) {
         return new Response("Unknown type or slug", { status: 400 });
     }

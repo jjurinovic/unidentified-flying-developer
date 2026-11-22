@@ -27,6 +27,7 @@ export const bindInput = (canvas: HTMLCanvasElement, input: Input, getScale: () 
 
     const onKey = (event: KeyboardEvent) => {
         const action = KEYS[event.code];
+
         if (!action) {
             return;
         }

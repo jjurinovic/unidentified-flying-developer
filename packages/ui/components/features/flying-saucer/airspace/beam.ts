@@ -60,6 +60,7 @@ export const createBeam = (ignore: Element[], size: Size) => {
 
     const restore = (element: Element) => {
         const item = abducted.get(element);
+
         if (!item) {
             return;
         }
@@ -110,6 +111,7 @@ export const createBeam = (ignore: Element[], size: Size) => {
             const spread = (offset / BEAM_LENGTH) * size.width * 0.4;
             for (const x of [centerX - spread, centerX, centerX + spread]) {
                 const hit = document.elementFromPoint(x, top + offset)?.closest(ABDUCTABLE);
+
                 if (
                     hit &&
                     !ignore.some((element) => element.contains(hit)) &&
@@ -130,12 +132,14 @@ export const createBeam = (ignore: Element[], size: Size) => {
 
     const update = (flight: Flight, dt: number) => {
         sampleTimer -= dt;
+
         if (sampleTimer <= 0) {
             sample(flight);
             sampleTimer = BEAM_SAMPLE_INTERVAL;
         }
         for (const [element, item] of lifted) {
             item.time += dt;
+
             if (item.time >= ABDUCT_TIME) {
                 abduct(element, flight);
             }

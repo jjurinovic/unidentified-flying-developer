@@ -36,6 +36,7 @@ export const markdownImage = (image: ImageData): string => `![${image.alt}](${im
 
 const wrap = (text: string, marker: string): string => {
     const match = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
+
     if (!marker || !match?.[2]) {
         return text;
     }

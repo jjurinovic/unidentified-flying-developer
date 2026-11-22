@@ -41,16 +41,19 @@ export const bindInput = (input: Input, { onEscape, onBeam }: InputHandlers) => 
         if (isEditable(event.target)) {
             return;
         }
+
         if (event.code === "Escape") {
             onEscape();
             return;
         }
         const action = KEYS[event.code];
+
         if (!action) {
             return;
         }
         event.preventDefault();
         input[action] = event.type === "keydown";
+
         if (action === "beam") {
             onBeam();
         }

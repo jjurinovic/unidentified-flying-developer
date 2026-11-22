@@ -12,6 +12,7 @@ export const pageSlugFromSegments = (segments: string[] | undefined): string | n
     if (!segments || segments.length === 0) {
         return HOME_SLUG;
     }
+
     if (segments.length === 1 && segments[0]) {
         return segments[0];
     }

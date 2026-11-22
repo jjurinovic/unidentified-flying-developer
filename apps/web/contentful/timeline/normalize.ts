@@ -5,6 +5,7 @@ import { markdownBlocks, markdownHeading, markdownMeta } from "../shared/markdow
 
 export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): TimelineProps | null => {
     const timeline = data.timeline;
+
     if (!timeline) {
         return null;
     }

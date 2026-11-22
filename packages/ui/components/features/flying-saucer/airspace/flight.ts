@@ -58,8 +58,10 @@ const boost = (flight: Flight, input: Input, dt: number) => {
         flight.exhausted = false;
     }
     flight.boosting = input.boost && !flight.exhausted && flight.energy > 0;
+
     if (flight.boosting) {
         flight.energy -= dt;
+
         if (flight.energy <= 0) {
             flight.energy = 0;
             flight.exhausted = true;
@@ -76,6 +78,7 @@ export const steer = (flight: Flight, input: Input, dt: number) => {
     const ax = Number(input.right) - Number(input.left);
     const ay = Number(input.down) - Number(input.up);
     const length = Math.hypot(ax, ay) || 1;
+
     if (ax !== 0 || ay !== 0) {
         flight.aimX = ax / length;
         flight.aimY = ay / length;
@@ -92,6 +95,7 @@ export const move = (flight: Flight, size: Size, dt: number) => {
     flight.vy *= damping;
     const speed = Math.hypot(flight.vx, flight.vy);
     const limit = flight.boosting ? MAX_SPEED * BOOST_SPEED : Math.max(MAX_SPEED, speed * damping);
+
     if (speed > limit) {
         flight.vx *= limit / speed;
         flight.vy *= limit / speed;
@@ -100,6 +104,7 @@ export const move = (flight: Flight, size: Size, dt: number) => {
     const maxX = window.innerWidth - size.width;
     const maxY = window.innerHeight - size.height;
     flight.x = clamp(flight.x + flight.vx * dt, 0, maxX);
+
     if (flight.x === 0 || flight.x === maxX) {
         flight.vx = 0;
     }
@@ -107,6 +112,7 @@ export const move = (flight: Flight, size: Size, dt: number) => {
     const nextY = flight.y + flight.vy * dt;
     const scrollTop = SCROLL_EDGE;
     const scrollBottom = maxY - SCROLL_EDGE;
+
     if (nextY < scrollTop && flight.vy < 0 && window.scrollY > 0) {
         window.scrollBy({ top: nextY - scrollTop, behavior: "instant" });
         flight.y = Math.max(flight.y, scrollTop);
@@ -119,6 +125,7 @@ export const move = (flight: Flight, size: Size, dt: number) => {
         flight.y = Math.min(flight.y, scrollBottom);
     } else {
         flight.y = clamp(nextY, 0, maxY);
+
         if (flight.y === 0 || flight.y === maxY) {
             flight.vy = 0;
         }

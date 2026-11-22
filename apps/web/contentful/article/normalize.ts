@@ -21,6 +21,7 @@ export interface Article {
 
 export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article | null => {
     const article = data.articleCollection?.items[0];
+
     if (!article?.title) {
         return null;
     }

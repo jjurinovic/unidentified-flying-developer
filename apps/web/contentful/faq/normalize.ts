@@ -5,6 +5,7 @@ import { markdownBlocks, markdownHeading } from "../shared/markdown";
 
 export const normalizeFaq = (data: ResultOf<typeof FaqQuery>): FaqProps | null => {
     const faq = data.faq;
+
     if (!faq) {
         return null;
     }

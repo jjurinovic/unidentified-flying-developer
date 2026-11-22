@@ -56,6 +56,7 @@ export const getArticleListSettings = async (id: string) => {
 
 export const getArticleList = async (id: string): Promise<ArticleListProps | null> => {
     const settings = await getArticleListSettings(id);
+
     if (!settings) {
         return null;
     }

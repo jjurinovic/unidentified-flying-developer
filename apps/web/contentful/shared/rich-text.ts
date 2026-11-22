@@ -72,6 +72,7 @@ const resolveLinks = (links: ContentfulRichText["links"]): ResolvedLinks => {
     for (const data of links.entries.hyperlink) {
         const id = readFragment(LinkTargetFragment, data)?.sys.id;
         const href = normalizeHref(data);
+
         if (id && href) {
             hrefs.set(id, href);
         }
@@ -79,6 +80,7 @@ const resolveLinks = (links: ContentfulRichText["links"]): ResolvedLinks => {
     for (const data of links.assets.block) {
         const id = readFragment(ImageFragment, data)?.sys.id;
         const image = normalizeImage(data);
+
         if (id && image) {
             images.set(id, image);
         }

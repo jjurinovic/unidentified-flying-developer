@@ -25,6 +25,7 @@ export const Shoot404 = () => {
         const scene = sceneRef.current;
         const canvas = canvasRef.current;
         const renderer = scene && canvas ? createRenderer(canvas, scene) : null;
+
         if (!canvas || !renderer) {
             return;
         }
@@ -32,6 +33,7 @@ export const Shoot404 = () => {
         const fit = () => {
             if (phase === "idle") {
                 const layout = layoutFor(canvas.clientWidth, canvas.clientHeight);
+
                 if (worldRef.current.width !== layout.width) {
                     worldRef.current = createWorld(layout);
                 }
@@ -61,13 +63,16 @@ export const Shoot404 = () => {
                 Math.min((now - last) / 1000, MAX_FRAME_TIME),
             );
             last = now;
+
             if (world.score !== score) {
                 setScore(world.score);
             }
+
             if (world.lives !== lives) {
                 setLives(world.lives);
             }
             renderer.draw(world);
+
             if (next !== "playing") {
                 setPhase(next);
                 return;
