@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
+import { isOnArticleCards } from "@/contentful/linked-from/lookup";
 import { cacheTags } from "@/contentful/shared/cache-tags";
 import { contentfulConfig } from "@/contentful/shared/config";
 import { secretsMatch } from "@/lib/secret";
@@ -7,6 +8,7 @@ import { secretsMatch } from "@/lib/secret";
 interface ContentfulWebhookPayload {
     sys?: {
         id?: string;
+        type?: string;
         contentType?: { sys?: { id?: string } };
     };
 }
@@ -27,6 +29,9 @@ export const POST = async (request: NextRequest) => {
     const contentTypeId = sys.contentType?.sys?.id;
     if (contentTypeId) {
         tags.push(cacheTags.contentType(contentTypeId));
+    }
+    if (await isOnArticleCards({ id: sys.id, type: sys.type, contentTypeId })) {
+        tags.push(cacheTags.articleCards());
     }
 
     // Editors expect to see published changes on the next reload, so skip stale-while-revalidate.

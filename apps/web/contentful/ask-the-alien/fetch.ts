@@ -28,7 +28,7 @@ export const getAskTheAlien = async (
         preview,
     });
 
-    cacheTag(cacheTags.contentType("question"), ...entryTagsIn(questionsData));
+    cacheTag(cacheTags.contentType("question"));
 
     return {
         title: askTheAlien.title,

@@ -21,7 +21,7 @@ It shows how a headless CMS site can be built end to end, from the content model
 
 ## What's inside
 
-- 📄 **Pages and a blog from Contentful.** Editors build pages from blocks (hero, stats, timeline, FAQ, featured articles, call to action, rich text) and write articles. Publishing in Contentful revalidates exactly the pages that use the changed entry.
+- 📄 **Pages and a blog from Contentful.** Editors build pages from blocks (hero, stats, timeline, FAQ, featured articles, call to action, rich text) and write articles. Publishing in Contentful revalidates exactly the pages that use the changed entry. A changed image only refreshes the article lists when an article actually uses it as its cover, found through Contentful's `linkedFrom`.
 - 👀 **Draft preview.** Editors can see unpublished changes on the real site before publishing.
 - 👽 **Ask the alien.** Visitors send questions through a form; they land in Contentful as drafts and show up on the site once answered.
 - 🛸 **Flying saucer.** On desktop, visitors can fly a saucer around the page, see other pilots on the same page in real time and shoot at them.

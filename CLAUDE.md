@@ -10,7 +10,8 @@ Next.js + Contentful showcase site for the fictional "Unidentified Flying Develo
 - `apps/web/contentful/<module>/`: `query.ts` (gql.tada), `normalize.ts` (returns the props of a component, plus `<name>ToMarkdown` that turns those props into Markdown), `fetch.ts` (cached data functions). `page/normalize.ts` only returns `{ typename, id }` references to blocks.
 - `apps/web/app/`: routes only call `fetch.ts` and render a page layout with `<Block>` children.
 - `apps/web/convex/`: Convex functions for the flying saucer fleet. `apps/web/fleet/` connects `@ufd/ui/features/flying-saucer/FlyingSaucer` to them. Nothing else uses Convex.
-- Every function in `fetch.ts` uses `"use cache"`, `cacheLife("max")`, `cacheTag(...entryTagsIn(data))` and reads preview from `isPreview()`.
+- Every function in `fetch.ts` uses `"use cache"`, `cacheLife("max")` and reads preview from `isPreview()`. Single entries are tagged with `cacheTag(...entryTagsIn(data))`. Collections (lists of articles, pages, questions) are tagged with `cacheTags.contentType(...)` for every type they render, because Next.js keeps at most 128 tags per cache entry. Article cards also get `cacheTags.articleCards()`.
+- `apps/web/contentful/linked-from/` checks, uncached, whether a changed asset or focal image is shown on article cards. Only `app/api/revalidate` uses it, and it revalidates `articleCards` when the check fails.
 
 ## Migrations
 

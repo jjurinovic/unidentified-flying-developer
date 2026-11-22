@@ -27,7 +27,11 @@ export const getArticleCards = async ({
         preview,
     });
 
-    cacheTag(cacheTags.contentType("article"), ...entryTagsIn(data));
+    cacheTag(
+        cacheTags.contentType("article"),
+        cacheTags.contentType("category"),
+        cacheTags.articleCards(),
+    );
     return normalizeArticleCards(data);
 };
 

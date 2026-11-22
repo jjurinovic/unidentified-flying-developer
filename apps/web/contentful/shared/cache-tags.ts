@@ -1,6 +1,9 @@
+const MAX_ENTRY_TAGS = 120;
+
 export const cacheTags = {
     entry: (id: string) => `contentful:entry:${id}`,
     contentType: (id: string) => `contentful:type:${id}`,
+    articleCards: () => "contentful:article-cards",
 };
 
 export const entryTagsIn = (data: unknown): string[] => {
@@ -24,5 +27,12 @@ export const entryTagsIn = (data: unknown): string[] => {
     };
 
     visit(data);
+
+    if (ids.size > MAX_ENTRY_TAGS && process.env.NODE_ENV === "development") {
+        throw new Error(
+            `Found ${ids.size} entry tags, but Next.js keeps at most 128 tags per cache entry. Tag collections by content type instead.`,
+        );
+    }
+
     return [...ids].map(cacheTags.entry);
 };
