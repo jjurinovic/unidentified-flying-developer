@@ -44,7 +44,7 @@ const drop = (element: Element, animation: Animation) => {
     });
 };
 
-export const createBeam = (root: HTMLElement, size: Size) => {
+export const createBeam = (ignore: Element[], size: Size) => {
     const lifted = new Map<Element, Lifted>();
     const abducted = new Map<Element, Abducted>();
     let sampleTimer = 0;
@@ -112,7 +112,7 @@ export const createBeam = (root: HTMLElement, size: Size) => {
                 const hit = document.elementFromPoint(x, top + offset)?.closest(ABDUCTABLE);
                 if (
                     hit &&
-                    !root.contains(hit) &&
+                    !ignore.some((element) => element.contains(hit)) &&
                     !isAbducted(hit) &&
                     hit.getBoundingClientRect().height < window.innerHeight * 0.6
                 ) {

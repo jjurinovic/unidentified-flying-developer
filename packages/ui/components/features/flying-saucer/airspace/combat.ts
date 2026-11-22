@@ -1,7 +1,7 @@
 import { hitEscort, hueOf, isWrecked, type Escort } from "./escorts";
 import type { Flight, Size } from "./flight";
-import type { Aim } from "./FlyingSaucer";
-import styles from "./FlyingSaucer.module.scss";
+import type { Aim } from "../FlyingSaucer";
+import styles from "./Airspace.module.scss";
 
 const FIRE_COOLDOWN = 0.3;
 const SHOT_SPEED = 900;

@@ -1,6 +1,6 @@
 import type { IncomingShot } from "./combat";
 import type { Size } from "./flight";
-import type { FleetShip, ShipPosition } from "./FlyingSaucer";
+import type { FleetShip, ShipPosition } from "../FlyingSaucer";
 
 const FLEET_SMOOTHING = 10;
 const PENDING_HIT_MS = 1500;
