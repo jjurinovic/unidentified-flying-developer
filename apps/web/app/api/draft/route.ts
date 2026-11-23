@@ -1,34 +1,11 @@
 import { draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
+import { findPreviewPath } from "@/contentful/linked-from/preview-path";
 import { contentfulConfig } from "@/contentful/shared/config";
-import { articlePath, HOME_SLUG, pagePath } from "@/lib/routes";
 import { secretsMatch } from "@/lib/secret";
 
-const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-const previewPath = (type: string | null, slug: string | null): string | null => {
-    if (!slug) {
-        return null;
-    }
-
-    if (type === "page" && slug === HOME_SLUG) {
-        return pagePath(slug);
-    }
-
-    if (!SLUG_PATTERN.test(slug)) {
-        return null;
-    }
-
-    if (type === "page") {
-        return pagePath(slug);
-    }
-
-    if (type === "article") {
-        return articlePath(slug);
-    }
-    return null;
-};
+const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 
 export const GET = async (request: NextRequest) => {
     const { searchParams } = request.nextUrl;
@@ -37,10 +14,25 @@ export const GET = async (request: NextRequest) => {
         return new Response("Invalid secret", { status: 401 });
     }
 
-    const path = previewPath(searchParams.get("type"), searchParams.get("slug"));
+    const id = searchParams.get("id");
+
+    if (!id || !ID_PATTERN.test(id)) {
+        return new Response("Missing or invalid entry id", { status: 400 });
+    }
+
+    let path: string | null;
+
+    try {
+        path = await findPreviewPath(id);
+    } catch (error) {
+        console.error(error);
+        return new Response("Could not reach Contentful. Please try again.", { status: 502 });
+    }
 
     if (!path) {
-        return new Response("Unknown type or slug", { status: 400 });
+        return new Response("This entry is not used on any page or article yet.", {
+            status: 404,
+        });
     }
 
     const draft = await draftMode();
