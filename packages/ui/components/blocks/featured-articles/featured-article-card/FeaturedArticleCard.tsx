@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Image, type ImageData } from "../../../primitives/image/Image";
+import type { Inspect } from "../../../../utils/inspect";
 import styles from "./FeaturedArticleCard.module.scss";
 
 export interface FeaturedArticleCardProps {
@@ -8,17 +9,32 @@ export interface FeaturedArticleCardProps {
     teaser?: string;
     image?: ImageData;
     tags: string[];
+    inspect?: Inspect<"title" | "teaser" | "image" | "tags">;
 }
 
 interface Props extends FeaturedArticleCardProps {
     sizes: string;
 }
 
-export const FeaturedArticleCard = ({ title, href, teaser, image, tags, sizes }: Props) => (
+export const FeaturedArticleCard = ({
+    title,
+    href,
+    teaser,
+    image,
+    tags,
+    sizes,
+    inspect,
+}: Props) => (
     <article className={styles.card}>
         <div className={styles.media}>
             {image ? (
-                <Image image={image} sizes={sizes} fill className={styles.image} />
+                <Image
+                    image={image}
+                    sizes={sizes}
+                    fill
+                    className={styles.image}
+                    inspect={inspect?.image}
+                />
             ) : (
                 <span className={styles.placeholder} aria-hidden="true">
                     🛸
@@ -27,7 +43,7 @@ export const FeaturedArticleCard = ({ title, href, teaser, image, tags, sizes }:
         </div>
         <div className={styles.body}>
             {tags.length > 0 && (
-                <ul className={styles.tags} aria-label="Tags">
+                <ul className={styles.tags} aria-label="Tags" {...inspect?.tags}>
                     {tags.map((tag) => (
                         <li key={tag} className={styles.tag}>
                             {tag}
@@ -35,7 +51,7 @@ export const FeaturedArticleCard = ({ title, href, teaser, image, tags, sizes }:
                     ))}
                 </ul>
             )}
-            <h3 className={styles.title}>
+            <h3 className={styles.title} {...inspect?.title}>
                 <Link href={href} className={styles.link}>
                     {title}
                     <span className={styles.arrow} aria-hidden="true">
@@ -43,7 +59,11 @@ export const FeaturedArticleCard = ({ title, href, teaser, image, tags, sizes }:
                     </span>
                 </Link>
             </h3>
-            {teaser && <p className={styles.teaser}>{teaser}</p>}
+            {teaser && (
+                <p className={styles.teaser} {...inspect?.teaser}>
+                    {teaser}
+                </p>
+            )}
         </div>
     </article>
 );

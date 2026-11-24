@@ -15,5 +15,5 @@ export const getTimeline = async (id: string) => {
     const data = await queryContentful(TimelineQuery, { id, entriesLimit: ENTRIES_LIMIT, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeTimeline(data);
+    return normalizeTimeline(data, preview);
 };

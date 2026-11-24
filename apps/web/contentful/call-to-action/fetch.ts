@@ -13,5 +13,5 @@ export const getCallToAction = async (id: string) => {
     const data = await queryContentful(CallToActionQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeCallToAction(data);
+    return normalizeCallToAction(data, preview);
 };

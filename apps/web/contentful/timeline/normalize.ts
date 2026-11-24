@@ -1,9 +1,13 @@
 import type { TimelineProps } from "@ufd/ui/blocks/timeline/Timeline";
 import type { ResultOf } from "../graphql";
+import { inspectFields } from "../shared/inspect";
 import type { TimelineQuery } from "./query";
 import { markdownBlocks, markdownHeading, markdownMeta } from "../shared/markdown";
 
-export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): TimelineProps | null => {
+export const normalizeTimeline = (
+    data: ResultOf<typeof TimelineQuery>,
+    preview: boolean,
+): TimelineProps | null => {
     const timeline = data.timeline;
 
     if (!timeline) {
@@ -12,6 +16,7 @@ export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): Timelin
 
     return {
         title: timeline.title ?? undefined,
+        inspect: inspectFields(preview, timeline.sys.id, { title: "title" }),
         entries: (timeline.entriesCollection?.items ?? []).flatMap((entry) =>
             entry?.period && entry.title
                 ? [
@@ -20,6 +25,12 @@ export const normalizeTimeline = (data: ResultOf<typeof TimelineQuery>): Timelin
                           title: entry.title,
                           place: entry.place ?? undefined,
                           description: entry.description ?? undefined,
+                          inspect: inspectFields(preview, entry.sys.id, {
+                              period: "period",
+                              title: "title",
+                              place: "place",
+                              description: "description",
+                          }),
                       },
                   ]
                 : [],

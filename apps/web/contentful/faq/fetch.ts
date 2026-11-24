@@ -17,5 +17,5 @@ export const getFaq = async (id: string): Promise<FaqProps | null> => {
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
 
-    return normalizeFaq(data);
+    return normalizeFaq(data, preview);
 };

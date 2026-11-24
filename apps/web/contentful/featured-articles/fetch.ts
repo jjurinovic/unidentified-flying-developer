@@ -19,5 +19,5 @@ export const getFeaturedArticles = async (id: string) => {
     });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeFeaturedArticles(data);
+    return normalizeFeaturedArticles(data, preview);
 };

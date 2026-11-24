@@ -16,7 +16,7 @@ export const getAskTheAlien = async (
 
     const preview = await isPreview();
     const askTheAlienData = await queryContentful(AskTheAlienQuery, { id, preview });
-    const askTheAlien = normalizeAskTheAlien(askTheAlienData);
+    const askTheAlien = normalizeAskTheAlien(askTheAlienData, preview);
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(askTheAlienData));
 
@@ -34,6 +34,7 @@ export const getAskTheAlien = async (
     return {
         title: askTheAlien.title,
         intro: askTheAlien.intro,
-        transmissions: normalizeTransmissions(questionsData),
+        inspect: askTheAlien.inspect,
+        transmissions: normalizeTransmissions(questionsData, preview),
     };
 };

@@ -1,3 +1,4 @@
+import type { Inspect } from "../../../utils/inspect";
 import { QuestionForm } from "./question-form/QuestionForm";
 import { Transmission, type TransmissionProps } from "./transmission/Transmission";
 import styles from "./AskTheAlien.module.scss";
@@ -21,13 +22,22 @@ export interface AskTheAlienProps {
     intro?: string;
     transmissions: TransmissionProps[];
     action: QuestionAction;
+    inspect?: Inspect<"title" | "intro">;
 }
 
-export const AskTheAlien = ({ title, intro, transmissions, action }: AskTheAlienProps) => (
+export const AskTheAlien = ({ title, intro, transmissions, action, inspect }: AskTheAlienProps) => (
     <section className={styles.askTheAlien}>
         <div className={styles.formColumn}>
-            {title && <h2 className={styles.title}>{title}</h2>}
-            {intro && <p className={styles.intro}>{intro}</p>}
+            {title && (
+                <h2 className={styles.title} {...inspect?.title}>
+                    {title}
+                </h2>
+            )}
+            {intro && (
+                <p className={styles.intro} {...inspect?.intro}>
+                    {intro}
+                </p>
+            )}
             <QuestionForm action={action} />
         </div>
 

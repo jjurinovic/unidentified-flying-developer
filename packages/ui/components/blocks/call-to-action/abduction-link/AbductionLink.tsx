@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
+import type { InspectAttributes } from "../../../../utils/inspect";
 
 const ABDUCTION_MS = 1800;
 const RESET_MS = 1000;
@@ -11,12 +12,13 @@ interface AbductionLinkProps {
     href: string;
     label: string;
     className?: string;
+    inspect?: InspectAttributes;
 }
 
 const isModifiedClick = (event: MouseEvent) =>
     event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 
-export const AbductionLink = ({ href, label, className }: AbductionLinkProps) => {
+export const AbductionLink = ({ href, label, className, inspect }: AbductionLinkProps) => {
     const router = useRouter();
     const internal = href.startsWith("/");
 
@@ -65,11 +67,11 @@ export const AbductionLink = ({ href, label, className }: AbductionLinkProps) =>
     };
 
     return internal ? (
-        <Link href={href} className={className} onClick={abduct}>
+        <Link href={href} className={className} onClick={abduct} {...inspect}>
             {label}
         </Link>
     ) : (
-        <a href={href} className={className} onClick={abduct}>
+        <a href={href} className={className} onClick={abduct} {...inspect}>
             {label}
         </a>
     );

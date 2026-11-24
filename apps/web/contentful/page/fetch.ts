@@ -19,5 +19,5 @@ export const getPageEntry = async (slug: string) => {
     });
 
     cacheTag(cacheTags.contentType("page"), ...entryTagsIn(data));
-    return normalizePage(data);
+    return normalizePage(data, preview);
 };

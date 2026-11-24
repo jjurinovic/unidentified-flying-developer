@@ -15,5 +15,5 @@ export const getStats = async (id: string) => {
     const data = await queryContentful(StatsQuery, { id, itemsLimit: ITEMS_LIMIT, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeStats(data);
+    return normalizeStats(data, preview);
 };

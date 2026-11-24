@@ -5,9 +5,11 @@ import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { isPreview } from "@/contentful/shared/preview";
+import { contentfulConfig } from "@/contentful/shared/config";
 import { exitPreview } from "@/contentful/shared/preview-actions";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
+import { LivePreview } from "@/live-preview/LivePreview";
 import { CONTACT_PATH } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
 import "./globals.scss";
@@ -19,7 +21,20 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 const Preview = async () => {
     const preview = await isPreview();
-    return preview ? <PreviewBanner exitAction={exitPreview} /> : null;
+
+    if (!preview) {
+        return null;
+    }
+
+    return (
+        <>
+            <PreviewBanner exitAction={exitPreview} />
+            <LivePreview
+                space={contentfulConfig.spaceId}
+                environment={contentfulConfig.environment}
+            />
+        </>
+    );
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {

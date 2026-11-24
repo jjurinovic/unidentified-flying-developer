@@ -32,7 +32,7 @@ export const getArticleCards = async ({
         cacheTags.contentType("category"),
         cacheTags.articleCards(),
     );
-    return normalizeArticleCards(data);
+    return normalizeArticleCards(data, preview);
 };
 
 const categoriesIn = (articles: ArticleCardProps[]) => [
@@ -51,7 +51,7 @@ export const getArticleListSettings = async (id: string) => {
     const data = await queryContentful(ArticleListQuery, { id, preview });
 
     cacheTag(cacheTags.entry(id), ...entryTagsIn(data));
-    return normalizeArticleListSettings(data);
+    return normalizeArticleListSettings(data, preview);
 };
 
 export const getArticleList = async (id: string): Promise<ArticleListProps | null> => {
@@ -69,6 +69,7 @@ export const getArticleList = async (id: string): Promise<ArticleListProps | nul
 
     return {
         title: settings.title,
+        inspect: settings.inspect,
         articles,
         filters: showFilter ? categoriesIn(articles) : undefined,
     };

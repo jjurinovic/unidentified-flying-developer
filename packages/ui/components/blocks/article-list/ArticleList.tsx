@@ -1,3 +1,4 @@
+import type { Inspect } from "../../../utils/inspect";
 import { ArticleCard, type ArticleCardProps } from "../../primitives/article-card/ArticleCard";
 import { ArticleFilter, type CategoryFilter } from "./article-filter/ArticleFilter";
 import styles from "./ArticleList.module.scss";
@@ -6,11 +7,16 @@ export interface ArticleListProps {
     title?: string;
     articles: ArticleCardProps[];
     filters?: CategoryFilter[];
+    inspect?: Inspect<"title">;
 }
 
-export const ArticleList = ({ title, articles, filters = [] }: ArticleListProps) => (
+export const ArticleList = ({ title, articles, filters = [], inspect }: ArticleListProps) => (
     <section className={styles.articleList}>
-        {title && <h2 className={styles.title}>{title}</h2>}
+        {title && (
+            <h2 className={styles.title} {...inspect?.title}>
+                {title}
+            </h2>
+        )}
         {articles.length === 0 ? (
             <p className={styles.empty}>
                 No articles yet. The developer is presumably still in orbit.

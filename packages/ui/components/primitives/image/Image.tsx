@@ -1,5 +1,6 @@
 import NextImage from "next/image";
 import type { CSSProperties } from "react";
+import type { InspectAttributes } from "../../../utils/inspect";
 import styles from "./Image.module.scss";
 
 export interface FocalPoint {
@@ -21,9 +22,10 @@ interface ImageProps {
     fill?: boolean;
     preload?: boolean;
     className?: string;
+    inspect?: InspectAttributes;
 }
 
-export const Image = ({ image, sizes, fill, preload, className }: ImageProps) => {
+export const Image = ({ image, sizes, fill, preload, className, inspect }: ImageProps) => {
     const { focalPoint } = image;
 
     if (fill && focalPoint) {
@@ -34,7 +36,7 @@ export const Image = ({ image, sizes, fill, preload, className }: ImageProps) =>
         } as CSSProperties;
 
         return (
-            <span className={`${styles.frame} ${className ?? ""}`} style={frameStyle}>
+            <span className={`${styles.frame} ${className ?? ""}`} style={frameStyle} {...inspect}>
                 <NextImage
                     src={image.src}
                     alt={image.alt}
@@ -55,6 +57,7 @@ export const Image = ({ image, sizes, fill, preload, className }: ImageProps) =>
             sizes={sizes}
             preload={preload}
             className={className}
+            {...inspect}
             style={focalPoint ? { objectPosition: `${focalPoint.x}% ${focalPoint.y}%` } : undefined}
         />
     );

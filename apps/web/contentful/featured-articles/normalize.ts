@@ -2,11 +2,13 @@ import type { FeaturedArticlesProps } from "@ufd/ui/blocks/featured-articles/Fea
 import type { ResultOf } from "../graphql";
 import { normalizeFocalImage } from "../shared/image";
 import { articlePath } from "@/lib/routes";
+import { inspectFields } from "../shared/inspect";
 import type { FeaturedArticlesQuery } from "./query";
 import { markdownBlocks, markdownHeading, markdownLink, markdownList } from "../shared/markdown";
 
 export const normalizeFeaturedArticles = (
     data: ResultOf<typeof FeaturedArticlesQuery>,
+    preview: boolean,
 ): FeaturedArticlesProps | null => {
     const featuredArticles = data.featuredArticles;
 
@@ -16,6 +18,7 @@ export const normalizeFeaturedArticles = (
 
     return {
         title: featuredArticles.title ?? undefined,
+        inspect: inspectFields(preview, featuredArticles.sys.id, { title: "title" }),
         articles: (featuredArticles.articlesCollection?.items ?? []).flatMap((article) =>
             article?.title && article.slug
                 ? [
@@ -25,6 +28,12 @@ export const normalizeFeaturedArticles = (
                           teaser: article.teaser ?? undefined,
                           image: normalizeFocalImage(article.cover),
                           tags: (article.tags ?? []).flatMap((tag) => (tag ? [tag] : [])),
+                          inspect: inspectFields(preview, article.sys.id, {
+                              title: "title",
+                              teaser: "teaser",
+                              image: "cover",
+                              tags: "tags",
+                          }),
                       },
                   ]
                 : [],

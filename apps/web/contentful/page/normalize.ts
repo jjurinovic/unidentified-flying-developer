@@ -26,7 +26,10 @@ export interface PageEntry {
     metadata: Metadata;
 }
 
-export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | null => {
+export const normalizePage = (
+    data: ResultOf<typeof PageQuery>,
+    preview: boolean,
+): PageEntry | null => {
     const page = data.pageCollection?.items[0];
 
     if (!page?.title) {
@@ -35,7 +38,7 @@ export const normalizePage = (data: ResultOf<typeof PageQuery>): PageEntry | nul
 
     return {
         title: page.title,
-        hero: normalizeHero(page.hero),
+        hero: normalizeHero(page.hero, preview),
         blocks: (page.blocksCollection?.items ?? []).flatMap((block) =>
             block ? [{ typename: block.__typename, id: block.sys.id }] : [],
         ),

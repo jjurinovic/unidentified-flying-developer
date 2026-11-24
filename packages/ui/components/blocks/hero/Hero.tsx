@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import type { Inspect } from "../../../utils/inspect";
 import { Image, type ImageData } from "../../primitives/image/Image";
 import { Ufo } from "../../primitives/ufo/Ufo";
 import styles from "./Hero.module.scss";
@@ -10,6 +11,7 @@ export interface HeroProps {
     image?: ImageData;
     character?: ImageData;
     cta?: { label: string; href: string };
+    inspect?: Inspect<"headline" | "subline" | "image" | "character" | "cta">;
 }
 
 const Space = () => (
@@ -40,11 +42,18 @@ const variantClass = (image?: ImageData, character?: ImageData) => {
     return image ? undefined : styles.compact;
 };
 
-export const Hero = ({ headline, subline, image, character, cta }: HeroProps) => (
+export const Hero = ({ headline, subline, image, character, cta, inspect }: HeroProps) => (
     <section className={[styles.hero, variantClass(image, character)].filter(Boolean).join(" ")}>
         {character && <Space />}
         {!character && image && (
-            <Image image={image} sizes="100vw" fill preload className={styles.background} />
+            <Image
+                image={image}
+                sizes="100vw"
+                fill
+                preload
+                className={styles.background}
+                inspect={inspect?.image}
+            />
         )}
         {!character && !image && (
             <span className={styles.sighting} aria-hidden="true">
@@ -54,18 +63,22 @@ export const Hero = ({ headline, subline, image, character, cta }: HeroProps) =>
         )}
         <div className={styles.content}>
             <div className={styles.text}>
-                <h1 className={styles.headline}>
+                <h1 className={styles.headline} {...inspect?.headline}>
                     {character ? <Initials text={headline} /> : headline}
                 </h1>
-                {subline && <p className={styles.subline}>{subline}</p>}
+                {subline && (
+                    <p className={styles.subline} {...inspect?.subline}>
+                        {subline}
+                    </p>
+                )}
                 {cta && (
-                    <Link href={cta.href} className={styles.cta}>
+                    <Link href={cta.href} className={styles.cta} {...inspect?.cta}>
                         {cta.label}
                     </Link>
                 )}
             </div>
             {character && (
-                <span className={styles.character}>
+                <span className={styles.character} {...inspect?.character}>
                     <Image
                         image={character}
                         sizes="(min-width: 768px) 50vw, 90vw"

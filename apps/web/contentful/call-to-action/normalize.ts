@@ -1,11 +1,13 @@
 import type { CallToActionProps } from "@ufd/ui/blocks/call-to-action/CallToAction";
 import type { ResultOf } from "../graphql";
 import { normalizeHref } from "../shared/link";
+import { inspectFields } from "../shared/inspect";
 import type { CallToActionQuery } from "./query";
 import { markdownBlocks, markdownHeading, markdownLink } from "../shared/markdown";
 
 export const normalizeCallToAction = (
     data: ResultOf<typeof CallToActionQuery>,
+    preview: boolean,
 ): CallToActionProps | null => {
     const callToAction = data.callToAction;
 
@@ -23,6 +25,12 @@ export const normalizeCallToAction = (
             callToAction.buttonLabel && href
                 ? { label: callToAction.buttonLabel, href }
                 : undefined,
+        inspect: inspectFields(preview, callToAction.sys.id, {
+            eyebrow: "eyebrow",
+            headline: "headline",
+            text: "text",
+            action: "buttonLabel",
+        }),
     };
 };
 
