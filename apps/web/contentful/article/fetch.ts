@@ -13,5 +13,5 @@ export const getArticle = async (slug: string) => {
     const data = await queryContentful(ArticleQuery, { slug, preview });
 
     cacheTag(cacheTags.contentType("article"), ...entryTagsIn(data));
-    return normalizeArticle(data);
+    return normalizeArticle(data, preview);
 };

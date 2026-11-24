@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
 import { normalizeSeo } from "../seo/normalize";
 import { normalizeFocalImage } from "../shared/image";
+import { inspectFields } from "../shared/inspect";
 import { normalizeRichText } from "../shared/rich-text";
 import type { ArticleQuery } from "./query";
 import {
@@ -19,7 +20,10 @@ export interface Article {
     metadata: Metadata;
 }
 
-export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article | null => {
+export const normalizeArticle = (
+    data: ResultOf<typeof ArticleQuery>,
+    preview: boolean,
+): Article | null => {
     const article = data.articleCollection?.items[0];
 
     if (!article?.title) {
@@ -35,6 +39,15 @@ export const normalizeArticle = (data: ResultOf<typeof ArticleQuery>): Article |
             category: article.category?.name ?? undefined,
             coverImage: normalizeFocalImage(article.cover),
             content: normalizeRichText(article.body),
+            inspect: inspectFields(preview, article.sys.id, {
+                title: "title",
+                teaser: "teaser",
+                publishedAt: "publishedAt",
+                author: "author",
+                category: "category",
+                coverImage: "cover",
+                content: "body",
+            }),
         },
         metadata: normalizeSeo(article.seo, {
             title: article.title,

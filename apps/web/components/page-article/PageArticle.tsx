@@ -2,6 +2,7 @@ import { AbductionTransition } from "@ufd/ui/features/abduction-transition/Abduc
 import { formatDate } from "@ufd/ui/utils/format";
 import { Image as ResponsiveImage, type ImageData } from "@ufd/ui/primitives/image/Image";
 import { RichText, type RichTextNode } from "@ufd/ui/primitives/rich-text/RichText";
+import type { Inspect } from "@ufd/ui/utils/inspect";
 import styles from "./PageArticle.module.scss";
 
 export interface PageArticleProps {
@@ -12,6 +13,9 @@ export interface PageArticleProps {
     category?: string;
     coverImage?: ImageData;
     content: RichTextNode[];
+    inspect?: Inspect<
+        "title" | "teaser" | "publishedAt" | "author" | "category" | "coverImage" | "content"
+    >;
 }
 
 export const PageArticle = ({
@@ -22,6 +26,7 @@ export const PageArticle = ({
     category,
     coverImage,
     content,
+    inspect,
 }: PageArticleProps) => (
     <AbductionTransition>
         <main>
@@ -29,13 +34,21 @@ export const PageArticle = ({
                 <header className={styles.header}>
                     <p className={styles.meta}>
                         {publishedAt && (
-                            <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+                            <time dateTime={publishedAt} {...inspect?.publishedAt}>
+                                {formatDate(publishedAt)}
+                            </time>
                         )}
-                        {category && <span>{category}</span>}
-                        {author && <span>by {author}</span>}
+                        {category && <span {...inspect?.category}>{category}</span>}
+                        {author && <span {...inspect?.author}>by {author}</span>}
                     </p>
-                    <h1 className={styles.title}>{title}</h1>
-                    {teaser && <p className={styles.teaser}>{teaser}</p>}
+                    <h1 className={styles.title} {...inspect?.title}>
+                        {title}
+                    </h1>
+                    {teaser && (
+                        <p className={styles.teaser} {...inspect?.teaser}>
+                            {teaser}
+                        </p>
+                    )}
                 </header>
                 {coverImage && (
                     <ResponsiveImage
@@ -43,9 +56,10 @@ export const PageArticle = ({
                         sizes="(min-width: 1264px) 1200px, 100vw"
                         preload
                         className={styles.cover}
+                        inspect={inspect?.coverImage}
                     />
                 )}
-                <div className={styles.body}>
+                <div className={styles.body} {...inspect?.content}>
                     <RichText content={content} />
                 </div>
             </article>
