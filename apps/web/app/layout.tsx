@@ -1,12 +1,10 @@
 import { ConsoleGreeting } from "@ufd/ui/features/console-greeting/ConsoleGreeting";
-import { PreviewBanner } from "@ufd/ui/layout/preview-banner/PreviewBanner";
 import { Footer } from "@ufd/ui/layout/footer/Footer";
 import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { isPreview } from "@/contentful/shared/preview";
 import { contentfulConfig } from "@/contentful/shared/config";
-import { exitPreview } from "@/contentful/shared/preview-actions";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { LivePreview } from "@/live-preview/LivePreview";
@@ -27,13 +25,7 @@ const Preview = async () => {
     }
 
     return (
-        <>
-            <PreviewBanner exitAction={exitPreview} />
-            <LivePreview
-                space={contentfulConfig.spaceId}
-                environment={contentfulConfig.environment}
-            />
-        </>
+        <LivePreview space={contentfulConfig.spaceId} environment={contentfulConfig.environment} />
     );
 };
 
