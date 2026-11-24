@@ -113,3 +113,49 @@ export const articleCards = [
         category: categoryFilters[0],
     },
 ];
+
+export const missionReportContent: RichTextNode[] = [
+    { type: "heading-2", children: [text("The brief")] },
+    {
+        type: "paragraph",
+        children: [
+            text("“Our users find the star too bright in the evening.” Fair. We added a toggle."),
+        ],
+    },
+    { type: "heading-2", children: [text("Lessons learned")] },
+    {
+        type: "paragraph",
+        children: [text("Always ship the light mode too.")],
+    },
+];
+
+export const missionMapItems = [
+    {
+        title: "Operation Semicolon",
+        href: "/missions/operation-semicolon",
+        summary: "Removed every semicolon from a whole planet.",
+        status: "completed" as const,
+        planetType: "rocky" as const,
+    },
+    {
+        title: "Dark Mode for the Sun",
+        href: "/missions/dark-mode-for-the-sun",
+        summary: "Shipped on time. The solar system is now freezing.",
+        status: "crashed" as const,
+        planetType: "gas" as const,
+    },
+    {
+        title: "Legacy Moon Migration",
+        href: "/missions/legacy-moon-migration",
+        summary: "The moon runs on jQuery 1.4.",
+        status: "in-orbit" as const,
+        planetType: "ice" as const,
+    },
+    {
+        title: "Ring Buffer",
+        href: "/missions/ring-buffer",
+        summary: "The rings were a cache all along.",
+        status: "completed" as const,
+        planetType: "ringed" as const,
+    },
+];

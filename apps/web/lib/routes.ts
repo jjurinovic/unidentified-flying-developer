@@ -2,9 +2,13 @@ export const HOME_SLUG = "/";
 
 export const CONTACT_PATH = "/contact";
 
+export const MISSIONS_PATH = "/missions";
+
 export const pagePath = (slug: string): string => (slug === HOME_SLUG ? "/" : `/${slug}`);
 
 export const articlePath = (slug: string): string => `/blog/${slug}`;
+
+export const missionPath = (slug: string): string => `${MISSIONS_PATH}/${slug}`;
 
 export const pageSegments = (slug: string): string[] => (slug === HOME_SLUG ? [] : [slug]);
 

@@ -24,7 +24,7 @@ export const GET = async () => {
         getSiteSettings(),
         getContentIndex(),
     ]);
-    const { pages, articles } = llmsIndex(index);
+    const { pages, articles, missions } = llmsIndex(index);
     const description = metadata.description;
 
     const text = [
@@ -33,6 +33,7 @@ export const GET = async () => {
         description && description !== footer.tagline ? description : null,
         ...section("Pages", pages),
         ...section("Articles", articles),
+        ...section("Missions", missions),
     ]
         .filter(Boolean)
         .join("\n\n");

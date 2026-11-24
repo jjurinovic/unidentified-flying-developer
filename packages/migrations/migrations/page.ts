@@ -264,5 +264,29 @@ export const getPageMigration = (): ComponentMigration => ({
                     ],
                 });
         },
+        16: (migration) => {
+            migration
+                .editContentType("page")
+                .editField("blocks")
+                .items({
+                    type: "Link",
+                    linkType: "Entry",
+                    validations: [
+                        {
+                            linkContentType: [
+                                "textBlock",
+                                "articleList",
+                                "stats",
+                                "featuredArticles",
+                                "callToAction",
+                                "timeline",
+                                "askTheAlien",
+                                "faq",
+                                "missionMap",
+                            ],
+                        },
+                    ],
+                });
+        },
     },
 });

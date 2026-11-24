@@ -24,6 +24,7 @@ It shows how a headless CMS site can be built end to end, from the content model
 - 📄 **Pages and a blog from Contentful.** Editors build pages from blocks (hero, stats, timeline, FAQ, featured articles, call to action, rich text) and write articles. Publishing in Contentful revalidates exactly the pages that use the changed entry. A changed image only refreshes the article lists when an article actually uses it as its cover, found through Contentful's `linkedFrom`.
 - 👀 **Draft preview.** Editors can see unpublished changes on the real site before publishing. Every content type uses the same preview URL, `/api/draft?secret=...&id={entry.sys.id}`; for a block, hero or SEO entry the site walks up its links to the page or article that shows it. Inside Contentful, inspector mode outlines every field on the page and opens it in the editor on click.
 - 👽 **Ask the alien.** Visitors send questions through a form; they land in Contentful as drafts and show up on the site once answered.
+- 🪐 **Mission map.** Made-up missions orbit a sun as planets. Clicking one opens its mission report in a modal through parallel and intercepting routes; the same URL opened directly is a full page.
 - 🛸 **Flying saucer.** On desktop, visitors can fly a saucer around the page, see other pilots on the same page in real time and shoot at them.
 - 🎯 **Shoot the 404.** The not-found page is a small game.
 - 🔎 **SEO and machine-readable content.** Sitemap, robots.txt, share images, [`llms.txt`](https://llmstxt.org) and a Markdown version of every page (add `.md` to the URL).

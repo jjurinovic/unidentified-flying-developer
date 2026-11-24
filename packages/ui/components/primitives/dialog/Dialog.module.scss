@@ -1,0 +1,88 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+.dialog {
+    width: min(100% - 2 * #{$content-gutter}, #{$text-width});
+    max-height: calc(100dvh - 2 * #{$space-5});
+    padding: 0;
+    border: 0;
+    border-radius: $radius-lg;
+    background: transparent;
+    color: $color-text;
+
+    &::backdrop {
+        background: color.change($color-bg, $alpha: 0.7);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    &[open] {
+        animation: land $transition-base;
+    }
+
+    @include reduced-motion {
+        &[open] {
+            animation: none;
+        }
+    }
+}
+
+.panel {
+    @include liquid-glass;
+
+    display: grid;
+    gap: $space-3;
+    padding: $space-4;
+    border-radius: inherit;
+}
+
+.header {
+    display: flex;
+    gap: $space-3;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-xl;
+    line-height: $line-height-heading;
+}
+
+.close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: $space-5;
+    height: $space-5;
+    border: 1px solid $color-border;
+    border-radius: $radius-full;
+    background: transparent;
+    color: $color-text;
+    font-size: $font-size-xl;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    &:hover {
+        border-color: $color-accent;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.closeLabel {
+    @include visually-hidden;
+}
+
+.body {
+    color: $color-muted;
+}
+
+@keyframes land {
+    from {
+        opacity: 0;
+        transform: translateY(-#{$space-4}) scale(0.96);
+    }
+}

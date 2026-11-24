@@ -1,4 +1,4 @@
-import { articlePath, HOME_SLUG, pagePath } from "@/lib/routes";
+import { articlePath, HOME_SLUG, missionPath, pagePath } from "@/lib/routes";
 import { contentfulConfig } from "../shared/config";
 
 const PREVIEW_API_URL = "https://preview.contentful.com";
@@ -56,6 +56,10 @@ const pathOf = ({ sys, fields }: PreviewEntry): string | null => {
 
     if (contentType === "article" && SLUG_PATTERN.test(slug)) {
         return articlePath(slug);
+    }
+
+    if (contentType === "mission" && SLUG_PATTERN.test(slug)) {
+        return missionPath(slug);
     }
 
     return null;

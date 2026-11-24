@@ -8,6 +8,8 @@ import { getFaq } from "@/contentful/faq/fetch";
 import { faqToMarkdown } from "@/contentful/faq/normalize";
 import { getFeaturedArticles } from "@/contentful/featured-articles/fetch";
 import { featuredArticlesToMarkdown } from "@/contentful/featured-articles/normalize";
+import { getMissionMap } from "@/contentful/mission-map/fetch";
+import { missionMapToMarkdown } from "@/contentful/mission-map/normalize";
 import type { BlockReference, PageBlockTypename } from "@/contentful/page/normalize";
 import { getStats } from "@/contentful/stats/fetch";
 import { statsToMarkdown } from "@/contentful/stats/normalize";
@@ -31,6 +33,7 @@ export const blockMarkdown = {
     CallToAction: (id) => markdownOf(getCallToAction(id), callToActionToMarkdown),
     Faq: (id) => markdownOf(getFaq(id), faqToMarkdown),
     FeaturedArticles: (id) => markdownOf(getFeaturedArticles(id), featuredArticlesToMarkdown),
+    MissionMap: (id) => markdownOf(getMissionMap(id), missionMapToMarkdown),
     Stats: (id) => markdownOf(getStats(id), statsToMarkdown),
     TextBlock: (id) => markdownOf(getTextBlock(id), textBlockToMarkdown),
     Timeline: (id) => markdownOf(getTimeline(id), timelineToMarkdown),

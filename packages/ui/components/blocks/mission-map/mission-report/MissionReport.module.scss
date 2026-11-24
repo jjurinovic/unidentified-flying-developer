@@ -1,0 +1,37 @@
+@use "../../../../styles" as *;
+
+.report {
+    display: grid;
+    gap: $space-4;
+}
+
+.header {
+    display: flex;
+    gap: $space-4;
+    align-items: center;
+}
+
+.planet {
+    margin-inline: $space-4;
+}
+
+.intro {
+    display: grid;
+    gap: $space-2;
+}
+
+.summary {
+    margin: 0;
+    color: $color-text;
+    font-size: $font-size-lg;
+}
+
+.cover {
+    width: 100%;
+    height: auto;
+    border-radius: $radius-md;
+}
+
+.body {
+    color: $color-text;
+}

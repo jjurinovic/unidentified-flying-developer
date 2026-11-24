@@ -17,3 +17,8 @@ export const articleParams = async () => {
     const { articles } = await getContentIndex();
     return slugParams(articles.map((article) => article.slug));
 };
+
+export const missionParams = async () => {
+    const { missions } = await getContentIndex();
+    return slugParams(missions.map((mission) => mission.slug));
+};

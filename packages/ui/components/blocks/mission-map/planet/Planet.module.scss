@@ -1,0 +1,98 @@
+@use "sass:color";
+@use "../../../../styles" as *;
+
+$planet-colors: (
+    rocky: $color-planet-rocky,
+    gas: $color-planet-gas,
+    ice: $color-planet-ice,
+    ringed: $color-planet-ringed,
+);
+
+.planet {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    border-radius: $radius-full;
+}
+
+.md {
+    width: $space-5;
+}
+
+.lg {
+    width: $space-6;
+}
+
+@each $type, $color in $planet-colors {
+    .#{$type} {
+        background: radial-gradient(
+            circle at 32% 30%,
+            color.scale($color, $lightness: 45%),
+            $color 40%,
+            color.scale($color, $lightness: -65%) 100%
+        );
+        box-shadow: 0 0 $space-4 color.change($color, $alpha: 0.35);
+    }
+}
+
+.ringed::after {
+    content: "";
+    position: absolute;
+    inset: 38% -38%;
+    border: 2px solid color.change($color-planet-ringed, $alpha: 0.75);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+}
+
+.inOrbit {
+    animation: pulse 2.4s ease-out infinite;
+}
+
+.crashed {
+    filter: saturate(0.55);
+    transform: rotate(28deg);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: -10%;
+        left: 55%;
+        width: 30%;
+        aspect-ratio: 1;
+        border-radius: $radius-full;
+        background: color.change($color-muted, $alpha: 0.6);
+        animation: smoke 2.8s ease-out infinite;
+    }
+}
+
+@include reduced-motion {
+    .inOrbit,
+    .crashed::before {
+        animation: none;
+    }
+}
+
+@keyframes pulse {
+    from {
+        outline: 2px solid color.change($color-warning, $alpha: 0.7);
+        outline-offset: 0;
+    }
+
+    to {
+        outline: 2px solid color.change($color-warning, $alpha: 0);
+        outline-offset: $space-3;
+    }
+}
+
+@keyframes smoke {
+    from {
+        opacity: 0.8;
+        transform: translate(0, 0) scale(0.6);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-60%, -160%) scale(1.8);
+    }
+}

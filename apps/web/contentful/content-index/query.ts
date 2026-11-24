@@ -38,6 +38,19 @@ export const ContentIndexQuery = graphql(
                     }
                 }
             }
+            missionCollection(limit: $limit, preview: $preview, order: [title_ASC]) {
+                items {
+                    sys {
+                        publishedAt
+                    }
+                    title
+                    slug
+                    summary
+                    seo {
+                        ...IndexedSeo
+                    }
+                }
+            }
         }
     `,
     [IndexedSeoFragment],

@@ -1,10 +1,11 @@
-import { articlePath, HOME_SLUG, pagePath } from "@/lib/routes";
+import { articlePath, HOME_SLUG, missionPath, pagePath } from "@/lib/routes";
 import { readFragment, type ResultOf } from "../graphql";
 import { type ContentIndexQuery, IndexedSeoFragment } from "./query";
 
 type ContentIndexResult = ResultOf<typeof ContentIndexQuery>;
 type PageItem = NonNullable<ContentIndexResult["pageCollection"]>["items"][number];
 type ArticleItem = NonNullable<ContentIndexResult["articleCollection"]>["items"][number];
+type MissionItem = NonNullable<ContentIndexResult["missionCollection"]>["items"][number];
 
 export interface IndexedEntry {
     slug: string;
@@ -18,6 +19,7 @@ export interface IndexedEntry {
 export interface ContentIndex {
     pages: IndexedEntry[];
     articles: IndexedEntry[];
+    missions: IndexedEntry[];
 }
 
 export interface SitemapEntry {
@@ -32,7 +34,7 @@ export interface LlmsLink {
 }
 
 const indexedEntries = (
-    items: readonly (PageItem | ArticleItem)[] | undefined,
+    items: readonly (PageItem | ArticleItem | MissionItem)[] | undefined,
     toPath: (slug: string) => string,
 ): IndexedEntry[] =>
     (items ?? []).flatMap((item) => {
@@ -41,7 +43,8 @@ const indexedEntries = (
         }
 
         const seo = readFragment(IndexedSeoFragment, item.seo);
-        const teaser = "teaser" in item ? item.teaser : undefined;
+        const teaser =
+            "teaser" in item ? item.teaser : "summary" in item ? item.summary : undefined;
         return [
             {
                 slug: item.slug,
@@ -57,10 +60,11 @@ const indexedEntries = (
 export const normalizeContentIndex = (data: ContentIndexResult): ContentIndex => ({
     pages: indexedEntries(data.pageCollection?.items, pagePath),
     articles: indexedEntries(data.articleCollection?.items, articlePath),
+    missions: indexedEntries(data.missionCollection?.items, missionPath),
 });
 
-export const sitemapEntries = ({ pages, articles }: ContentIndex): SitemapEntry[] =>
-    [...pages, ...articles]
+export const sitemapEntries = ({ pages, articles, missions }: ContentIndex): SitemapEntry[] =>
+    [...pages, ...articles, ...missions]
         .filter((entry) => !entry.noIndex)
         .map(({ path, lastModified }) => ({ path, lastModified }));
 
@@ -72,7 +76,8 @@ const llmsLinks = (entries: IndexedEntry[]): LlmsLink[] =>
 const homeFirst = (a: LlmsLink, b: LlmsLink) =>
     Number(b.path === pagePath(HOME_SLUG)) - Number(a.path === pagePath(HOME_SLUG));
 
-export const llmsIndex = ({ pages, articles }: ContentIndex) => ({
+export const llmsIndex = ({ pages, articles, missions }: ContentIndex) => ({
     pages: llmsLinks(pages).sort(homeFirst),
     articles: llmsLinks(articles),
+    missions: llmsLinks(missions),
 });

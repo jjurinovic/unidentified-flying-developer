@@ -10,6 +10,8 @@ import { getFeaturedArticlesMigration } from "./featuredArticles.ts";
 import { getFeaturedProjectsMigration } from "./featuredProjects.ts";
 import { getGuestbookMigration } from "./guestbook.ts";
 import { getHeroMigration } from "./hero.ts";
+import { getMissionMapMigration } from "./missionMap.ts";
+import { getMissionMigration } from "./mission.ts";
 import { getPageMigration } from "./page.ts";
 import { getProjectMigration } from "./project.ts";
 import { getQuestionMigration } from "./question.ts";
@@ -27,6 +29,7 @@ export const migrations: ComponentMigration[] = [
     getAuthorMigration(),
     getCategoryMigration(),
     getArticleMigration(),
+    getMissionMigration(),
 
     getHeroMigration(),
     getTextBlockMigration(),
@@ -44,6 +47,7 @@ export const migrations: ComponentMigration[] = [
     getQuestionMigration(),
     getAskTheAlienMigration(),
     getFaqMigration(),
+    getMissionMapMigration(),
     getPageMigration(),
 
     getSiteSettingsMigration(),

@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
                 destination: "/md/blog/:slug",
             },
             {
+                source: "/missions/:slug([a-z0-9-]+)",
+                has: [ACCEPTS_MARKDOWN],
+                destination: "/md/missions/:slug",
+            },
+            {
                 source: "/:slug((?!md$)[a-z0-9-]+)",
                 has: [ACCEPTS_MARKDOWN],
                 destination: "/md/:slug",
@@ -45,6 +50,7 @@ const nextConfig: NextConfig = {
         afterFiles: [
             { source: "/index.md", destination: "/md" },
             { source: "/blog/:slug([^/]+)\\.md", destination: "/md/blog/:slug" },
+            { source: "/missions/:slug([^/]+)\\.md", destination: "/md/missions/:slug" },
             { source: "/:slug([^/]+)\\.md", destination: "/md/:slug" },
         ],
         fallback: [],

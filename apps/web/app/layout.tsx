@@ -2,7 +2,7 @@ import { ConsoleGreeting } from "@ufd/ui/features/console-greeting/ConsoleGreeti
 import { Footer } from "@ufd/ui/layout/footer/Footer";
 import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import { isPreview } from "@/contentful/shared/preview";
 import { contentfulConfig } from "@/contentful/shared/config";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
@@ -29,7 +29,7 @@ const Preview = async () => {
     );
 };
 
-const RootLayout = async ({ children }: { children: ReactNode }) => {
+const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
     const { header, footer } = await getSiteSettings();
 
     return (
@@ -40,6 +40,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
                 </Suspense>
                 <Header {...header} />
                 {children}
+                {modal}
                 <Footer {...footer} />
                 <Fleet />
                 <ConsoleGreeting siteName={header.siteName} reportHref={CONTACT_PATH} />

@@ -1,0 +1,31 @@
+@use "../../../../styles" as *;
+
+.status {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::before {
+        content: "";
+        width: $space-2;
+        height: $space-2;
+        border-radius: $radius-full;
+        background: currentcolor;
+    }
+}
+
+.completed {
+    color: $color-accent;
+}
+
+.inOrbit {
+    color: $color-warning;
+}
+
+.crashed {
+    color: $color-error;
+}

@@ -17,6 +17,7 @@ export const getContentIndex = async () => {
     cacheTag(
         cacheTags.contentType("page"),
         cacheTags.contentType("article"),
+        cacheTags.contentType("mission"),
         cacheTags.contentType("seo"),
     );
     return normalizeContentIndex(data);

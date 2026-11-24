@@ -1743,6 +1743,8 @@ type ImageWithFocalPointLinkingCollections {
   entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
   heroCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsHeroCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): HeroCollection
   heroCursorCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsHeroCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): HeroCursorCollection
+  missionCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsMissionCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): MissionCollection
+  missionCursorCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsMissionCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): MissionCursorCollection
   seoCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsSeoCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): SeoCollection
   seoCursorCollection(limit: Int = 100, locale: String, order: [ImageWithFocalPointLinkingCollectionsSeoCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): SeoCursorCollection
 }
@@ -1843,6 +1845,44 @@ enum ImageWithFocalPointLinkingCollectionsHeroCursorCollectionOrder {
   sys_publishedAt_DESC
   sys_publishedVersion_ASC
   sys_publishedVersion_DESC
+}
+
+enum ImageWithFocalPointLinkingCollectionsMissionCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum ImageWithFocalPointLinkingCollectionsMissionCursorCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
 }
 
 enum ImageWithFocalPointLinkingCollectionsSeoCollectionOrder {
@@ -1970,6 +2010,335 @@ enum MigrationLogOrder {
 }
 
 """
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/mission)
+"""
+type Mission implements Entry & _Node {
+  _id: ID!
+  body(locale: String, useFallbackLocale: Boolean): MissionBody
+  contentfulMetadata: ContentfulMetadata!
+  cover(locale: String, preview: Boolean, useFallbackLocale: Boolean, where: ImageWithFocalPointFilter): ImageWithFocalPoint
+  linkedFrom(allowedLocales: [String]): MissionLinkingCollections
+  planetType(locale: String, useFallbackLocale: Boolean): String
+  seo(locale: String, preview: Boolean, useFallbackLocale: Boolean, where: SeoFilter): Seo
+  slug(locale: String, useFallbackLocale: Boolean): String
+  status(locale: String, useFallbackLocale: Boolean): String
+  summary(locale: String, useFallbackLocale: Boolean): String
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type MissionBody {
+  json: JSON!
+  links: MissionBodyLinks!
+}
+
+type MissionBodyAssets {
+  block: [Asset]!
+  hyperlink: [Asset]!
+}
+
+type MissionBodyEntries {
+  block: [Entry]!
+  hyperlink: [Entry]!
+  inline: [Entry]!
+}
+
+type MissionBodyLinks {
+  assets: MissionBodyAssets!
+  entries: MissionBodyEntries!
+  resources: MissionBodyResources!
+}
+
+type MissionBodyResources {
+  block: [MissionBodyResourcesBlock!]!
+  hyperlink: [MissionBodyResourcesHyperlink!]!
+  inline: [MissionBodyResourcesInline!]!
+}
+
+type MissionBodyResourcesBlock implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type MissionBodyResourcesHyperlink implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type MissionBodyResourcesInline implements ResourceLink {
+  sys: ResourceSys!
+}
+
+type MissionCollection {
+  items: [Mission]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type MissionCursorCollection {
+  items: [Mission]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input MissionFilter {
+  AND: [MissionFilter]
+  OR: [MissionFilter]
+  body_contains: String
+  body_exists: Boolean
+  body_not_contains: String
+  contentfulMetadata: ContentfulMetadataFilter
+  cover: cfImageWithFocalPointNestedFilter
+  cover_exists: Boolean
+  planetType: String
+  planetType_contains: String
+  planetType_exists: Boolean
+  planetType_in: [String]
+  planetType_not: String
+  planetType_not_contains: String
+  planetType_not_in: [String]
+  seo: cfSeoNestedFilter
+  seo_exists: Boolean
+  slug: String
+  slug_contains: String
+  slug_exists: Boolean
+  slug_in: [String]
+  slug_not: String
+  slug_not_contains: String
+  slug_not_in: [String]
+  status: String
+  status_contains: String
+  status_exists: Boolean
+  status_in: [String]
+  status_not: String
+  status_not_contains: String
+  status_not_in: [String]
+  summary: String
+  summary_contains: String
+  summary_exists: Boolean
+  summary_in: [String]
+  summary_not: String
+  summary_not_contains: String
+  summary_not_in: [String]
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type MissionLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  missionMapCollection(limit: Int = 100, locale: String, order: [MissionLinkingCollectionsMissionMapCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): MissionMapCollection
+  missionMapCursorCollection(limit: Int = 100, locale: String, order: [MissionLinkingCollectionsMissionMapCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): MissionMapCursorCollection
+}
+
+enum MissionLinkingCollectionsMissionMapCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum MissionLinkingCollectionsMissionMapCursorCollectionOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+"""
+[See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/missionMap)
+"""
+type MissionMap implements Entry & _Node {
+  _id: ID!
+  contentfulMetadata: ContentfulMetadata!
+  internalName(locale: String, useFallbackLocale: Boolean): String
+  linkedFrom(allowedLocales: [String]): MissionMapLinkingCollections
+  missionsCollection(limit: Int = 100, locale: String, order: [MissionMapMissionsCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: MissionFilter): MissionMapMissionsCollection
+  missionsCursorCollection(limit: Int = 100, locale: String, order: [MissionMapMissionsCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: MissionFilter): MissionMapMissionsCursorCollection
+  sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
+}
+
+type MissionMapCollection {
+  items: [MissionMap]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+type MissionMapCursorCollection {
+  items: [MissionMap]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+input MissionMapFilter {
+  AND: [MissionMapFilter]
+  OR: [MissionMapFilter]
+  contentfulMetadata: ContentfulMetadataFilter
+  internalName: String
+  internalName_contains: String
+  internalName_exists: Boolean
+  internalName_in: [String]
+  internalName_not: String
+  internalName_not_contains: String
+  internalName_not_in: [String]
+  missions: cfMissionNestedFilter
+  missionsCollection_exists: Boolean
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+type MissionMapLinkingCollections {
+  entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
+  entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  pageCollection(limit: Int = 100, locale: String, order: [MissionMapLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
+  pageCursorCollection(limit: Int = 100, locale: String, order: [MissionMapLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
+}
+
+enum MissionMapLinkingCollectionsPageCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum MissionMapLinkingCollectionsPageCursorCollectionOrder {
+  slug_ASC
+  slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+type MissionMapMissionsCollection {
+  items: [Mission]!
+  limit: Int!
+  skip: Int!
+  total: Int!
+}
+
+enum MissionMapMissionsCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+type MissionMapMissionsCursorCollection {
+  items: [Mission]!
+  limit: Int!
+  pages: CursorPages!
+}
+
+enum MissionMapMissionsCursorCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum MissionMapOrder {
+  internalName_ASC
+  internalName_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum MissionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+"""
 [See type definition](https://app.contentful.com/spaces/2gu4oltck5uf/content_types/page)
 """
 type Page implements Entry & _Node {
@@ -2012,7 +2381,7 @@ input PageBlocksFilter {
   sys: SysFilter
 }
 
-union PageBlocksItem = ArticleList | AskTheAlien | CallToAction | Faq | FeaturedArticles | Stats | TextBlock | Timeline
+union PageBlocksItem = ArticleList | AskTheAlien | CallToAction | Faq | FeaturedArticles | MissionMap | Stats | TextBlock | Timeline
 
 type PageCollection {
   items: [Page]!
@@ -2240,6 +2609,12 @@ type Query {
   migrationLog(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): MigrationLog
   migrationLogCollection(limit: Int = 100, locale: String, order: [MigrationLogOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: MigrationLogFilter): MigrationLogCollection
   migrationLogCursorCollection(limit: Int = 100, locale: String, order: [MigrationLogOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: MigrationLogFilter): MigrationLogCursorCollection
+  mission(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Mission
+  missionCollection(limit: Int = 100, locale: String, order: [MissionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: MissionFilter): MissionCollection
+  missionCursorCollection(limit: Int = 100, locale: String, order: [MissionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: MissionFilter): MissionCursorCollection
+  missionMap(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): MissionMap
+  missionMapCollection(limit: Int = 100, locale: String, order: [MissionMapOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: MissionMapFilter): MissionMapCollection
+  missionMapCursorCollection(limit: Int = 100, locale: String, order: [MissionMapOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: MissionMapFilter): MissionMapCursorCollection
   page(id: String!, locale: String, preview: Boolean, useFallbackLocale: Boolean): Page
   pageCollection(limit: Int = 100, locale: String, order: [PageOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean, where: PageFilter): PageCollection
   pageCursorCollection(limit: Int = 100, locale: String, order: [PageOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean, where: PageFilter): PageCursorCollection
@@ -2458,6 +2833,8 @@ type SeoLinkingCollections {
   articleCursorCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsArticleCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): ArticleCursorCollection
   entryCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): EntryCollection
   entryCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): EntryCursorCollection
+  missionCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsMissionCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): MissionCollection
+  missionCursorCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsMissionCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): MissionCursorCollection
   pageCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsPageCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): PageCollection
   pageCursorCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsPageCursorCollectionOrder], pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): PageCursorCollection
   siteSettingsCollection(limit: Int = 100, locale: String, order: [SeoLinkingCollectionsSiteSettingsCollectionOrder], preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): SiteSettingsCollection
@@ -2486,6 +2863,44 @@ enum SeoLinkingCollectionsArticleCursorCollectionOrder {
   publishedAt_DESC
   slug_ASC
   slug_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum SeoLinkingCollectionsMissionCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
+  sys_firstPublishedAt_ASC
+  sys_firstPublishedAt_DESC
+  sys_id_ASC
+  sys_id_DESC
+  sys_publishedAt_ASC
+  sys_publishedAt_DESC
+  sys_publishedVersion_ASC
+  sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
+}
+
+enum SeoLinkingCollectionsMissionCursorCollectionOrder {
+  planetType_ASC
+  planetType_DESC
+  slug_ASC
+  slug_DESC
+  status_ASC
+  status_DESC
   sys_firstPublishedAt_ASC
   sys_firstPublishedAt_DESC
   sys_id_ASC
@@ -3548,6 +3963,53 @@ input cfImageWithFocalPointNestedFilter {
   contentfulMetadata: ContentfulMetadataFilter
   focalPoint_exists: Boolean
   image_exists: Boolean
+  sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
+}
+
+input cfMissionNestedFilter {
+  AND: [cfMissionNestedFilter]
+  OR: [cfMissionNestedFilter]
+  body_contains: String
+  body_exists: Boolean
+  body_not_contains: String
+  contentfulMetadata: ContentfulMetadataFilter
+  cover_exists: Boolean
+  planetType: String
+  planetType_contains: String
+  planetType_exists: Boolean
+  planetType_in: [String]
+  planetType_not: String
+  planetType_not_contains: String
+  planetType_not_in: [String]
+  seo_exists: Boolean
+  slug: String
+  slug_contains: String
+  slug_exists: Boolean
+  slug_in: [String]
+  slug_not: String
+  slug_not_contains: String
+  slug_not_in: [String]
+  status: String
+  status_contains: String
+  status_exists: Boolean
+  status_in: [String]
+  status_not: String
+  status_not_contains: String
+  status_not_in: [String]
+  summary: String
+  summary_contains: String
+  summary_exists: Boolean
+  summary_in: [String]
+  summary_not: String
+  summary_not_contains: String
+  summary_not_in: [String]
   sys: SysFilter
   title: String
   title_contains: String

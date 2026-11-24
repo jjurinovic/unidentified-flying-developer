@@ -4,6 +4,7 @@ import { AskTheAlienBlock } from "./ask-the-alien/AskTheAlienBlock";
 import { CallToActionBlock } from "./call-to-action/CallToActionBlock";
 import { FaqBlock } from "./faq/FaqBlock";
 import { FeaturedArticlesBlock } from "./featured-articles/FeaturedArticlesBlock";
+import { MissionMapBlock } from "./mission-map/MissionMapBlock";
 import { StatsBlock } from "./stats/StatsBlock";
 import { TextBlockBlock } from "./text-block/TextBlockBlock";
 import { TimelineBlock } from "./timeline/TimelineBlock";
@@ -15,6 +16,7 @@ export const blockComponents = {
     CallToAction: CallToActionBlock,
     Faq: FaqBlock,
     FeaturedArticles: FeaturedArticlesBlock,
+    MissionMap: MissionMapBlock,
     Stats: StatsBlock,
     TextBlock: TextBlockBlock,
     Timeline: TimelineBlock,

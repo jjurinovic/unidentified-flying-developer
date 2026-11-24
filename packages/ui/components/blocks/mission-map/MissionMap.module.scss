@@ -1,0 +1,185 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+$sun-size: 18%;
+
+.missionMap {
+    padding-block: $space-5 $space-4;
+}
+
+.title {
+    @include eyebrow;
+}
+
+.system {
+    position: relative;
+    display: none;
+    width: 100%;
+    max-width: $text-width;
+    aspect-ratio: 1;
+    margin-inline: auto;
+
+    @include up(md) {
+        display: block;
+    }
+}
+
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: $sun-size;
+    aspect-ratio: 1;
+    border-radius: $radius-full;
+    background: radial-gradient(
+        circle at 40% 40%,
+        $color-accent-hover,
+        $color-accent 45%,
+        color.scale($color-accent, $lightness: -55%)
+    );
+    box-shadow:
+        0 0 $space-5 color.change($color-accent, $alpha: 0.45),
+        0 0 $space-6 color.change($color-accent, $alpha: 0.2);
+    transform: translate(-50%, -50%);
+}
+
+.orbits {
+    @include reset-list;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--orbit-size);
+    aspect-ratio: 1;
+    border: 1px dashed $color-border;
+    border-radius: $radius-full;
+    transform: translate(-50%, -50%) rotate(var(--orbit-start));
+    pointer-events: none;
+}
+
+.arm {
+    position: absolute;
+    inset: 0;
+    animation: orbit var(--orbit-period) linear infinite;
+}
+
+.anchor {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--orbit-start)));
+}
+
+.upright {
+    animation: orbit var(--orbit-period) linear infinite reverse;
+}
+
+.system:hover,
+.system:focus-within {
+    .arm,
+    .upright {
+        animation-play-state: paused;
+    }
+}
+
+.planetLink {
+    position: relative;
+    display: block;
+    border-radius: $radius-full;
+    color: $color-text;
+    text-decoration: none;
+    transition: transform $transition-fast;
+    pointer-events: auto;
+
+    &:hover,
+    &:focus-visible {
+        z-index: 1;
+        transform: scale(1.15);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.label {
+    position: absolute;
+    top: calc(100% + #{$space-2});
+    left: 50%;
+    padding: $space-1 $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    font-size: $font-size-sm;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity $transition-fast;
+    pointer-events: none;
+
+    .planetLink:hover &,
+    .planetLink:focus-visible & {
+        opacity: 1;
+    }
+}
+
+.list {
+    @include reset-list;
+
+    display: grid;
+    gap: $space-3;
+
+    @include up(md) {
+        display: none;
+    }
+}
+
+.card {
+    display: flex;
+    gap: $space-3;
+    align-items: center;
+    padding: $space-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    color: $color-text;
+    text-decoration: none;
+    transition: border-color $transition-fast;
+
+    &:hover {
+        border-color: $color-accent;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.cardBody {
+    display: grid;
+    gap: $space-1;
+}
+
+.cardTitle {
+    font-weight: $font-weight-semibold;
+}
+
+.cardSummary {
+    color: $color-muted;
+    font-size: $font-size-sm;
+}
+
+@include reduced-motion {
+    .arm,
+    .upright {
+        animation: none;
+    }
+}
+
+@keyframes orbit {
+    to {
+        rotate: 360deg;
+    }
+}
