@@ -1,4 +1,5 @@
 import { ConsoleGreeting } from "@ufd/ui/features/console-greeting/ConsoleGreeting";
+import { Transmission } from "@ufd/ui/features/transmission/Transmission";
 import { Footer } from "@ufd/ui/layout/footer/Footer";
 import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
@@ -8,7 +9,7 @@ import { contentfulConfig } from "@/contentful/shared/config";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { LivePreview } from "@/live-preview/LivePreview";
-import { CONTACT_PATH } from "@/lib/routes";
+import { CONTACT_PATH, pagePath } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
 import "./globals.scss";
 
@@ -43,6 +44,12 @@ const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
                 {modal}
                 <Footer {...footer} />
                 <Fleet />
+                <Transmission
+                    title="Incoming transmission"
+                    message="Everything on this site is fiction. Texts and images are AI-generated, and any resemblance to real developers, living or deployed, is purely coincidental."
+                    acceptLabel="Roger that"
+                    link={{ label: "Wait, what?", href: pagePath("about") }}
+                />
                 <ConsoleGreeting siteName={header.siteName} reportHref={CONTACT_PATH} />
             </body>
         </html>

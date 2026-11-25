@@ -1,0 +1,171 @@
+@use "sass:color";
+@use "../../../styles" as *;
+
+$arrive-duration: 900ms;
+$beam-duration: 300ms;
+$materialize-duration: 500ms;
+
+.transmission {
+    position: fixed;
+    right: $content-gutter;
+    bottom: $space-3;
+    left: $content-gutter;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+
+    @include up(md) {
+        right: auto;
+        bottom: $space-4;
+        left: $space-4;
+        width: $space-6 * 4.5;
+    }
+}
+
+.ship {
+    width: $space-6;
+    animation:
+        arrive $arrive-duration cubic-bezier(0.2, 0.8, 0.2, 1) both,
+        bob 3s ease-in-out $arrive-duration infinite;
+
+    .transmission[data-phase="leaving"] & {
+        animation: depart 700ms ease-in ($materialize-duration + $beam-duration) both;
+    }
+}
+
+.beam {
+    width: 100%;
+    height: $space-5;
+    margin-top: -$space-2;
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    background: linear-gradient(
+        color.change($color-accent, $alpha: 0.55),
+        color.change($color-accent, $alpha: 0.12)
+    );
+    transform-origin: top;
+    animation: beam-on $beam-duration ease-out ($arrive-duration - 100ms) both;
+
+    .transmission[data-phase="leaving"] & {
+        animation: beam-off $beam-duration ease-in $materialize-duration both;
+    }
+}
+
+.card {
+    @include liquid-glass;
+
+    width: 100%;
+    padding: $space-4;
+    border-color: color.change($color-accent, $alpha: 0.35);
+    border-radius: $radius-md;
+    pointer-events: auto;
+    animation: materialize $materialize-duration ease-out $arrive-duration both;
+
+    .transmission[data-phase="leaving"] & {
+        animation: dematerialize $materialize-duration ease-in both;
+    }
+}
+
+.title {
+    @include eyebrow;
+}
+
+.message {
+    margin: 0 0 $space-4;
+    line-height: $line-height-base;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    align-items: center;
+}
+
+.link {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    transition: color $transition-fast;
+
+    &:hover {
+        color: $color-accent;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.ship,
+.beam,
+.card {
+    @include reduced-motion {
+        animation: none;
+    }
+}
+
+@keyframes arrive {
+    from {
+        transform: translate(-70vw, -40vh) rotate(-14deg) scale(0.6);
+    }
+
+    70% {
+        transform: translate(0, -$space-2) rotate(4deg);
+    }
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-$space-1);
+    }
+}
+
+@keyframes depart {
+    20% {
+        transform: translateY($space-1) rotate(-4deg);
+    }
+
+    to {
+        transform: translate(70vw, -60vh) rotate(16deg) scale(0.5);
+    }
+}
+
+@keyframes beam-on {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+}
+
+@keyframes beam-off {
+    to {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+}
+
+@keyframes materialize {
+    from {
+        opacity: 0.4;
+        clip-path: inset(0 0 100% 0 round $radius-md);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round $radius-md);
+    }
+}
+
+@keyframes dematerialize {
+    from {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round $radius-md);
+    }
+
+    to {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0 round $radius-md);
+    }
+}
