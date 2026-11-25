@@ -56,7 +56,10 @@
 }
 
 .land {
-    @include mono-label(0.2em);
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
 }
 
 .visuallyHidden {

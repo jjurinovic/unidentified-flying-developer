@@ -35,9 +35,10 @@
 }
 
 .category {
-    @include mono-label;
-
     color: $color-accent;
+    font-family: $font-family-mono;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .date {

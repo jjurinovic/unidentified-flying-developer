@@ -125,37 +125,33 @@ $briefing-transition: 200ms ease;
     justify-content: flex-end;
 }
 
-%action {
+.primary {
+    @include button-accent;
+
     padding: $space-2 $space-4;
-    border-radius: $radius-full;
+    border: 0;
     font: inherit;
     font-weight: $font-weight-semibold;
     cursor: pointer;
-    transition:
-        background-color $transition-fast,
-        border-color $transition-fast;
-
-    &:focus-visible {
-        @include focus-ring;
-    }
-}
-
-.primary {
-    @extend %action;
-    @include button-accent;
-
-    border: 0;
     box-shadow: 0 0 32px color.change($color-accent, $alpha: 0.3);
 }
 
 .secondary {
-    @extend %action;
-
+    padding: $space-2 $space-4;
     border: 1px solid $color-border;
+    border-radius: $radius-full;
     background: transparent;
     color: $color-text;
+    font: inherit;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: border-color $transition-fast;
 
     &:hover {
         border-color: $color-muted;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
     }
 }
