@@ -5,8 +5,6 @@ import { getMission } from "@/contentful/mission/fetch";
 import { markdownPath, MISSIONS_PATH, missionPath } from "@/lib/routes";
 import { missionParams } from "@/lib/static-params";
 
-export const instant = false;
-
 export const generateStaticParams = missionParams;
 
 export const generateMetadata = async ({

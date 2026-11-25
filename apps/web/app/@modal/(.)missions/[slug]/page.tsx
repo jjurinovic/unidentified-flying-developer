@@ -4,8 +4,6 @@ import { MissionModal } from "@/components/mission-modal/MissionModal";
 import { getMission } from "@/contentful/mission/fetch";
 import { missionParams } from "@/lib/static-params";
 
-export const instant = false;
-
 export const generateStaticParams = missionParams;
 
 const MissionModalPage = async ({ params }: PageProps<"/missions/[slug]">) => {

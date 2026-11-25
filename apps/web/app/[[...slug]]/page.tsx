@@ -8,8 +8,6 @@ import { pageParams } from "@/lib/static-params";
 
 type Props = PageProps<"/[[...slug]]">;
 
-export const instant = false;
-
 export const generateStaticParams = pageParams;
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {

@@ -7,7 +7,6 @@ const ACCEPTS_MARKDOWN = { type: "header", key: "accept", value: ".*text/markdow
 const nextConfig: NextConfig = {
     cacheComponents: true,
     cacheLife: isDevelopment ? { max: { stale: 30, revalidate: 1, expire: 300 } } : undefined,
-    partialPrefetching: true,
     images: {
         loader: "custom",
         loaderFile: "./contentful/shared/image-loader.ts",

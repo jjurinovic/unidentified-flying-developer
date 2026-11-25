@@ -5,8 +5,6 @@ import { getArticle } from "@/contentful/article/fetch";
 import { articlePath, markdownPath } from "@/lib/routes";
 import { articleParams } from "@/lib/static-params";
 
-export const instant = false;
-
 export const generateStaticParams = articleParams;
 
 export const generateMetadata = async ({
