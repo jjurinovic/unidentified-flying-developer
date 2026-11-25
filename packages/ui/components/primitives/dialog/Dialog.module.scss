@@ -5,6 +5,7 @@
     width: min(100% - 2 * #{$content-gutter}, #{$text-width});
     max-height: calc(100dvh - 2 * #{$space-5});
     padding: 0;
+    overflow: hidden;
     border: 0;
     border-radius: $radius-lg;
     background: transparent;
@@ -20,6 +21,10 @@
         animation: land $transition-base;
     }
 
+    @include down(sm) {
+        max-height: calc(100dvh - 2 * #{$content-gutter});
+    }
+
     @include reduced-motion {
         &[open] {
             animation: none;
@@ -31,22 +36,33 @@
     @include liquid-glass;
 
     display: grid;
-    gap: $space-3;
-    padding: $space-4;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: inherit;
     border-radius: inherit;
 }
 
 .header {
     display: flex;
     gap: $space-3;
-    align-items: start;
+    align-items: center;
     justify-content: space-between;
+    padding: $space-3 $space-3 $space-3 $space-4;
+    border-bottom: 1px solid $color-border;
+
+    @include up(md) {
+        padding-block: $space-4;
+    }
 }
 
 .title {
     margin: 0;
     font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
     line-height: $line-height-heading;
+
+    @include up(md) {
+        font-size: $font-size-2xl;
+    }
 }
 
 .close {
@@ -61,10 +77,13 @@
     color: $color-text;
     font-size: $font-size-xl;
     cursor: pointer;
-    transition: border-color $transition-fast;
+    transition:
+        border-color $transition-fast,
+        color $transition-fast;
 
     &:hover {
         border-color: $color-accent;
+        color: $color-accent;
     }
 
     &:focus-visible {
@@ -77,6 +96,9 @@
 }
 
 .body {
+    padding: $space-4;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     color: $color-muted;
 }
 

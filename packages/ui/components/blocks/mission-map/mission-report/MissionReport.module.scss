@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "../../../../styles" as *;
 
 .report {
@@ -7,12 +8,34 @@
 
 .header {
     display: flex;
-    gap: $space-4;
-    align-items: center;
+    flex-direction: column;
+    gap: $space-3;
+    align-items: flex-start;
+    padding: $space-4;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background:
+        radial-gradient(
+            circle at $space-6 50%,
+            color.change($color-accent, $alpha: 0.08),
+            transparent 60%
+        ),
+        color.change($color-bg, $alpha: 0.35);
+
+    @include up(sm) {
+        flex-direction: row;
+        gap: $space-4;
+        align-items: center;
+    }
 }
 
 .planet {
-    margin-inline: $space-4;
+    display: grid;
+    place-items: center;
+
+    @include up(sm) {
+        padding: $space-2;
+    }
 }
 
 .intro {
@@ -24,6 +47,7 @@
     margin: 0;
     color: $color-text;
     font-size: $font-size-lg;
+    line-height: $line-height-base;
 }
 
 .cover {
@@ -34,4 +58,26 @@
 
 .body {
     color: $color-text;
+
+    h2 {
+        @include eyebrow;
+
+        margin: $space-5 0 0;
+        line-height: $line-height-heading;
+
+        &::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, $color-border, transparent);
+        }
+    }
+
+    h2 + * {
+        margin-top: $space-2;
+    }
+
+    > * > :first-child {
+        margin-top: 0;
+    }
 }
