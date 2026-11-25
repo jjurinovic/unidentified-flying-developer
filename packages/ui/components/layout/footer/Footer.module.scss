@@ -138,6 +138,29 @@
     margin: 0;
 }
 
+.disclaimer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-3;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-block: 0 $space-4;
+    text-align: center;
+    color: $color-muted;
+    font-size: $font-size-sm;
+}
+
+.disclaimerLabel {
+    padding: 0 $space-2;
+    border: 1px solid color.change($color-accent, $alpha: 0.3);
+    border-radius: $radius-full;
+    color: color.change($color-accent, $alpha: 0.8);
+    font-family: $font-family-mono;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
 .note {
     display: block;
 

@@ -9,13 +9,18 @@ import { contentfulConfig } from "@/contentful/shared/config";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { LivePreview } from "@/live-preview/LivePreview";
+import { DISCLAIMER } from "@/lib/disclaimer";
 import { CONTACT_PATH, pagePath } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
 import "./globals.scss";
 
 export const generateMetadata = async (): Promise<Metadata> => {
     const { metadata } = await getSiteSettings();
-    return { metadataBase: new URL(siteUrl()), ...metadata };
+    return {
+        metadataBase: new URL(siteUrl()),
+        ...metadata,
+        other: { disclaimer: DISCLAIMER },
+    };
 };
 
 const Preview = async () => {
@@ -42,7 +47,7 @@ const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
                 <Header {...header} />
                 {children}
                 {modal}
-                <Footer {...footer} />
+                <Footer {...footer} disclaimer={DISCLAIMER} />
                 <Fleet />
                 <Transmission
                     title="Incoming transmission"

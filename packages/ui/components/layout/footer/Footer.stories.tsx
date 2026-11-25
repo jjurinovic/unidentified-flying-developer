@@ -9,6 +9,7 @@ const meta = {
         siteName: "Unidentified Flying Developer",
         tagline: "Frequently sighted in production. Never confirmed.",
         note: "No developers were harmed in the making of this site.",
+        disclaimer: "A work of fiction. All texts and images on this site are AI-generated.",
         year: 2026,
         navigation: [
             { label: "Blog", href: "/blog" },
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Minimal: Story = {
-    args: { tagline: undefined, note: undefined, navigation: [], socialLinks: [] },
+    args: { tagline: undefined, note: undefined, disclaimer: undefined, navigation: [], socialLinks: [] },
 };
 
 export const Mobile: Story = {

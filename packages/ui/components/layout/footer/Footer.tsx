@@ -7,6 +7,7 @@ export interface FooterProps {
     siteName: string;
     tagline?: string;
     note?: string;
+    disclaimer?: string;
     year: number;
     navigation: NavigationItem[];
     socialLinks: NavigationItem[];
@@ -17,7 +18,15 @@ const splitLastSentence = (text: string) => {
     return match ? { lead: match[1], last: match[2] } : { lead: text, last: undefined };
 };
 
-export const Footer = ({ siteName, tagline, note, year, navigation, socialLinks }: FooterProps) => {
+export const Footer = ({
+    siteName,
+    tagline,
+    note,
+    disclaimer,
+    year,
+    navigation,
+    socialLinks,
+}: FooterProps) => {
     const statement = tagline ? splitLastSentence(tagline) : undefined;
 
     return (
@@ -107,6 +116,13 @@ export const Footer = ({ siteName, tagline, note, year, navigation, socialLinks 
                         Beam me up ↑
                     </a>
                 </div>
+
+                {disclaimer && (
+                    <p className={styles.disclaimer}>
+                        <span className={styles.disclaimerLabel}>Fiction notice</span>
+                        {disclaimer}
+                    </p>
+                )}
             </div>
         </footer>
     );
