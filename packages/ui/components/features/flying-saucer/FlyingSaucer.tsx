@@ -29,12 +29,18 @@ export interface ShipShot {
     aimY: number;
 }
 
+export interface ShipMessage {
+    text: string;
+    at: number;
+}
+
 export interface FleetShip extends ShipPosition {
     id: string;
     name?: string;
     shot?: ShipShot;
     damage?: number;
     destroyed?: boolean;
+    message?: ShipMessage;
 }
 
 interface FlyingSaucerProps {
@@ -47,6 +53,7 @@ interface FlyingSaucerProps {
     onMove?: (position: ShipPosition) => void;
     onFire?: (aim: Aim) => void;
     onHit?: (id: string) => void;
+    onSay?: (message: string) => void;
     onLand?: () => void;
 }
 
@@ -60,6 +67,7 @@ export const FlyingSaucer = ({
     onMove,
     onFire,
     onHit,
+    onSay,
     onLand,
 }: FlyingSaucerProps) => {
     const launcherRef = useRef<HTMLButtonElement>(null);
@@ -136,6 +144,7 @@ export const FlyingSaucer = ({
                         onMove={onMove}
                         onFire={onFire}
                         onHit={onHit}
+                        onSay={onSay}
                         onLand={onLand}
                         onDock={() => setPhase("docked")}
                     />

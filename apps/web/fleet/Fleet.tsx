@@ -163,6 +163,12 @@ export const Fleet = () => {
         );
     }, []);
 
+    const say = useCallback((message: string) => {
+        send(flightRef.current, ({ client, token }) =>
+            client.mutation(api.ships.say, { token, message }),
+        );
+    }, []);
+
     const land = useCallback(() => {
         launchRef.current += 1;
         const flight = flightRef.current;
@@ -241,6 +247,7 @@ export const Fleet = () => {
             onMove={move}
             onFire={fire}
             onHit={hit}
+            onSay={say}
             onLand={land}
         />
     );

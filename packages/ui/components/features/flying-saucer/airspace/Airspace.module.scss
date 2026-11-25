@@ -12,6 +12,8 @@ $hole-void: color.scale($color-bg, $lightness: -100%);
 $warp-duration: 900ms;
 $emerge-duration: 600ms;
 $trail-length: $space-6 * 1.5;
+$message-width: $space-6 * 3;
+$message-duration: 5s;
 
 .airspace {
     display: contents;
@@ -37,6 +39,64 @@ $trail-length: $space-6 * 1.5;
     .ship[data-warping] & {
         opacity: 0;
     }
+}
+
+.message {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: max-content;
+    max-width: $message-width;
+    padding: $space-1 $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    color: $color-text;
+    font-size: $font-size-sm;
+    line-height: $line-height-heading;
+    text-align: center;
+    overflow-wrap: anywhere;
+    translate: -50% (-$space-1);
+    animation: message $message-duration ease forwards;
+
+    .ship[data-destroyed] &,
+    .ship[data-warping] & {
+        display: none;
+    }
+}
+
+@keyframes message {
+    from {
+        opacity: 0;
+        scale: 0.8;
+    }
+
+    5%,
+    85% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.composer {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: $message-width;
+    pointer-events: auto;
+    translate: -50% (-$space-1);
+}
+
+.composerInput {
+    @include input;
+
+    padding: $space-1 $space-2;
+    border-color: $color-accent;
+    font-size: $font-size-sm;
 }
 
 .ship {

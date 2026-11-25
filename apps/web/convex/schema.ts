@@ -16,6 +16,8 @@ export default defineSchema({
         aimY: v.optional(v.number()),
         damage: v.optional(v.number()),
         destroyedAt: v.optional(v.number()),
+        message: v.optional(v.string()),
+        saidAt: v.optional(v.number()),
         updatedAt: v.number(),
     })
         .index("by_ship", ["shipId"])

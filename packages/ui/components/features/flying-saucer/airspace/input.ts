@@ -33,10 +33,14 @@ export const createInput = (): Input => ({
 
 interface InputHandlers {
     onEscape: () => void;
+    onEnter: () => void;
     onBeam: () => void;
 }
 
-export const bindInput = (input: Input, { onEscape, onBeam }: InputHandlers) => {
+export const bindInput = (input: Input, { onEscape, onEnter, onBeam }: InputHandlers) => {
+    const reset = () => {
+        Object.assign(input, createInput());
+    };
     const onKey = (event: KeyboardEvent) => {
         if (isEditable(event.target)) {
             return;
@@ -44,6 +48,13 @@ export const bindInput = (input: Input, { onEscape, onBeam }: InputHandlers) => 
 
         if (event.code === "Escape") {
             onEscape();
+            return;
+        }
+
+        if (event.type === "keydown" && ["Enter", "NumpadEnter"].includes(event.code)) {
+            event.preventDefault();
+            reset();
+            onEnter();
             return;
         }
         const action = KEYS[event.code];
@@ -58,10 +69,6 @@ export const bindInput = (input: Input, { onEscape, onBeam }: InputHandlers) => 
             onBeam();
         }
     };
-    const reset = () => {
-        Object.assign(input, createInput());
-    };
-
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKey);
     window.addEventListener("blur", reset);

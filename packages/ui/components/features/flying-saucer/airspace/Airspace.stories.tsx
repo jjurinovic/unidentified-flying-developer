@@ -25,7 +25,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    "The sky while a ship is flying. Takes off from the bottom right corner. Use the arrow keys to fly, shift to warp, space to beam things up and X to shoot.",
+                    "The sky while a ship is flying. Takes off from the bottom right corner. Use the arrow keys to fly, shift to warp, space to beam things up, X to shoot and enter to say something.",
             },
             story: { inline: false, iframeHeight: 480 },
         },
@@ -53,7 +53,15 @@ export const Default: Story = {};
 export const WithFleet: Story = {
     args: {
         fleet: [
-            { id: "ufo-7f3", name: "Mulder", x: 0.3, y: 200, tilt: -6, beam: true },
+            {
+                id: "ufo-7f3",
+                name: "Mulder",
+                x: 0.3,
+                y: 200,
+                tilt: -6,
+                beam: true,
+                message: { text: "The truth is out there", at: 1 },
+            },
             { id: "ufo-a21", x: 0.7, y: 200, tilt: 0, beam: false, damage: 1 },
             { id: "ufo-c94", x: 0.5, y: 360, tilt: 0, beam: false, destroyed: true },
         ],

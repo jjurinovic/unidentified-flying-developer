@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import {
+    useEffect,
+    useRef,
+    useState,
+    type CSSProperties,
+    type FormEvent,
+    type KeyboardEvent,
+    type RefObject,
+} from "react";
 import { Ufo } from "../../../primitives/ufo/Ufo";
-import type { Aim, FleetShip, ShipPosition } from "../FlyingSaucer";
+import type { Aim, FleetShip, ShipMessage, ShipPosition } from "../FlyingSaucer";
 import { createBeam } from "./beam";
 import { createBlackHole } from "./blackHole";
 import { createCombat, WRECK_DURATION, type IncomingShot } from "./combat";
@@ -10,6 +18,8 @@ import { hueOf, steerEscorts, syncEscorts, type Escort } from "./escorts";
 import { createFlight, move, steer, TILT } from "./flight";
 import { bindInput, createInput } from "./input";
 import styles from "./Airspace.module.scss";
+
+const MESSAGE_LENGTH = 60;
 
 interface AirspaceProps {
     launcherRef: RefObject<HTMLElement | null>;
@@ -21,6 +31,7 @@ interface AirspaceProps {
     onMove?: (position: ShipPosition) => void;
     onFire?: (aim: Aim) => void;
     onHit?: (id: string) => void;
+    onSay?: (message: string) => void;
     onLand?: () => void;
     onDock: () => void;
 }
@@ -35,6 +46,7 @@ export const Airspace = ({
     onMove,
     onFire,
     onHit,
+    onSay,
     onLand,
     onDock,
 }: AirspaceProps) => {
@@ -48,6 +60,8 @@ export const Airspace = ({
     const escortsRef = useRef(new Map<string, Escort>());
     const escortElementsRef = useRef(new Map<string, HTMLElement>());
     const incomingShotsRef = useRef<IncomingShot[]>([]);
+    const [composing, setComposing] = useState(false);
+    const [message, setMessage] = useState<ShipMessage>();
 
     useEffect(() => {
         callbacksRef.current = { onTakeoff, onMove, onFire, onHit, onLand, onDock };
@@ -168,6 +182,7 @@ export const Airspace = ({
 
         const unbindInput = bindInput(input, {
             onEscape: () => callbacksRef.current.onDock(),
+            onEnter: () => setComposing(!pilotRef.current.destroyed),
             onBeam: beam.resample,
         });
 
@@ -195,6 +210,23 @@ export const Airspace = ({
         };
     }, [launcherRef]);
 
+    const say = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const text = new FormData(event.currentTarget).get("message")?.toString().trim();
+        setComposing(false);
+
+        if (text && !destroyed) {
+            setMessage({ text, at: Date.now() });
+            onSay?.(text);
+        }
+    };
+
+    const cancelOnEscape = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === "Escape") {
+            setComposing(false);
+        }
+    };
+
     return (
         <div ref={rootRef} className={styles.airspace}>
             {fleet.map((escort) => (
@@ -216,19 +248,46 @@ export const Airspace = ({
                     <Ufo />
                     <span className={styles.explosion} />
                     {escort.name && <span className={styles.name}>{escort.name}</span>}
+                    {escort.message && (
+                        <span key={escort.message.at} className={styles.message}>
+                            {escort.message.text}
+                        </span>
+                    )}
                 </div>
             ))}
             <div ref={holeTrackRef} className={styles.holeTrack} aria-hidden="true">
                 <div ref={holeRef} className={styles.blackHole} />
             </div>
             <div ref={shotsRef} className={styles.shots} aria-hidden="true" />
-            <div ref={shipRef} className={styles.ship} aria-hidden="true">
+            <div ref={shipRef} className={styles.ship}>
                 <span className={styles.beam} />
                 <span className={styles.flash} />
                 <span className={styles.trail} />
                 <Ufo />
                 <span className={styles.explosion} />
-                <span className={styles.name}>{pilotName}</span>
+                <span className={styles.name} aria-hidden="true">
+                    {pilotName}
+                </span>
+                {message && !composing && (
+                    <span key={message.at} className={styles.message} aria-hidden="true">
+                        {message.text}
+                    </span>
+                )}
+                {composing && (
+                    <form className={styles.composer} onSubmit={say}>
+                        <input
+                            name="message"
+                            className={styles.composerInput}
+                            aria-label="Message to other pilots"
+                            maxLength={MESSAGE_LENGTH}
+                            autoComplete="off"
+                            enterKeyHint="send"
+                            autoFocus
+                            onKeyDown={cancelOnEscape}
+                            onBlur={() => setComposing(false)}
+                        />
+                    </form>
+                )}
             </div>
         </div>
     );

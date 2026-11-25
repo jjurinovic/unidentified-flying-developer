@@ -12,6 +12,10 @@ const SHOT_TRAVEL_MS = 2000;
 const SHOT_RANGE = 1600;
 const HULL_HITS = 2;
 const NAME_LENGTH = 20;
+const MESSAGE_LENGTH = 60;
+const MESSAGE_MS = 5000;
+const SAY_COOLDOWN_MS = 2000;
+const LINK_PATTERN = /https?:\/\/|www\.|\.(com|net|org|io|co|me|ly|gg|xyz|ru|info|biz)\b/i;
 
 const clamp = (value: number, min: number, max: number) =>
     Number.isFinite(value) ? Math.min(Math.max(value, min), max) : min;
@@ -33,6 +37,7 @@ const findOwnShip = (ctx: MutationCtx, token: string) =>
 export const list = query({
     args: { path: v.string() },
     handler: async (ctx, { path }) => {
+        const now = Date.now();
         const ships = await ctx.db
             .query("ships")
             .withIndex("by_path_updated", (q) => q.eq("path", path))
@@ -52,6 +57,8 @@ export const list = query({
                 aimY,
                 damage,
                 destroyedAt,
+                message,
+                saidAt,
                 updatedAt,
             }) => ({
                 id: shipId,
@@ -66,6 +73,10 @@ export const list = query({
                         : undefined,
                 damage: damage ?? 0,
                 destroyed: destroyedAt !== undefined,
+                message:
+                    message !== undefined && saidAt !== undefined && now - saidAt < MESSAGE_MS
+                        ? { text: message, at: saidAt }
+                        : undefined,
                 updatedAt,
             }),
         );
@@ -182,6 +193,31 @@ export const hit = mutation({
             target._id,
             damage >= HULL_HITS ? { damage, destroyedAt: now } : { damage },
         );
+    },
+});
+
+export const say = mutation({
+    args: { token: v.string(), message: v.string() },
+    handler: async (ctx, { token, message }) => {
+        const ship = await findOwnShip(ctx, token);
+        const now = Date.now();
+        const text = message
+            .replaceAll(/\p{Cc}/gu, "")
+            .replaceAll(/\s+/g, " ")
+            .trim()
+            .slice(0, MESSAGE_LENGTH);
+
+        if (
+            !ship ||
+            !text ||
+            ship.destroyedAt !== undefined ||
+            LINK_PATTERN.test(text) ||
+            now - (ship.saidAt ?? 0) < SAY_COOLDOWN_MS
+        ) {
+            return;
+        }
+
+        await ctx.db.patch(ship._id, { message: text, saidAt: now });
     },
 });
 

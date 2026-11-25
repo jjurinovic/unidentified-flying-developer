@@ -96,6 +96,12 @@ export const Briefing = ({
                     </div>
                     <div>
                         <dt>
+                            <kbd>Enter</kbd>
+                        </dt>
+                        <dd>Say something</dd>
+                    </div>
+                    <div>
+                        <dt>
                             <kbd>Esc</kbd>
                         </dt>
                         <dd>Land</dd>
