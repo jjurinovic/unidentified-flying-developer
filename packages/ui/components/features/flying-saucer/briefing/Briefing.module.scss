@@ -112,23 +112,10 @@ $briefing-transition: 200ms ease;
 }
 
 .input {
-    width: 100%;
-    padding: $space-2 $space-3;
-    border: 1px solid $color-border;
-    border-radius: $radius-sm;
-    background: $color-bg;
-    color: $color-text;
-    font: inherit;
-    transition: border-color $transition-fast;
-
-    &:hover {
-        border-color: $color-muted;
-    }
+    @include input;
 
     &:focus-visible {
         @include focus-ring;
-
-        border-color: $color-accent;
     }
 }
 
@@ -155,15 +142,10 @@ $briefing-transition: 200ms ease;
 
 .primary {
     @extend %action;
+    @include button-accent;
 
     border: 0;
-    background: $color-accent;
-    color: $color-on-accent;
     box-shadow: 0 0 32px color.change($color-accent, $alpha: 0.3);
-
-    &:hover {
-        background: $color-accent-hover;
-    }
 }
 
 .secondary {

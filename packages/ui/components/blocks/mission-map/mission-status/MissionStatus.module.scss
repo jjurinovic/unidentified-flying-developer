@@ -1,13 +1,11 @@
 @use "../../../../styles" as *;
 
 .status {
+    @include mono-label(0.08em);
+
     display: inline-flex;
     gap: $space-2;
     align-items: center;
-    font-family: $font-family-mono;
-    font-size: $font-size-sm;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 
     &::before {
         content: "";

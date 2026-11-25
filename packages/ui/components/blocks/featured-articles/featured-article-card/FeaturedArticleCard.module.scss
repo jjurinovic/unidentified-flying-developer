@@ -85,18 +85,7 @@
 }
 
 .link {
-    color: inherit;
-    text-decoration: none;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-    }
-
-    &:focus-visible {
-        outline: none;
-    }
+    @include stretched-link;
 }
 
 .arrow {

@@ -105,22 +105,15 @@
 }
 
 .cta {
+    @include button-accent;
+
     margin-top: $space-2;
     padding: $space-3 $space-5;
-    border-radius: $radius-full;
-    background: $color-accent;
-    color: $color-on-accent;
-    font-weight: $font-weight-semibold;
     text-align: center;
     text-decoration: none;
-    transition: background-color $transition-fast;
 
     @include up(md) {
         margin-top: 0;
-    }
-
-    &:hover {
-        background: $color-accent-hover;
     }
 }
 

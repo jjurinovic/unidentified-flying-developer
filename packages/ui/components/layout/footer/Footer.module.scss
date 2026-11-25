@@ -159,23 +159,7 @@
 }
 
 .signal {
-    width: $space-2;
-    height: $space-2;
-    border-radius: $radius-full;
-    background: $color-accent;
-    box-shadow: 0 0 0 0 color.change($color-accent, $alpha: 0.6);
-    animation: ping 2.4s ease-out infinite;
-
-    @include reduced-motion {
-        animation: none;
-    }
-}
-
-@keyframes ping {
-    70%,
-    100% {
-        box-shadow: 0 0 0 $space-2 color.change($color-accent, $alpha: 0);
-    }
+    @include signal;
 }
 
 .backToTop {

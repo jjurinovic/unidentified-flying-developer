@@ -73,24 +73,14 @@
 }
 
 .play {
+    @include button-accent;
+
     padding: $space-2 $space-4;
     border: 0;
-    border-radius: $radius-full;
-    background: $color-accent;
-    color: $color-on-accent;
     font: inherit;
     font-weight: $font-weight-semibold;
     cursor: pointer;
     box-shadow: 0 0 32px color.change($color-accent, $alpha: 0.3);
-    transition: background-color $transition-fast;
-
-    &:hover {
-        background: $color-accent-hover;
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-    }
 }
 
 .hint {

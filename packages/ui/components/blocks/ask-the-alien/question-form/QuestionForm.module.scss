@@ -12,35 +12,17 @@
 }
 
 .channel {
+    @include mono-label;
+
     display: flex;
     gap: $space-2;
     align-items: center;
     margin: 0;
     color: $color-accent;
-    font-family: $font-family-mono;
-    font-size: $font-size-sm;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
 }
 
 .signal {
-    width: $space-2;
-    height: $space-2;
-    border-radius: $radius-full;
-    background: $color-accent;
-    box-shadow: 0 0 0 0 color.change($color-accent, $alpha: 0.6);
-    animation: ping 2.4s ease-out infinite;
-
-    @include reduced-motion {
-        animation: none;
-    }
-}
-
-@keyframes ping {
-    70%,
-    100% {
-        box-shadow: 0 0 0 $space-2 color.change($color-accent, $alpha: 0);
-    }
+    @include signal;
 }
 
 .row {
@@ -80,21 +62,9 @@
 
 .input,
 .textarea {
-    width: 100%;
-    padding: $space-2 $space-3;
-    border: 1px solid $color-border;
-    border-radius: $radius-sm;
-    background: $color-bg;
-    color: $color-text;
-    font: inherit;
-    transition: border-color $transition-fast;
-
-    &:hover {
-        border-color: $color-muted;
-    }
+    @include input;
 
     &:focus-visible {
-        border-color: $color-accent;
         outline: none;
         box-shadow: 0 0 0 3px color.change($color-accent, $alpha: 0.2);
     }
@@ -126,23 +96,13 @@
 }
 
 .submit {
+    @include button-accent;
+
     padding: $space-3 $space-5;
     border: 0;
-    border-radius: $radius-full;
-    background: $color-accent;
-    color: $color-on-accent;
     font: inherit;
     font-weight: $font-weight-semibold;
     cursor: pointer;
-    transition: background-color $transition-fast;
-
-    &:hover:not(:disabled) {
-        background: $color-accent-hover;
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-    }
 
     &:disabled {
         opacity: 0.7;

@@ -1,25 +1,21 @@
 @use "../../../styles" as *;
 
 .faq {
-    display: grid;
+    @include split-layout;
+
     gap: $space-4;
     padding-block: $space-5 $space-4;
 
     @include up(lg) {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        align-items: start;
         gap: $space-5;
     }
 }
 
 .header {
+    @include sticky-aside;
+
     display: grid;
     gap: $space-3;
-
-    @include up(lg) {
-        position: sticky;
-        top: $header-offset;
-    }
 }
 
 .title {

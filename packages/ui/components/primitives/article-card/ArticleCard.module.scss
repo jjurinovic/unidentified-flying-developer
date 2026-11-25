@@ -35,10 +35,9 @@
 }
 
 .category {
+    @include mono-label;
+
     color: $color-accent;
-    font-family: $font-family-mono;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
 }
 
 .date {
@@ -51,18 +50,7 @@
 }
 
 .link {
-    color: inherit;
-    text-decoration: none;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-    }
-
-    &:focus-visible {
-        outline: none;
-    }
+    @include stretched-link;
 }
 
 .card:has(.link:focus-visible) {

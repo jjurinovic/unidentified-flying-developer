@@ -194,12 +194,10 @@ $ufo-hull-bottom: $ufo-width * 0.4;
 }
 
 .button {
+    @include button-accent;
+
     margin-top: $space-3;
     padding: $space-3 $space-5;
-    border-radius: $radius-full;
-    background: $color-accent;
-    color: $color-on-accent;
-    font-weight: $font-weight-semibold;
     text-decoration: none;
     box-shadow: 0 0 32px color.change($color-accent, $alpha: 0.3);
     transition:
@@ -207,11 +205,6 @@ $ufo-hull-bottom: $ufo-width * 0.4;
         box-shadow $transition-fast;
 
     &:hover {
-        background: $color-accent-hover;
         box-shadow: 0 0 48px color.change($color-accent, $alpha: 0.45);
-    }
-
-    &:focus-visible {
-        @include focus-ring;
     }
 }

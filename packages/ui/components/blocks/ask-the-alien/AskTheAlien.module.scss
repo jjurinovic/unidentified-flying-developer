@@ -1,24 +1,17 @@
 @use "../../../styles" as *;
 
 .askTheAlien {
-    display: grid;
+    @include split-layout;
+
     gap: $space-5;
     padding-block: $space-5 $space-4;
-
-    @include up(lg) {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        align-items: start;
-    }
 }
 
 .formColumn {
+    @include sticky-aside;
+
     display: grid;
     gap: $space-3;
-
-    @include up(lg) {
-        position: sticky;
-        top: $header-offset;
-    }
 }
 
 .title {
@@ -39,6 +32,8 @@
 }
 
 .logHeader {
+    @include mono-label;
+
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -46,10 +41,6 @@
     padding-block: $space-3;
     border-block: 1px solid $color-border;
     color: $color-muted;
-    font-family: $font-family-mono;
-    font-size: $font-size-sm;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
 }
 
 .logCount {
