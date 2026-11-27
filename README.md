@@ -101,3 +101,5 @@ The Ask the alien form stores anonymous questions as drafts through the Manageme
 npm run questions:cleanup          # lists unanswered questions older than 30 days
 npm run questions:cleanup -- --yes # deletes them
 ```
+
+The `Clean up questions` GitHub workflow runs this every day at 03:14 UTC. It needs the repository secrets `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT` and `CONTENTFUL_MANAGEMENT_TOKEN`.
