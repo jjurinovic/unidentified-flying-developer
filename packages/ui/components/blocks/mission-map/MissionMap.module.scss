@@ -9,6 +9,7 @@ $sun-size: 18%;
 
 .title {
     @include eyebrow;
+    @include eyebrow-reveal;
 }
 
 .system {

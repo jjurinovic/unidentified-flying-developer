@@ -56,4 +56,9 @@
 
 .grid {
     @include article-grid;
+
+    > * {
+        @include reveal;
+        @include reveal-stagger(4);
+    }
 }

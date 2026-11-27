@@ -9,6 +9,8 @@ $ufo-hull-bottom: $ufo-width * 0.4;
 }
 
 .panel {
+    @include reveal($distance: $space-5, $scale: 0.96, $range: 40%);
+
     position: relative;
     isolation: isolate;
     display: grid;
@@ -174,6 +176,7 @@ $ufo-hull-bottom: $ufo-width * 0.4;
 
 .eyebrow {
     @include eyebrow;
+    @include eyebrow-reveal;
 }
 
 .headline {

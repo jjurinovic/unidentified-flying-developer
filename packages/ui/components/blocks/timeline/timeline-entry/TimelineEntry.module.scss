@@ -11,25 +11,8 @@
         padding-left: 0;
     }
 
-    @supports (animation-timeline: view()) {
-        view-timeline-name: --entry;
-
-        > :not(.dot) {
-            animation: rise ease-out both;
-            animation-timeline: --entry;
-            animation-range: cover 0% cover 30%;
-
-            @include reduced-motion {
-                animation: none;
-            }
-        }
-    }
-}
-
-@keyframes rise {
-    from {
-        opacity: 0;
-        translate: 0 $space-4;
+    > :not(.dot) {
+        @include reveal;
     }
 }
 

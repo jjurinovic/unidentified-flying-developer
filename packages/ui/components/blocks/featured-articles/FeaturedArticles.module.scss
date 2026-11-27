@@ -6,11 +6,17 @@
 
 .title {
     @include eyebrow;
+    @include eyebrow-reveal;
 }
 
 .grid {
     display: grid;
     gap: $space-4;
+
+    > * {
+        @include reveal($distance: $space-5);
+        @include reveal-stagger(3);
+    }
 
     @include up(md) {
         grid-template-columns: 2fr 1fr;

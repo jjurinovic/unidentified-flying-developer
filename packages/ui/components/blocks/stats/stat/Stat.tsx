@@ -13,7 +13,7 @@ interface StatProps extends StatItem {
 }
 
 export const Stat = ({ value, label, inspect, index = 0 }: StatProps) => (
-    <div className={styles.stat} style={{ "--index": index } as CSSProperties}>
+    <div className={styles.stat} style={{ "--reveal-index": index } as CSSProperties}>
         <dt className={styles.label} {...inspect?.label}>
             {label}
         </dt>

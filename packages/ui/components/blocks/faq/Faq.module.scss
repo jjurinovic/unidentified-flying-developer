@@ -24,6 +24,7 @@
 
 .title {
     @include eyebrow;
+    @include eyebrow-reveal;
 
     margin: 0;
 }
@@ -43,6 +44,8 @@
 }
 
 .item {
+    @include reveal($distance: $space-3);
+
     border-bottom: 1px solid $color-border;
 }
 

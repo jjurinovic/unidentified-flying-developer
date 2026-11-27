@@ -23,6 +23,7 @@
 
 .title {
     @include eyebrow;
+    @include eyebrow-reveal;
 
     margin: 0;
 }
