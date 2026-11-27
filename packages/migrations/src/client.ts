@@ -7,6 +7,7 @@ export interface Sys {
     id: string;
     version: number;
     publishedVersion?: number;
+    createdAt?: string;
 }
 
 export interface Entry {

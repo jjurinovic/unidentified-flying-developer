@@ -8,6 +8,7 @@ export interface FooterProps {
     tagline?: string;
     note?: string;
     disclaimer?: string;
+    privacy?: string;
     year: number;
     navigation: NavigationItem[];
     socialLinks: NavigationItem[];
@@ -23,6 +24,7 @@ export const Footer = ({
     tagline,
     note,
     disclaimer,
+    privacy,
     year,
     navigation,
     socialLinks,
@@ -121,6 +123,12 @@ export const Footer = ({
                     <p className={styles.disclaimer}>
                         <span className={styles.disclaimerLabel}>Fiction notice</span>
                         {disclaimer}
+                    </p>
+                )}
+                {privacy && (
+                    <p className={styles.disclaimer}>
+                        <span className={styles.disclaimerLabel}>Privacy</span>
+                        {privacy}
                     </p>
                 )}
             </div>

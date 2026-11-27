@@ -92,3 +92,12 @@ npm run migrate                   # runs pending steps, asks before each schema 
 ```
 
 Add the new file to `migrations/index.ts`. Never edit a step that has been applied; add the next number instead.
+
+### Cleaning up questions
+
+The Ask the alien form stores anonymous questions as drafts through the Management API. The site promises that unanswered ones are deleted after 30 days:
+
+```bash
+npm run questions:cleanup          # lists unanswered questions older than 30 days
+npm run questions:cleanup -- --yes # deletes them
+```

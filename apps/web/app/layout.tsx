@@ -10,6 +10,7 @@ import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { LivePreview } from "@/live-preview/LivePreview";
 import { DISCLAIMER } from "@/lib/disclaimer";
+import { PRIVACY_NOTE } from "@/lib/privacy";
 import { CONTACT_PATH, pagePath } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
 import "./globals.scss";
@@ -47,7 +48,7 @@ const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
                 <Header {...header} />
                 {children}
                 {modal}
-                <Footer {...footer} disclaimer={DISCLAIMER} />
+                <Footer {...footer} disclaimer={DISCLAIMER} privacy={PRIVACY_NOTE} />
                 <Fleet />
                 <Transmission
                     title="Incoming transmission"

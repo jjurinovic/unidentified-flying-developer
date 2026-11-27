@@ -14,6 +14,7 @@
         "migrate": "npm run migrate -w @ufd/migrations --",
         "migrate:status": "npm run migrate:status -w @ufd/migrations",
         "migrate:new": "npm run migrate:new -w @ufd/migrations --",
+        "questions:cleanup": "npm run questions:cleanup -w @ufd/migrations --",
         "lint": "turbo run lint",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
