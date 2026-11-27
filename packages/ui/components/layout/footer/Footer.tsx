@@ -119,17 +119,25 @@ export const Footer = ({
                     </a>
                 </div>
 
-                {disclaimer && (
-                    <p className={styles.disclaimer}>
-                        <span className={styles.disclaimerLabel}>Fiction notice</span>
-                        {disclaimer}
-                    </p>
-                )}
-                {privacy && (
-                    <p className={styles.disclaimer}>
-                        <span className={styles.disclaimerLabel}>Privacy</span>
-                        {privacy}
-                    </p>
+                {(disclaimer || privacy) && (
+                    <div className={styles.notices}>
+                        {disclaimer && (
+                            <p className={styles.notice}>
+                                <span className={styles.noticeLabel}>
+                                    <span aria-hidden="true">👽</span> Fiction notice
+                                </span>
+                                <span className={styles.noticeText}>{disclaimer}</span>
+                            </p>
+                        )}
+                        {privacy && (
+                            <p className={styles.notice}>
+                                <span className={styles.noticeLabel}>
+                                    <span aria-hidden="true">🛰️</span> Privacy
+                                </span>
+                                <span className={styles.noticeText}>{privacy}</span>
+                            </p>
+                        )}
+                    </div>
                 )}
             </div>
         </footer>

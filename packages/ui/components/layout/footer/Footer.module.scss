@@ -138,28 +138,43 @@
     margin: 0;
 }
 
-.disclaimer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-2 $space-3;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding-block: 0 $space-4;
-    text-align: center;
-    text-wrap: balance;
-    color: $color-muted;
-    font-size: $font-size-sm;
+.notices {
+    display: grid;
+    gap: $space-3;
+    padding-block: 0 $space-5;
+
+    @include up(md) {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
 }
 
-.disclaimerLabel {
-    padding: 0 $space-2;
-    border: 1px solid color.change($color-accent, $alpha: 0.3);
-    border-radius: $radius-full;
-    color: color.change($color-accent, $alpha: 0.8);
+.notice {
+    display: grid;
+    gap: $space-2;
+    align-content: start;
+    margin: 0;
+    padding: $space-3 $space-4;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: color.change($color-bg, $alpha: 0.35);
+}
+
+.noticeLabel {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    color: color.change($color-accent, $alpha: 0.85);
     font-family: $font-family-mono;
-    letter-spacing: 0.1em;
+    font-size: $font-size-xs;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
+}
+
+.noticeText {
+    color: $color-muted;
+    font-size: $font-size-xs;
+    line-height: $line-height-relaxed;
+    text-wrap: pretty;
 }
 
 .note {
