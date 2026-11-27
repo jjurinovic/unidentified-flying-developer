@@ -14,6 +14,7 @@ export interface ArticleCardProps {
     image?: ImageData;
     category?: { name: string; slug: string };
     hidden?: boolean;
+    preload?: boolean;
     inspect?: Inspect<"title" | "teaser" | "publishedAt" | "image" | "category">;
 }
 
@@ -25,6 +26,7 @@ export const ArticleCard = ({
     image,
     category,
     hidden,
+    preload,
     inspect,
 }: ArticleCardProps) => {
     const [titleStart, titleEnd] = splitLastWord(title);
@@ -37,6 +39,7 @@ export const ArticleCard = ({
                         image={image}
                         sizes="(min-width: 1264px) 400px, (min-width: 768px) 50vw, 100vw"
                         fill
+                        preload={preload}
                         className={styles.image}
                         inspect={inspect?.image}
                     />

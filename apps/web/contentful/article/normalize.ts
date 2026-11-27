@@ -37,6 +37,11 @@ export const normalizeArticle = (
     }
 
     const coverImage = normalizeFocalImage(article.cover);
+    const seo = normalizeSeo(article.seo, {
+        title: article.title,
+        description: article.teaser,
+        image: coverImage,
+    });
 
     return {
         content: {
@@ -59,11 +64,14 @@ export const normalizeArticle = (
                 content: "body",
             }),
         },
-        metadata: normalizeSeo(article.seo, {
-            title: article.title,
-            description: article.teaser,
-            image: coverImage,
-        }),
+        metadata: {
+            ...seo,
+            openGraph: {
+                ...seo.openGraph,
+                type: "article",
+                publishedTime: article.publishedAt ?? undefined,
+            },
+        },
     };
 };
 

@@ -4,8 +4,10 @@ import { Footer } from "@ufd/ui/layout/footer/Footer";
 import { Header } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { preconnect } from "react-dom";
 import { isPreview } from "@/contentful/shared/preview";
 import { contentfulConfig } from "@/contentful/shared/config";
+import { CONTENTFUL_IMAGES_HOST } from "@/contentful/shared/image-loader";
 import { getSiteSettings } from "@/contentful/site-settings/fetch";
 import { Fleet } from "@/fleet/Fleet";
 import { LivePreview } from "@/live-preview/LivePreview";
@@ -39,6 +41,7 @@ const Preview = async () => {
 
 const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
     const { header, footer } = await getSiteSettings();
+    preconnect(`https://${CONTENTFUL_IMAGES_HOST}`);
 
     return (
         <html lang="en">

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getArticle, getNextArticle } from "@/contentful/article/fetch";
 import { withSiteMetadata } from "@/lib/metadata";
-import { articlePath, BLOG_PATH, markdownPath } from "@/lib/routes";
+import { articlePath, BLOG_PATH } from "@/lib/routes";
 import { articleParams } from "@/lib/static-params";
 
 export const generateStaticParams = articleParams;
@@ -18,10 +18,7 @@ export const generateMetadata = async ({
         return {};
     }
 
-    return withSiteMetadata({
-        ...article.metadata,
-        alternates: { types: { "text/markdown": markdownPath(articlePath(slug)) } },
-    });
+    return withSiteMetadata(articlePath(slug), article.metadata);
 };
 
 const ArticlePage = async ({ params }: PageProps<"/blog/[slug]">) => {

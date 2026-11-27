@@ -43,6 +43,7 @@ export const Image = ({ image, sizes, fill, preload, className, inspect }: Image
                     fill
                     sizes={sizes}
                     preload={preload}
+                    fetchPriority={preload ? "high" : undefined}
                     className={styles.focalImage}
                 />
             </span>
@@ -56,6 +57,7 @@ export const Image = ({ image, sizes, fill, preload, className, inspect }: Image
             {...(fill ? { fill: true } : { width: image.width, height: image.height })}
             sizes={sizes}
             preload={preload}
+            fetchPriority={preload ? "high" : undefined}
             className={className}
             {...inspect}
             style={focalPoint ? { objectPosition: `${focalPoint.x}% ${focalPoint.y}%` } : undefined}

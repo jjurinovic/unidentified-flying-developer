@@ -82,7 +82,12 @@ export const ArticleFilter = ({ articles, filters, pageSize }: ArticleFilterProp
             </p>
             <div className={styles.grid} ref={gridRef}>
                 {visible.map((article, index) => (
-                    <ArticleCard key={article.href} {...article} hidden={index >= limit} />
+                    <ArticleCard
+                        key={article.href}
+                        {...article}
+                        hidden={index >= limit}
+                        preload={index === 0}
+                    />
                 ))}
             </div>
             {remaining > 0 && (

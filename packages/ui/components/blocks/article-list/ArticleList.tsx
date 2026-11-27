@@ -19,11 +19,9 @@ export const ArticleList = ({
     inspect,
 }: ArticleListProps) => (
     <section className={styles.articleList}>
-        {title && (
-            <h2 className={styles.title} {...inspect?.title}>
-                {title}
-            </h2>
-        )}
+        <h2 className={title ? styles.title : styles.hiddenTitle} {...inspect?.title}>
+            {title ?? "Articles"}
+        </h2>
         {articles.length === 0 ? (
             <p className={styles.empty}>
                 No articles yet. The developer is presumably still in orbit.
@@ -32,8 +30,8 @@ export const ArticleList = ({
             <ArticleFilter articles={articles} filters={filters} pageSize={pageSize} />
         ) : (
             <div className={styles.grid}>
-                {articles.map((article) => (
-                    <ArticleCard key={article.href} {...article} />
+                {articles.map((article, index) => (
+                    <ArticleCard key={article.href} {...article} preload={index === 0} />
                 ))}
             </div>
         )}

@@ -65,6 +65,10 @@
     border: 1px solid $color-border;
     border-radius: $radius-md;
 
+    &:focus-visible {
+        @include focus-ring;
+    }
+
     table {
         width: 100%;
         border-collapse: collapse;

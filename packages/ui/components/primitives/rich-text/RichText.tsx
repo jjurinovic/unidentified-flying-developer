@@ -70,7 +70,7 @@ const renderTable = (rows: RichTextNode[]): ReactNode => {
     const bodyRows = rows.slice(headRows.length);
 
     return (
-        <div className={styles.table}>
+        <div className={styles.table} role="region" aria-label="Table" tabIndex={0}>
             <table>
                 {headRows.length > 0 && <thead>{renderNodes(headRows)}</thead>}
                 <tbody>{renderNodes(bodyRows)}</tbody>

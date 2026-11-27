@@ -109,7 +109,7 @@ export const Hero = ({
                 <span className={styles.character} {...inspect?.character}>
                     <Image
                         image={character}
-                        sizes="(min-width: 768px) 50vw, 90vw"
+                        sizes="(min-width: 768px) 50vw, 65vw"
                         preload
                         className={styles.characterImage}
                     />
