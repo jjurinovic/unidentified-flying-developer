@@ -1271,8 +1271,6 @@ type FaqQuestionsCollection {
 }
 
 enum FaqQuestionsCollectionOrder {
-  email_ASC
-  email_DESC
   keepPrivate_ASC
   keepPrivate_DESC
   name_ASC
@@ -1294,8 +1292,6 @@ type FaqQuestionsCursorCollection {
 }
 
 enum FaqQuestionsCursorCollectionOrder {
-  email_ASC
-  email_DESC
   keepPrivate_ASC
   keepPrivate_DESC
   name_ASC
@@ -2738,7 +2734,6 @@ type Question implements Entry & _Node {
   _id: ID!
   answer(locale: String, useFallbackLocale: Boolean): String
   contentfulMetadata: ContentfulMetadata!
-  email(locale: String, useFallbackLocale: Boolean): String
   keepPrivate(locale: String, useFallbackLocale: Boolean): Boolean
   linkedFrom(allowedLocales: [String]): QuestionLinkingCollections
   name(locale: String, useFallbackLocale: Boolean): String
@@ -2770,13 +2765,6 @@ input QuestionFilter {
   answer_not_contains: String
   answer_not_in: [String]
   contentfulMetadata: ContentfulMetadataFilter
-  email: String
-  email_contains: String
-  email_exists: Boolean
-  email_in: [String]
-  email_not: String
-  email_not_contains: String
-  email_not_in: [String]
   keepPrivate: Boolean
   keepPrivate_exists: Boolean
   keepPrivate_not: Boolean
@@ -2835,8 +2823,6 @@ enum QuestionLinkingCollectionsFaqCursorCollectionOrder {
 }
 
 enum QuestionOrder {
-  email_ASC
-  email_DESC
   keepPrivate_ASC
   keepPrivate_DESC
   name_ASC
@@ -4204,13 +4190,6 @@ input cfQuestionNestedFilter {
   answer_not_contains: String
   answer_not_in: [String]
   contentfulMetadata: ContentfulMetadataFilter
-  email: String
-  email_contains: String
-  email_exists: Boolean
-  email_in: [String]
-  email_not: String
-  email_not_contains: String
-  email_not_in: [String]
   keepPrivate: Boolean
   keepPrivate_exists: Boolean
   keepPrivate_not: Boolean

@@ -4,13 +4,22 @@ import type { QuestionField, QuestionFormState } from "@ufd/ui/blocks/ask-the-al
 import { createDraftEntry } from "../shared/management";
 
 const MIN_FILL_TIME_MS = 3000;
-const MAX_LENGTH = { name: 40, email: 120, question: 300 };
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_QUESTION_LENGTH = 300;
+const PILOT_NUMBER_MIN = 1000;
+const PILOT_NUMBER_RANGE = 9000;
 
 const SUCCESS: QuestionFormState = {
     status: "success",
     message: "The answer will appear here once it is decoded.",
 };
+
+const PRIVATE_SUCCESS: QuestionFormState = {
+    status: "success",
+    message: "Received on a private frequency. Only the developer will read it.",
+};
+
+const pilotName = () =>
+    `Pilot #${PILOT_NUMBER_MIN + Math.floor(Math.random() * PILOT_NUMBER_RANGE)}`;
 
 export const submitQuestion = async (
     _state: QuestionFormState,
@@ -18,10 +27,8 @@ export const submitQuestion = async (
 ): Promise<QuestionFormState> => {
     const read = (key: string) => String(formData.get(key) ?? "").trim();
     const values: Record<QuestionField, string> = {
-        name: read("name"),
-        email: read("email"),
         question: read("question"),
-        keepPrivate: read("keepPrivate") ? "on" : "",
+        publish: read("publish") ? "on" : "off",
     };
 
     if (read("website")) {
@@ -38,41 +45,31 @@ export const submitQuestion = async (
         };
     }
 
-    const errors: Partial<Record<QuestionField, string>> = {};
-
     if (!values.question) {
-        errors.question = "Ask something, anything.";
-    } else if (values.question.length > MAX_LENGTH.question) {
-        errors.question = `Keep it under ${MAX_LENGTH.question} characters.`;
+        return {
+            status: "error",
+            message: "Some fields need another look.",
+            errors: { question: "Ask something, anything." },
+            values,
+        };
     }
 
-    if (!values.name) {
-        errors.name = "Every signal needs a name, even a made-up one.";
-    } else if (values.name.length > MAX_LENGTH.name) {
-        errors.name = `Keep it under ${MAX_LENGTH.name} characters.`;
+    if (values.question.length > MAX_QUESTION_LENGTH) {
+        return {
+            status: "error",
+            message: "Some fields need another look.",
+            errors: { question: `Keep it under ${MAX_QUESTION_LENGTH} characters.` },
+            values,
+        };
     }
 
-    if (
-        values.email &&
-        (values.email.length > MAX_LENGTH.email || !EMAIL_PATTERN.test(values.email))
-    ) {
-        errors.email = "That does not look like an email address.";
-    }
-
-    if (values.keepPrivate && !values.email) {
-        errors.email = "A private reply needs an address to land on.";
-    }
-
-    if (Object.keys(errors).length > 0) {
-        return { status: "error", message: "Some fields need another look.", errors, values };
-    }
+    const keepPrivate = values.publish === "off";
 
     try {
         await createDraftEntry("question", {
-            name: values.name,
-            email: values.email || undefined,
+            name: pilotName(),
             question: values.question,
-            keepPrivate: Boolean(values.keepPrivate),
+            keepPrivate,
         });
     } catch (error) {
         console.error(error);
@@ -83,15 +80,5 @@ export const submitQuestion = async (
         };
     }
 
-    if (values.keepPrivate) {
-        return {
-            status: "success",
-            message:
-                "Received on a private frequency. The reply will land in your inbox, not in the log.",
-        };
-    }
-
-    return values.email
-        ? { ...SUCCESS, message: `${SUCCESS.message} A private reply may also land in your inbox.` }
-        : SUCCESS;
+    return keepPrivate ? PRIVATE_SUCCESS : SUCCESS;
 };

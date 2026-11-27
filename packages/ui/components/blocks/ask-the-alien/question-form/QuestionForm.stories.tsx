@@ -10,11 +10,10 @@ const succeed: QuestionAction = async () => ({
 const fail: QuestionAction = async (_state, formData) => ({
     status: "error",
     message: "Some fields need another look.",
-    errors: { email: "That does not look like an email address." },
+    errors: { question: "Ask something, anything." },
     values: {
-        name: String(formData.get("name") ?? ""),
         question: String(formData.get("question") ?? ""),
-        email: String(formData.get("email") ?? ""),
+        publish: formData.get("publish") ? "on" : "off",
     },
 });
 

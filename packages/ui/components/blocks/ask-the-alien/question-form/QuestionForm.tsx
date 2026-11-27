@@ -92,47 +92,11 @@ export const QuestionForm = ({ action }: QuestionFormProps) => {
                 {fieldError("question")}
             </label>
 
-            <div className={styles.row}>
-                <label className={styles.field}>
-                    <span className={styles.label}>Name</span>
-                    <input
-                        name="name"
-                        className={styles.input}
-                        required
-                        maxLength={40}
-                        autoComplete="nickname"
-                        defaultValue={values.name}
-                        aria-invalid={Boolean(errorFor("name"))}
-                        aria-describedby={describedBy("name")}
-                    />
-                    {fieldError("name")}
-                </label>
-                <label className={styles.field}>
-                    <span className={styles.label}>
-                        Email <span className={styles.optional}>optional</span>
-                    </span>
-                    <input
-                        name="email"
-                        type="email"
-                        className={styles.input}
-                        maxLength={120}
-                        autoComplete="email"
-                        defaultValue={values.email}
-                        aria-invalid={Boolean(errorFor("email"))}
-                        aria-describedby={describedBy("email", `${id}-email-hint`)}
-                    />
-                    <span id={`${id}-email-hint`} className={styles.hint}>
-                        Never shown on the site.
-                    </span>
-                    {fieldError("email")}
-                </label>
-            </div>
-
             <Checkbox
-                name="keepPrivate"
-                defaultChecked={Boolean(values.keepPrivate)}
-                label="Keep this transmission private"
-                hint="For projects and job offers. Never shown in the log, the reply goes to your email."
+                name="publish"
+                defaultChecked={values.publish !== "off"}
+                label="Publish with an answer"
+                hint="Untick it and only the developer will ever read it."
             />
 
             <div className={styles.trap} aria-hidden="true">
@@ -141,6 +105,11 @@ export const QuestionForm = ({ action }: QuestionFormProps) => {
                     <input name="website" tabIndex={-1} autoComplete="off" />
                 </label>
             </div>
+
+            <p className={styles.notice}>
+                Anonymous. You get a random pilot number, so please leave out names and contact
+                details. Unanswered transmissions are deleted after 30 days.
+            </p>
 
             <div className={styles.actions}>
                 <button type="submit" className={styles.submit} disabled={pending}>

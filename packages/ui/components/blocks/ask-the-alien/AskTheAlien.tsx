@@ -3,7 +3,7 @@ import { QuestionForm } from "./question-form/QuestionForm";
 import { Transmission, type TransmissionProps } from "./transmission/Transmission";
 import styles from "./AskTheAlien.module.scss";
 
-export type QuestionField = "name" | "email" | "question" | "keepPrivate";
+export type QuestionField = "question" | "publish";
 
 export interface QuestionFormState {
     status: "idle" | "success" | "error";

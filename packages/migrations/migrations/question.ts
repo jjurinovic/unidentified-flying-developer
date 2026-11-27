@@ -59,5 +59,17 @@ export const getQuestionMigration = (): ComponentMigration => ({
                     "Set by the visitor. Private questions are never shown on the site, even with an answer. Reply by email.",
             });
         },
+        3: (migration) => {
+            const question = migration.editContentType("question");
+
+            question.deleteField("email");
+            question.changeFieldControl("name", "builtin", "singleLine", {
+                helpText: "A random pilot number given by the form. Visitors stay anonymous.",
+            });
+            question.changeFieldControl("keepPrivate", "builtin", "boolean", {
+                helpText:
+                    "Set when the visitor unticks Publish with an answer. Private questions are never shown on the site.",
+            });
+        },
     },
 });

@@ -27,15 +27,6 @@
     @include signal;
 }
 
-.row {
-    display: grid;
-    gap: $space-3;
-
-    @include up(sm) {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
 .field {
     display: grid;
     gap: $space-1;
@@ -95,6 +86,13 @@
 .error {
     color: $color-error;
     font-size: $font-size-sm;
+}
+
+.notice {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-xs;
+    line-height: $line-height-base;
 }
 
 .trap {
