@@ -50,6 +50,53 @@
     line-height: $line-height-base;
 }
 
+.file {
+    display: grid;
+    gap: $space-3;
+    margin: 0;
+
+    @include up(sm) {
+        grid-template-columns: auto auto 1fr;
+        gap: $space-5;
+    }
+}
+
+.fileItem {
+    display: grid;
+    gap: $space-1;
+    align-content: start;
+}
+
+.fileLabel {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.fileValue {
+    margin: 0;
+    color: $color-text;
+}
+
+.stack {
+    @include reset-list;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+}
+
+.stackItem {
+    padding: $space-1 $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius-full;
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
 .cover {
     width: 100%;
     height: auto;

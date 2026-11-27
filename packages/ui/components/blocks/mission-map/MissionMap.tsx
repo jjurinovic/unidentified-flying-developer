@@ -20,6 +20,8 @@ export interface MissionMapProps {
     inspect?: Inspect<"title">;
 }
 
+const STATUS_ORDER: readonly MissionStatusValue[] = ["completed", "in-orbit", "crashed"];
+
 const INNER_ORBIT_PERCENT = 34;
 const BASE_PERIOD_SECONDS = 40;
 const PERIOD_STEP_SECONDS = 16;
@@ -36,13 +38,29 @@ const orbitStyle = (index: number, count: number): CSSProperties => {
     } as CSSProperties;
 };
 
+const statusCounts = (missions: MissionMapItem[]) =>
+    STATUS_ORDER.map((status) => ({
+        status,
+        count: missions.filter((mission) => mission.status === status).length,
+    })).filter(({ count }) => count > 0);
+
 export const MissionMap = ({ title, missions, inspect }: MissionMapProps) => (
     <section className={styles.missionMap}>
-        {title && (
-            <h2 className={styles.title} {...inspect?.title}>
-                {title}
-            </h2>
-        )}
+        <div className={styles.header}>
+            {title && (
+                <h2 className={styles.title} {...inspect?.title}>
+                    {title}
+                </h2>
+            )}
+            <ul className={styles.legend} aria-label="Missions by status">
+                {statusCounts(missions).map(({ status, count }) => (
+                    <li key={status} className={styles.legendItem}>
+                        <MissionStatus status={status} />
+                        <span className={styles.legendCount}>{count}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
         <div className={styles.system}>
             <span className={styles.sun} aria-hidden="true" />
             <ul className={styles.orbits}>
@@ -73,6 +91,7 @@ export const MissionMap = ({ title, missions, inspect }: MissionMapProps) => (
                 ))}
             </ul>
         </div>
+        <h3 className={styles.logTitle}>Mission log</h3>
         <ul className={styles.list}>
             {missions.map((mission) => (
                 <li key={mission.href}>

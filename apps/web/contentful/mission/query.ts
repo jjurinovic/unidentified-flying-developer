@@ -15,6 +15,9 @@ export const MissionQuery = graphql(
                     summary
                     status
                     planetType
+                    year
+                    client
+                    stack
                     cover {
                         ...FocalImage
                     }
@@ -42,3 +45,24 @@ export const MissionQuery = graphql(
     `,
     [FocalImageFragment, ImageFragment, LinkTargetFragment, SeoFragment],
 );
+
+export const MissionOrderQuery = graphql(`
+    query MissionOrder($preview: Boolean!) {
+        missionMapCollection(limit: 1, preview: $preview) {
+            items {
+                sys {
+                    id
+                }
+                missionsCollection(limit: 8) {
+                    items {
+                        sys {
+                            id
+                        }
+                        title
+                        slug
+                    }
+                }
+            }
+        }
+    }
+`);

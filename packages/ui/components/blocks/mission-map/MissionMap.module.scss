@@ -7,9 +7,64 @@ $sun-size: 18%;
     padding-block: $space-5 $space-4;
 }
 
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3 $space-4;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+
+    @include up(md) {
+        margin-bottom: $space-6;
+    }
+}
+
 .title {
     @include eyebrow;
     @include eyebrow-reveal;
+
+    margin: 0;
+}
+
+.legend {
+    @include reset-list;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2 $space-4;
+}
+
+.legendItem {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: baseline;
+}
+
+.legendCount {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
+.logTitle {
+    @include visually-hidden;
+
+    @include up(md) {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        margin: $space-5 0 $space-4;
+        color: $color-muted;
+        font-family: $font-family-mono;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-regular;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        white-space: normal;
+    }
 }
 
 .system {
@@ -128,17 +183,17 @@ $sun-size: 18%;
 
 .list {
     @include reset-list;
+    @include article-grid;
 
-    display: grid;
-    gap: $space-3;
-
-    @include up(md) {
-        display: none;
+    > * {
+        @include reveal;
+        @include reveal-stagger(3);
     }
 }
 
 .card {
     display: flex;
+    height: 100%;
     gap: $space-3;
     align-items: center;
     padding: $space-3;

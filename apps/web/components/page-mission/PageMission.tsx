@@ -10,10 +10,11 @@ import styles from "./PageMission.module.scss";
 export interface PageMissionProps extends Omit<MissionReportProps, "inspect"> {
     title: string;
     backHref: string;
+    next?: { title: string; href: string };
     inspect?: Inspect<"title"> & MissionReportProps["inspect"];
 }
 
-export const PageMission = ({ title, backHref, inspect, ...report }: PageMissionProps) => (
+export const PageMission = ({ title, backHref, next, inspect, ...report }: PageMissionProps) => (
     <AbductionTransition>
         <main>
             <article className={styles.mission}>
@@ -22,9 +23,17 @@ export const PageMission = ({ title, backHref, inspect, ...report }: PageMission
                     {title}
                 </h1>
                 <MissionReport {...report} inspect={inspect} />
-                <Link href={backHref} className={styles.back}>
-                    ← Back to the mission map
-                </Link>
+                <nav className={styles.nav} aria-label="Missions">
+                    <Link href={backHref} className={styles.link}>
+                        ← Back to the mission map
+                    </Link>
+                    {next && (
+                        <Link href={next.href} className={styles.next}>
+                            <span className={styles.nextLabel}>Next mission</span>
+                            <span className={styles.nextTitle}>{next.title} →</span>
+                        </Link>
+                    )}
+                </nav>
             </article>
         </main>
     </AbductionTransition>

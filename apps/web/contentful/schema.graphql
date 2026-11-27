@@ -1273,6 +1273,8 @@ type FaqQuestionsCollection {
 enum FaqQuestionsCollectionOrder {
   email_ASC
   email_DESC
+  keepPrivate_ASC
+  keepPrivate_DESC
   name_ASC
   name_DESC
   sys_firstPublishedAt_ASC
@@ -1294,6 +1296,8 @@ type FaqQuestionsCursorCollection {
 enum FaqQuestionsCursorCollectionOrder {
   email_ASC
   email_DESC
+  keepPrivate_ASC
+  keepPrivate_DESC
   name_ASC
   name_DESC
   sys_firstPublishedAt_ASC
@@ -1886,6 +1890,8 @@ enum ImageWithFocalPointLinkingCollectionsHeroCursorCollectionOrder {
 }
 
 enum ImageWithFocalPointLinkingCollectionsMissionCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -1902,9 +1908,13 @@ enum ImageWithFocalPointLinkingCollectionsMissionCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 enum ImageWithFocalPointLinkingCollectionsMissionCursorCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -1921,6 +1931,8 @@ enum ImageWithFocalPointLinkingCollectionsMissionCursorCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 enum ImageWithFocalPointLinkingCollectionsSeoCollectionOrder {
@@ -2053,16 +2065,19 @@ enum MigrationLogOrder {
 type Mission implements Entry & _Node {
   _id: ID!
   body(locale: String, useFallbackLocale: Boolean): MissionBody
+  client(locale: String, useFallbackLocale: Boolean): String
   contentfulMetadata: ContentfulMetadata!
   cover(locale: String, preview: Boolean, useFallbackLocale: Boolean, where: ImageWithFocalPointFilter): ImageWithFocalPoint
   linkedFrom(allowedLocales: [String]): MissionLinkingCollections
   planetType(locale: String, useFallbackLocale: Boolean): String
   seo(locale: String, preview: Boolean, useFallbackLocale: Boolean, where: SeoFilter): Seo
   slug(locale: String, useFallbackLocale: Boolean): String
+  stack(locale: String, useFallbackLocale: Boolean): [String]
   status(locale: String, useFallbackLocale: Boolean): String
   summary(locale: String, useFallbackLocale: Boolean): String
   sys: Sys!
   title(locale: String, useFallbackLocale: Boolean): String
+  year(locale: String, useFallbackLocale: Boolean): String
 }
 
 type MissionBody {
@@ -2124,6 +2139,13 @@ input MissionFilter {
   body_contains: String
   body_exists: Boolean
   body_not_contains: String
+  client: String
+  client_contains: String
+  client_exists: Boolean
+  client_in: [String]
+  client_not: String
+  client_not_contains: String
+  client_not_in: [String]
   contentfulMetadata: ContentfulMetadataFilter
   cover: cfImageWithFocalPointNestedFilter
   cover_exists: Boolean
@@ -2143,6 +2165,10 @@ input MissionFilter {
   slug_not: String
   slug_not_contains: String
   slug_not_in: [String]
+  stack_contains_all: [String]
+  stack_contains_none: [String]
+  stack_contains_some: [String]
+  stack_exists: Boolean
   status: String
   status_contains: String
   status_exists: Boolean
@@ -2165,6 +2191,13 @@ input MissionFilter {
   title_not: String
   title_not_contains: String
   title_not_in: [String]
+  year: String
+  year_contains: String
+  year_exists: Boolean
+  year_in: [String]
+  year_not: String
+  year_not_contains: String
+  year_not_in: [String]
 }
 
 type MissionLinkingCollections {
@@ -2299,6 +2332,8 @@ type MissionMapMissionsCollection {
 }
 
 enum MissionMapMissionsCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -2315,6 +2350,8 @@ enum MissionMapMissionsCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 type MissionMapMissionsCursorCollection {
@@ -2324,6 +2361,8 @@ type MissionMapMissionsCursorCollection {
 }
 
 enum MissionMapMissionsCursorCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -2340,6 +2379,8 @@ enum MissionMapMissionsCursorCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 enum MissionMapOrder {
@@ -2358,6 +2399,8 @@ enum MissionMapOrder {
 }
 
 enum MissionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -2374,6 +2417,8 @@ enum MissionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 """
@@ -2694,6 +2739,7 @@ type Question implements Entry & _Node {
   answer(locale: String, useFallbackLocale: Boolean): String
   contentfulMetadata: ContentfulMetadata!
   email(locale: String, useFallbackLocale: Boolean): String
+  keepPrivate(locale: String, useFallbackLocale: Boolean): Boolean
   linkedFrom(allowedLocales: [String]): QuestionLinkingCollections
   name(locale: String, useFallbackLocale: Boolean): String
   question(locale: String, useFallbackLocale: Boolean): String
@@ -2731,6 +2777,9 @@ input QuestionFilter {
   email_not: String
   email_not_contains: String
   email_not_in: [String]
+  keepPrivate: Boolean
+  keepPrivate_exists: Boolean
+  keepPrivate_not: Boolean
   name: String
   name_contains: String
   name_exists: Boolean
@@ -2788,6 +2837,8 @@ enum QuestionLinkingCollectionsFaqCursorCollectionOrder {
 enum QuestionOrder {
   email_ASC
   email_DESC
+  keepPrivate_ASC
+  keepPrivate_DESC
   name_ASC
   name_DESC
   sys_firstPublishedAt_ASC
@@ -2918,6 +2969,8 @@ enum SeoLinkingCollectionsArticleCursorCollectionOrder {
 }
 
 enum SeoLinkingCollectionsMissionCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -2934,9 +2987,13 @@ enum SeoLinkingCollectionsMissionCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 enum SeoLinkingCollectionsMissionCursorCollectionOrder {
+  client_ASC
+  client_DESC
   planetType_ASC
   planetType_DESC
   slug_ASC
@@ -2953,6 +3010,8 @@ enum SeoLinkingCollectionsMissionCursorCollectionOrder {
   sys_publishedVersion_DESC
   title_ASC
   title_DESC
+  year_ASC
+  year_DESC
 }
 
 enum SeoLinkingCollectionsPageCollectionOrder {
@@ -4051,6 +4110,13 @@ input cfMissionNestedFilter {
   body_contains: String
   body_exists: Boolean
   body_not_contains: String
+  client: String
+  client_contains: String
+  client_exists: Boolean
+  client_in: [String]
+  client_not: String
+  client_not_contains: String
+  client_not_in: [String]
   contentfulMetadata: ContentfulMetadataFilter
   cover_exists: Boolean
   planetType: String
@@ -4068,6 +4134,10 @@ input cfMissionNestedFilter {
   slug_not: String
   slug_not_contains: String
   slug_not_in: [String]
+  stack_contains_all: [String]
+  stack_contains_none: [String]
+  stack_contains_some: [String]
+  stack_exists: Boolean
   status: String
   status_contains: String
   status_exists: Boolean
@@ -4090,6 +4160,13 @@ input cfMissionNestedFilter {
   title_not: String
   title_not_contains: String
   title_not_in: [String]
+  year: String
+  year_contains: String
+  year_exists: Boolean
+  year_in: [String]
+  year_not: String
+  year_not_contains: String
+  year_not_in: [String]
 }
 
 input cfPageNestedFilter {
@@ -4134,6 +4211,9 @@ input cfQuestionNestedFilter {
   email_not: String
   email_not_contains: String
   email_not_in: [String]
+  keepPrivate: Boolean
+  keepPrivate_exists: Boolean
+  keepPrivate_not: Boolean
   name: String
   name_contains: String
   name_exists: Boolean

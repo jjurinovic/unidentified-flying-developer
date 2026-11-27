@@ -21,4 +21,12 @@ export const Default: Story = {};
 
 export const WithCover: Story = { args: { cover: ufoImage } };
 
+export const WithMissionFile: Story = {
+    args: {
+        year: "2022",
+        client: "Sol Corporation",
+        stack: ["Planet Contentfull", "Design tokens"],
+    },
+};
+
 export const SummaryOnly: Story = { args: { content: [] } };

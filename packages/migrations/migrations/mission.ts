@@ -91,5 +91,31 @@ export const getMissionMigration = (): ComponentMigration => ({
                 .editField("body")
                 .validations(richTextWithTablesValidations);
         },
+        3: (migration) => {
+            const mission = migration.editContentType("mission");
+
+            mission
+                .createField("year")
+                .name("Year")
+                .type("Symbol")
+                .validations([{ size: { max: 20 } }]);
+            mission.createField("client").name("Client").type("Symbol").localized(true);
+            mission
+                .createField("stack")
+                .name("Stack")
+                .type("Array")
+                .validations([{ size: { max: 5 } }])
+                .items({ type: "Symbol", validations: [{ size: { max: 24 } }] });
+
+            mission.moveField("year").afterField("planetType");
+            mission.moveField("client").afterField("year");
+            mission.moveField("stack").afterField("client");
+            mission.changeFieldControl("year", "builtin", "singleLine", {
+                helpText: "When the mission flew, e.g. 2025 or 2016 – now.",
+            });
+            mission.changeFieldControl("stack", "builtin", "tagEditor", {
+                helpText: "Up to five tools that were on board.",
+            });
+        },
     },
 });

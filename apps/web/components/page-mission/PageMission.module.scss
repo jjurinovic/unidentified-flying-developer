@@ -20,8 +20,49 @@
     line-height: $line-height-tight;
 }
 
-.back {
-    justify-self: start;
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+}
+
+.next {
+    display: grid;
+    justify-items: end;
+    gap: $space-1;
+    margin-left: auto;
+    color: $color-text;
+    text-align: right;
+    text-decoration: none;
+
+    &:hover .nextTitle {
+        color: $color-accent;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.nextLabel {
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.nextTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    transition: color $transition-fast;
+}
+
+.link {
     color: $color-accent;
     text-decoration: none;
 
