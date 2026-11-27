@@ -7,6 +7,9 @@ $abduct-in-delay: 1250ms;
 $abduct-tint: sepia(1) hue-rotate(70deg) saturate(4);
 $beam-apex-left: 46%;
 $beam-apex-right: 54%;
+$viewport-top: var(--abduct-viewport-top, 0px);
+$viewport-bottom: var(--abduct-viewport-bottom, 100%);
+$abduct-easing: cubic-bezier(0.55, 0, 0.75, 0);
 
 ::view-transition {
     pointer-events: none;
@@ -26,12 +29,29 @@ $beam-apex-right: 54%;
 }
 
 ::view-transition-group(.abduct-out) {
-    animation: abduct-beam $abduct-out-duration cubic-bezier(0.55, 0, 0.75, 0) both;
+    animation: abduct-beam $abduct-out-duration $abduct-easing both;
 }
 
 ::view-transition-old(.abduct-out) {
+    transform-origin: 50% $viewport-top;
+    animation: abduct-out $abduct-out-duration $abduct-easing both;
+}
+
+:root[data-abduction]::view-transition-group(root),
+:root[data-abduction]::view-transition-old(root) {
+    --abduct-viewport-top: 0px;
+    --abduct-viewport-bottom: 100%;
+}
+
+:root[data-abduction]::view-transition-group(root) {
+    animation:
+        abduct-beam $abduct-out-duration $abduct-easing both,
+        abduct-glow $abduct-out-duration $abduct-easing;
+}
+
+:root[data-abduction]::view-transition-old(root) {
     transform-origin: 50% 0;
-    animation: abduct-out $abduct-out-duration cubic-bezier(0.55, 0, 0.75, 0) both;
+    animation: abduct-out $abduct-out-duration $abduct-easing both;
 }
 
 ::view-transition-new(.abduct-in) {
@@ -40,17 +60,27 @@ $beam-apex-right: 54%;
 
 @keyframes abduct-beam {
     from {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-        background-color: transparent;
-    }
-
-    35% {
-        background-color: color.change($color-accent, $alpha: 0.18);
+        clip-path: polygon(
+            0 $viewport-top,
+            100% $viewport-top,
+            100% $viewport-bottom,
+            0 $viewport-bottom
+        );
     }
 
     to {
-        clip-path: polygon($beam-apex-left 0, $beam-apex-right 0, 100% 100%, 0 100%);
-        background-color: transparent;
+        clip-path: polygon(
+            $beam-apex-left $viewport-top,
+            $beam-apex-right $viewport-top,
+            100% $viewport-bottom,
+            0 $viewport-bottom
+        );
+    }
+}
+
+@keyframes abduct-glow {
+    35% {
+        background-color: color.change($color-accent, $alpha: 0.18);
     }
 }
 
@@ -61,7 +91,7 @@ $beam-apex-right: 54%;
     }
 
     to {
-        transform: translateY(-30%) scale(0.04, 0.3);
+        transform: translateY(-30vh) scale(0.04, 0.3);
         filter: $abduct-tint brightness(1.6) blur($space-2);
         opacity: 0;
     }
