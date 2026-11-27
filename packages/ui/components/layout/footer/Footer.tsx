@@ -10,6 +10,7 @@ export interface FooterProps {
     tagline?: string;
     note?: string;
     disclaimer?: string;
+    source?: string;
     privacy?: string;
     year: number;
     navigation: NavigationItem[];
@@ -26,6 +27,7 @@ export const Footer = ({
     tagline,
     note,
     disclaimer,
+    source,
     privacy,
     year,
     navigation,
@@ -110,7 +112,14 @@ export const Footer = ({
                 {(disclaimer || privacy) && (
                     <div className={styles.notices}>
                         {disclaimer && (
-                            <FooterNotice icon="👽" label="Fiction notice" text={disclaimer} />
+                            <FooterNotice
+                                icon="👽"
+                                label="Fiction notice"
+                                text={disclaimer}
+                                link={
+                                    source ? { label: "Read the source", href: source } : undefined
+                                }
+                            />
                         )}
                         {privacy && <FooterNotice icon="🛰️" label="Privacy" text={privacy} />}
                     </div>

@@ -30,3 +30,7 @@ export const Privacy: Story = {
         text: "No cookies and no tracking. Questions are anonymous and moderated, and unanswered ones are deleted after 30 days.",
     },
 };
+
+export const WithLink: Story = {
+    args: { link: { label: "Read the source", href: "https://github.com" } },
+};

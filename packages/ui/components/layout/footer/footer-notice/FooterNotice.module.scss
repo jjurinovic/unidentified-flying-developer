@@ -29,3 +29,17 @@
     line-height: $line-height-relaxed;
     text-wrap: pretty;
 }
+
+.link {
+    color: $color-accent;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}

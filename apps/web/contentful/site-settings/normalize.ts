@@ -20,10 +20,21 @@ const SOCIAL_LABELS: Record<string, string> = {
     "youtube.com": "YouTube",
 };
 
+const REPOSITORY_HOSTS = new Set(["github.com", "gitlab.com"]);
+
+const socialLabel = ({ hostname, pathname }: URL) => {
+    const host = hostname.replace(/^www\./, "");
+    const segments = pathname.split("/").filter(Boolean);
+
+    if (REPOSITORY_HOSTS.has(host) && segments.length >= 2) {
+        return "Source code";
+    }
+    return SOCIAL_LABELS[host] ?? host;
+};
+
 const socialLink = (url: string) => {
     try {
-        const host = new URL(url).hostname.replace(/^www\./, "");
-        return { label: SOCIAL_LABELS[host] ?? host, href: url };
+        return { label: socialLabel(new URL(url)), href: url };
     } catch {
         return null;
     }

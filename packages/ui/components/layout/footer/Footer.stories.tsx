@@ -11,6 +11,7 @@ const meta = {
         note: "No developers were harmed in the making of this site.",
         disclaimer: "A work of fiction. All texts and images on this site are AI-generated.",
         privacy: "No cookies, no tracking. Questions are anonymous and moderated.",
+        source: "https://github.com",
         year: 2026,
         navigation: [
             { label: "Blog", href: "/blog" },

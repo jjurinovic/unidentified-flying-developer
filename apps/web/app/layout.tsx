@@ -13,6 +13,7 @@ import { DISCLAIMER } from "@/lib/disclaimer";
 import { PRIVACY_NOTE } from "@/lib/privacy";
 import { CONTACT_PATH, pagePath } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
+import { SOURCE_URL } from "@/lib/source";
 import "./globals.scss";
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -48,7 +49,12 @@ const RootLayout = async ({ children, modal }: LayoutProps<"/">) => {
                 <Header {...header} />
                 {children}
                 {modal}
-                <Footer {...footer} disclaimer={DISCLAIMER} privacy={PRIVACY_NOTE} />
+                <Footer
+                    {...footer}
+                    disclaimer={DISCLAIMER}
+                    privacy={PRIVACY_NOTE}
+                    source={SOURCE_URL}
+                />
                 <Fleet />
                 <Transmission
                     title="Incoming transmission"
