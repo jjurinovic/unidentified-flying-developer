@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { NavigationItem } from "../../../utils/navigation";
 import { Brand } from "../../primitives/brand/Brand";
+import { FooterNotice } from "./footer-notice/FooterNotice";
 import styles from "./Footer.module.scss";
 
 export interface FooterProps {
@@ -122,21 +123,9 @@ export const Footer = ({
                 {(disclaimer || privacy) && (
                     <div className={styles.notices}>
                         {disclaimer && (
-                            <p className={styles.notice}>
-                                <span className={styles.noticeLabel}>
-                                    <span aria-hidden="true">👽</span> Fiction notice
-                                </span>
-                                <span className={styles.noticeText}>{disclaimer}</span>
-                            </p>
+                            <FooterNotice icon="👽" label="Fiction notice" text={disclaimer} />
                         )}
-                        {privacy && (
-                            <p className={styles.notice}>
-                                <span className={styles.noticeLabel}>
-                                    <span aria-hidden="true">🛰️</span> Privacy
-                                </span>
-                                <span className={styles.noticeText}>{privacy}</span>
-                            </p>
-                        )}
+                        {privacy && <FooterNotice icon="🛰️" label="Privacy" text={privacy} />}
                     </div>
                 )}
             </div>

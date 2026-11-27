@@ -1,0 +1,31 @@
+@use "sass:color";
+@use "../../../../styles" as *;
+
+.notice {
+    display: grid;
+    gap: $space-2;
+    align-content: start;
+    margin: 0;
+    padding: $space-3 $space-4;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: color.change($color-bg, $alpha: 0.35);
+}
+
+.label {
+    display: inline-flex;
+    gap: $space-2;
+    align-items: center;
+    color: color.change($color-accent, $alpha: 0.85);
+    font-family: $font-family-mono;
+    font-size: $font-size-xs;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.text {
+    color: $color-muted;
+    font-size: $font-size-xs;
+    line-height: $line-height-relaxed;
+    text-wrap: pretty;
+}
