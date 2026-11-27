@@ -21,6 +21,7 @@ export const submitQuestion = async (
         name: read("name"),
         email: read("email"),
         question: read("question"),
+        keepPrivate: read("keepPrivate") ? "on" : "",
     };
 
     if (read("website")) {
@@ -58,6 +59,10 @@ export const submitQuestion = async (
         errors.email = "That does not look like an email address.";
     }
 
+    if (values.keepPrivate && !values.email) {
+        errors.email = "A private reply needs an address to land on.";
+    }
+
     if (Object.keys(errors).length > 0) {
         return { status: "error", message: "Some fields need another look.", errors, values };
     }
@@ -67,6 +72,7 @@ export const submitQuestion = async (
             name: values.name,
             email: values.email || undefined,
             question: values.question,
+            keepPrivate: Boolean(values.keepPrivate),
         });
     } catch (error) {
         console.error(error);
@@ -74,6 +80,14 @@ export const submitQuestion = async (
             status: "error",
             message: "Transmission failed. Please try again later.",
             values,
+        };
+    }
+
+    if (values.keepPrivate) {
+        return {
+            status: "success",
+            message:
+                "Received on a private frequency. The reply will land in your inbox, not in the log.",
         };
     }
 

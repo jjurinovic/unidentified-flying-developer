@@ -119,11 +119,28 @@ export const QuestionForm = ({ action }: QuestionFormProps) => {
                         aria-describedby={describedBy("email", `${id}-email-hint`)}
                     />
                     <span id={`${id}-email-hint`} className={styles.hint}>
-                        Only for a private reply. Never shown.
+                        Only for replying to you. Never shown.
                     </span>
                     {fieldError("email")}
                 </label>
             </div>
+
+            <label className={styles.checkbox}>
+                <input
+                    type="checkbox"
+                    name="keepPrivate"
+                    className={styles.checkboxInput}
+                    defaultChecked={Boolean(values.keepPrivate)}
+                    aria-describedby={`${id}-private-hint`}
+                />
+                <span className={styles.checkboxText}>
+                    <span className={styles.label}>Keep this transmission private</span>
+                    <span id={`${id}-private-hint`} className={styles.hint}>
+                        For projects and job offers. Never shown in the log, the reply goes to your
+                        email.
+                    </span>
+                </span>
+            </label>
 
             <div className={styles.trap} aria-hidden="true">
                 <label>

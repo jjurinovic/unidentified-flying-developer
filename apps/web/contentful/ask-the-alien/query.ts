@@ -29,6 +29,7 @@ export const AnsweredQuestionsQuery = graphql(`
                 name
                 question
                 answer
+                keepPrivate
             }
         }
     }

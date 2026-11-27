@@ -36,7 +36,7 @@ const getDefaultLocale = async () => {
 
 export const createDraftEntry = async (
     contentType: string,
-    fields: Record<string, string | undefined>,
+    fields: Record<string, string | boolean | undefined>,
 ) => {
     const locale = await getDefaultLocale();
     const localized = Object.fromEntries(

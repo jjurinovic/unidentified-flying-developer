@@ -9,7 +9,7 @@ export const normalizeTransmissions = (
     preview: boolean,
 ): AskTheAlienProps["transmissions"] =>
     (data.questionCollection?.items ?? []).flatMap((item) =>
-        item?.name && item.question && item.answer
+        item?.name && item.question && item.answer && !item.keepPrivate
             ? [
                   {
                       id: item.sys.id,

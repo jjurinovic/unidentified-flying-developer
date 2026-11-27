@@ -48,5 +48,16 @@ export const getQuestionMigration = (): ComponentMigration => ({
                 helpText: "Only questions with an answer are shown on the site.",
             });
         },
+        2: (migration) => {
+            const question = migration.editContentType("question");
+
+            question.createField("keepPrivate").name("Keep private").type("Boolean");
+
+            question.moveField("keepPrivate").afterField("email");
+            question.changeFieldControl("keepPrivate", "builtin", "boolean", {
+                helpText:
+                    "Set by the visitor. Private questions are never shown on the site, even with an answer. Reply by email.",
+            });
+        },
     },
 });

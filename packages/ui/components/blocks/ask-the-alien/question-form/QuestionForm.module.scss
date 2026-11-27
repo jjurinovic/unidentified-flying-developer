@@ -86,6 +86,31 @@
     font-size: $font-size-sm;
 }
 
+.checkbox {
+    display: flex;
+    gap: $space-3;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.checkboxInput {
+    flex-shrink: 0;
+    width: $space-3;
+    height: $space-3;
+    margin: 0.2em 0 0;
+    accent-color: $color-accent;
+    cursor: pointer;
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.checkboxText {
+    display: grid;
+    gap: $space-1;
+}
+
 .trap {
     @include visually-hidden;
 }
