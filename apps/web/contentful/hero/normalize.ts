@@ -19,16 +19,20 @@ export const normalizeHero = (
     const ctaHref = normalizeHref(hero.ctaTarget);
 
     return {
+        eyebrow: hero.eyebrow ?? undefined,
         headline: hero.headline,
         subline: hero.subline ?? undefined,
         image: normalizeFocalImage(hero.backgroundImage),
         character: normalizeImage(hero.character),
+        sighting: normalizeImage(hero.sighting),
         cta: hero.ctaLabel && ctaHref ? { label: hero.ctaLabel, href: ctaHref } : undefined,
         inspect: inspectFields(preview, hero.sys.id, {
+            eyebrow: "eyebrow",
             headline: "headline",
             subline: "subline",
             image: "backgroundImage",
             character: "character",
+            sighting: "sighting",
             cta: "ctaLabel",
         }),
     };

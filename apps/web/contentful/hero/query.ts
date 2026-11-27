@@ -8,12 +8,16 @@ export const HeroFragment = graphql(
             sys {
                 id
             }
+            eyebrow
             headline
             subline
             backgroundImage {
                 ...FocalImage
             }
             character {
+                ...Image
+            }
+            sighting {
                 ...Image
             }
             ctaLabel

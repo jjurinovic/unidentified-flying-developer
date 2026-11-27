@@ -30,7 +30,9 @@ export const WithCharacter: Story = {
     },
 };
 
-export const WithoutImage: Story = { args: { image: undefined } };
+export const WithoutImage: Story = {
+    args: { eyebrow: "Case file · About", headline: "About", image: undefined, cta: undefined },
+};
 
 export const HeadlineOnly: Story = {
     args: { subline: undefined, image: undefined, cta: undefined },

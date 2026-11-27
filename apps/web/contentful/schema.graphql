@@ -225,6 +225,8 @@ enum ArticleLinkingCollectionsFeaturedArticlesCursorCollectionOrder {
 enum ArticleLinkingCollectionsHeroCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -244,6 +246,8 @@ enum ArticleLinkingCollectionsHeroCollectionOrder {
 enum ArticleLinkingCollectionsHeroCursorCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -1443,9 +1447,11 @@ type Hero implements Entry & _Node {
   contentfulMetadata: ContentfulMetadata!
   ctaLabel(locale: String, useFallbackLocale: Boolean): String
   ctaTarget(locale: String, preview: Boolean, useFallbackLocale: Boolean): HeroCtaTarget
+  eyebrow(locale: String, useFallbackLocale: Boolean): String
   headline(locale: String, useFallbackLocale: Boolean): String
   internalName(locale: String, useFallbackLocale: Boolean): String
   linkedFrom(allowedLocales: [String]): HeroLinkingCollections
+  sighting(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
   subline(locale: String, useFallbackLocale: Boolean): String
   sys: Sys!
 }
@@ -1480,6 +1486,13 @@ input HeroFilter {
   ctaLabel_not_contains: String
   ctaLabel_not_in: [String]
   ctaTarget_exists: Boolean
+  eyebrow: String
+  eyebrow_contains: String
+  eyebrow_exists: Boolean
+  eyebrow_in: [String]
+  eyebrow_not: String
+  eyebrow_not_contains: String
+  eyebrow_not_in: [String]
   headline: String
   headline_contains: String
   headline_exists: Boolean
@@ -1494,6 +1507,7 @@ input HeroFilter {
   internalName_not: String
   internalName_not_contains: String
   internalName_not_in: [String]
+  sighting_exists: Boolean
   subline: String
   subline_contains: String
   subline_exists: Boolean
@@ -1544,6 +1558,8 @@ enum HeroLinkingCollectionsPageCursorCollectionOrder {
 enum HeroOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -1812,6 +1828,8 @@ enum ImageWithFocalPointLinkingCollectionsAuthorCursorCollectionOrder {
 enum ImageWithFocalPointLinkingCollectionsHeroCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -1831,6 +1849,8 @@ enum ImageWithFocalPointLinkingCollectionsHeroCollectionOrder {
 enum ImageWithFocalPointLinkingCollectionsHeroCursorCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -2479,6 +2499,8 @@ enum PageLinkingCollectionsCallToActionCursorCollectionOrder {
 enum PageLinkingCollectionsHeroCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -2498,6 +2520,8 @@ enum PageLinkingCollectionsHeroCollectionOrder {
 enum PageLinkingCollectionsHeroCursorCollectionOrder {
   ctaLabel_ASC
   ctaLabel_DESC
+  eyebrow_ASC
+  eyebrow_DESC
   headline_ASC
   headline_DESC
   internalName_ASC
@@ -3933,6 +3957,13 @@ input cfHeroNestedFilter {
   ctaLabel_not_contains: String
   ctaLabel_not_in: [String]
   ctaTarget_exists: Boolean
+  eyebrow: String
+  eyebrow_contains: String
+  eyebrow_exists: Boolean
+  eyebrow_in: [String]
+  eyebrow_not: String
+  eyebrow_not_contains: String
+  eyebrow_not_in: [String]
   headline: String
   headline_contains: String
   headline_exists: Boolean
@@ -3947,6 +3978,7 @@ input cfHeroNestedFilter {
   internalName_not: String
   internalName_not_contains: String
   internalName_not_in: [String]
+  sighting_exists: Boolean
   subline: String
   subline_contains: String
   subline_exists: Boolean

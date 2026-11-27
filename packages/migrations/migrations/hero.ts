@@ -82,5 +82,34 @@ export const getHeroMigration = (): ComponentMigration => ({
                     "A cut-out with a transparent background (PNG or WebP). When set, it is shown over an animated space scene instead of the background image.",
             });
         },
+        6: (migration) => {
+            const hero = migration.editContentType("hero");
+
+            hero.createField("eyebrow")
+                .name("Eyebrow")
+                .type("Symbol")
+                .localized(true)
+                .validations([{ size: { max: 40 } }]);
+
+            hero.moveField("eyebrow").beforeField("headline");
+            hero.changeFieldControl("eyebrow", "builtin", "singleLine", {
+                helpText: "Short label above the headline, e.g. Case file · About.",
+            });
+        },
+        7: (migration) => {
+            const hero = migration.editContentType("hero");
+
+            hero.createField("sighting")
+                .name("Sighting")
+                .type("Link")
+                .linkType("Asset")
+                .validations(imageValidations);
+
+            hero.moveField("sighting").afterField("character");
+            hero.changeFieldControl("sighting", "builtin", "assetLinkEditor", {
+                helpText:
+                    "What the saucer beams up: a small cut-out with a transparent background (PNG or WebP). Only shown when the hero has no background image or character.",
+            });
+        },
     },
 });
