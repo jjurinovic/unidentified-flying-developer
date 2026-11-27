@@ -7,7 +7,8 @@ import { Ufo } from "../../primitives/ufo/Ufo";
 import styles from "./Transmission.module.scss";
 
 export const TRANSMISSION_STORAGE_KEY = "ufd:transmission-received";
-const ARRIVAL_DELAY_MS = 1200;
+const ARRIVAL_SCROLL_RATIO = 0.5;
+const ARRIVAL_FALLBACK_MS = 6000;
 
 type Phase = "waiting" | "arriving" | "leaving" | "gone";
 
@@ -44,8 +45,24 @@ export const Transmission = ({ title, message, acceptLabel, link }: Transmission
         if (wasReceived()) {
             return;
         }
-        const timer = setTimeout(() => setPhase("arriving"), ARRIVAL_DELAY_MS);
-        return () => clearTimeout(timer);
+
+        const onScroll = () => {
+            if (window.scrollY > window.innerHeight * ARRIVAL_SCROLL_RATIO) {
+                arrive();
+            }
+        };
+        const stopWaiting = () => {
+            clearTimeout(timer);
+            window.removeEventListener("scroll", onScroll);
+        };
+        const arrive = () => {
+            stopWaiting();
+            setPhase("arriving");
+        };
+        const timer = setTimeout(arrive, ARRIVAL_FALLBACK_MS);
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return stopWaiting;
     }, []);
 
     const dismiss = () => {

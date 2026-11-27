@@ -19,16 +19,16 @@ const meta = {
         docs: {
             description: {
                 component:
-                    "Arrives once per visitor, a moment after the first page load. The answer is remembered in localStorage; reload the story to see it again.",
+                    "Arrives once per visitor, after they scroll half a screen, or after a few seconds on a page that does not scroll. The answer is remembered in localStorage; reload the story to see it again.",
             },
             story: { inline: false, iframeHeight: 480 },
         },
     },
     decorators: [
         (Story) => (
-            <div style={{ minHeight: "100vh", padding: "2rem" }}>
+            <div style={{ minHeight: "200vh", padding: "2rem" }}>
                 <h1>Sighting report</h1>
-                <p>Wait a second for the transmission to arrive.</p>
+                <p>Scroll down, or wait a few seconds, for the transmission to arrive.</p>
                 <Story />
             </div>
         ),

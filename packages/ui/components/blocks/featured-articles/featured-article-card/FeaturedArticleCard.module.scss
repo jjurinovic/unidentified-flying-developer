@@ -88,6 +88,10 @@
     @include stretched-link;
 }
 
+.titleEnd {
+    white-space: nowrap;
+}
+
 .arrow {
     display: inline-block;
     margin-left: $space-1;
