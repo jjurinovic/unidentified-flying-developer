@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "../../../styles" as *;
 
 .textBlock {
@@ -8,9 +9,9 @@
     max-width: $text-width;
 }
 
-.withTitle {
+.withAside {
     display: grid;
-    gap: $space-3;
+    gap: $space-4;
     padding-block: $space-5 $space-4;
 
     @include up(lg) {
@@ -20,14 +21,63 @@
     }
 }
 
-.title {
-    @include eyebrow;
-    @include eyebrow-reveal;
-
-    margin: 0;
+.aside {
+    display: grid;
+    gap: $space-4;
+    justify-items: start;
 
     @include up(lg) {
         position: sticky;
         top: $header-offset;
     }
+}
+
+.title {
+    @include eyebrow;
+    @include eyebrow-reveal;
+
+    margin: 0;
+}
+
+.photo {
+    width: min(100%, 14rem);
+    margin: 0 0 0 $space-2;
+    padding: $space-2 $space-2 $space-3;
+    border-radius: $radius-sm;
+    background: $color-text;
+    box-shadow:
+        0 $space-3 $space-5 color.change($color-bg, $alpha: 0.6),
+        0 0 $space-5 color.change($color-accent, $alpha: 0.12);
+    rotate: -4deg;
+    transition: rotate $transition-base;
+
+    &:hover {
+        rotate: -1deg;
+    }
+
+    @include up(lg) {
+        justify-self: center;
+        width: min(100%, 18rem);
+        margin-left: 0;
+    }
+
+    @include reduced-motion {
+        transition: none;
+    }
+}
+
+.photoImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.caption {
+    margin-top: $space-2;
+    color: $color-bg;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    text-align: center;
 }

@@ -1,5 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { richTextValidations, richTextWithTablesValidations } from "./shared.ts";
+import { imageValidations, richTextValidations, richTextWithTablesValidations } from "./shared.ts";
 
 export const getTextBlockMigration = (): ComponentMigration => ({
     component: "textBlock",
@@ -41,6 +41,30 @@ export const getTextBlockMigration = (): ComponentMigration => ({
             textBlock.moveField("title").beforeField("body");
             textBlock.changeFieldControl("title", "builtin", "singleLine", {
                 helpText: "Optional. Shown as a label next to the text, like other blocks.",
+            });
+        },
+        5: (migration) => {
+            const textBlock = migration.editContentType("textBlock");
+
+            textBlock
+                .createField("image")
+                .name("Image")
+                .type("Link")
+                .linkType("Asset")
+                .validations(imageValidations);
+            textBlock
+                .createField("imageCaption")
+                .name("Image caption")
+                .type("Symbol")
+                .localized(true);
+
+            textBlock.moveField("image").afterField("title");
+            textBlock.moveField("imageCaption").afterField("image");
+            textBlock.changeFieldControl("image", "builtin", "assetLinkEditor", {
+                helpText: "Optional. Shown as a tilted instant photo next to the text.",
+            });
+            textBlock.changeFieldControl("imageCaption", "builtin", "singleLine", {
+                helpText: "Written under the photo, e.g. Exhibit A. Unconfirmed.",
             });
         },
     },

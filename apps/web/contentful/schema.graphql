@@ -623,6 +623,8 @@ type AssetLinkingCollections {
   heroCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): HeroCursorCollection
   imageWithFocalPointCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): ImageWithFocalPointCollection
   imageWithFocalPointCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): ImageWithFocalPointCursorCollection
+  textBlockCollection(limit: Int = 100, locale: String, preview: Boolean, skip: Int = 0, useFallbackLocale: Boolean): TextBlockCollection
+  textBlockCursorCollection(limit: Int = 100, locale: String, pageNext: String, pagePrev: String, preview: Boolean, useFallbackLocale: Boolean): TextBlockCursorCollection
 }
 
 enum AssetOrder {
@@ -3450,6 +3452,8 @@ type TextBlock implements Entry & _Node {
   _id: ID!
   body(locale: String, useFallbackLocale: Boolean): TextBlockBody
   contentfulMetadata: ContentfulMetadata!
+  image(locale: String, preview: Boolean, useFallbackLocale: Boolean): Asset
+  imageCaption(locale: String, useFallbackLocale: Boolean): String
   internalName(locale: String, useFallbackLocale: Boolean): String
   linkedFrom(allowedLocales: [String]): TextBlockLinkingCollections
   sys: Sys!
@@ -3516,6 +3520,14 @@ input TextBlockFilter {
   body_exists: Boolean
   body_not_contains: String
   contentfulMetadata: ContentfulMetadataFilter
+  imageCaption: String
+  imageCaption_contains: String
+  imageCaption_exists: Boolean
+  imageCaption_in: [String]
+  imageCaption_not: String
+  imageCaption_not_contains: String
+  imageCaption_not_in: [String]
+  image_exists: Boolean
   internalName: String
   internalName_contains: String
   internalName_exists: Boolean
@@ -3571,6 +3583,8 @@ enum TextBlockLinkingCollectionsPageCursorCollectionOrder {
 }
 
 enum TextBlockOrder {
+  imageCaption_ASC
+  imageCaption_DESC
   internalName_ASC
   internalName_DESC
   sys_firstPublishedAt_ASC

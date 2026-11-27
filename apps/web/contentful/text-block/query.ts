@@ -10,6 +10,10 @@ export const TextBlockQuery = graphql(
                     id
                 }
                 title
+                image {
+                    ...Image
+                }
+                imageCaption
                 body {
                     json
                     links {
