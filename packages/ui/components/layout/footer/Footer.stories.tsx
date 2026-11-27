@@ -30,7 +30,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Minimal: Story = {
-    args: { tagline: undefined, note: undefined, disclaimer: undefined, navigation: [], socialLinks: [] },
+    args: {
+        tagline: undefined,
+        note: undefined,
+        disclaimer: undefined,
+        navigation: [],
+        socialLinks: [],
+    },
 };
 
 export const Mobile: Story = {

@@ -1,7 +1,6 @@
 {
     "extends": "@ufd/typescript-config/nextjs.json",
     "compilerOptions": {
-        "baseUrl": ".",
         "paths": {
             "@/*": ["./*"]
         },
