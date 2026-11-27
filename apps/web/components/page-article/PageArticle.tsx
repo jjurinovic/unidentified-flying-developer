@@ -12,12 +12,20 @@ export interface PageArticleProps {
     publishedAt?: string;
     author?: string;
     category?: string;
+    tags?: string[];
     coverImage?: ImageData;
     content: RichTextNode[];
     backHref?: string;
     next?: { title: string; href: string };
     inspect?: Inspect<
-        "title" | "teaser" | "publishedAt" | "author" | "category" | "coverImage" | "content"
+        | "title"
+        | "teaser"
+        | "publishedAt"
+        | "author"
+        | "category"
+        | "tags"
+        | "coverImage"
+        | "content"
     >;
 }
 
@@ -27,6 +35,7 @@ export const PageArticle = ({
     publishedAt,
     author,
     category,
+    tags = [],
     coverImage,
     content,
     backHref,
@@ -76,6 +85,15 @@ export const PageArticle = ({
                 <div className={styles.body} {...inspect?.content}>
                     <RichText content={content} />
                 </div>
+                {tags.length > 0 && (
+                    <ul className={styles.tags} aria-label="Tags" {...inspect?.tags}>
+                        {tags.map((tag) => (
+                            <li key={tag} className={styles.tag}>
+                                {tag}
+                            </li>
+                        ))}
+                    </ul>
+                )}
                 {backHref && (
                     <div className={styles.nav}>
                         <PageNav

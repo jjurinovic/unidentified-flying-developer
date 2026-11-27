@@ -14,6 +14,7 @@ export const ArticleQuery = graphql(
                     title
                     teaser
                     publishedAt
+                    tags
                     cover {
                         ...FocalImage
                     }

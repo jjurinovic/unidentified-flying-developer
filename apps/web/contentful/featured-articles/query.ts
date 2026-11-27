@@ -17,7 +17,14 @@ export const FeaturedArticlesQuery = graphql(
                         title
                         slug
                         teaser
-                        tags
+                        publishedAt
+                        category {
+                            sys {
+                                id
+                            }
+                            name
+                            slug
+                        }
                         cover {
                             ...FocalImage
                         }

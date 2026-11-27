@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatDate } from "../../../../utils/format";
 import { Image, type ImageData } from "../../../primitives/image/Image";
 import type { Inspect } from "../../../../utils/inspect";
 import { splitLastWord } from "../../../../utils/text";
@@ -9,8 +10,9 @@ export interface FeaturedArticleCardProps {
     href: string;
     teaser?: string;
     image?: ImageData;
-    tags: string[];
-    inspect?: Inspect<"title" | "teaser" | "image" | "tags">;
+    publishedAt?: string;
+    category?: { name: string; slug: string };
+    inspect?: Inspect<"title" | "teaser" | "image" | "publishedAt" | "category">;
 }
 
 interface Props extends FeaturedArticleCardProps {
@@ -22,7 +24,8 @@ export const FeaturedArticleCard = ({
     href,
     teaser,
     image,
-    tags,
+    publishedAt,
+    category,
     sizes,
     inspect,
 }: Props) => {
@@ -46,14 +49,23 @@ export const FeaturedArticleCard = ({
                 )}
             </div>
             <div className={styles.body}>
-                {tags.length > 0 && (
-                    <ul className={styles.tags} aria-label="Tags" {...inspect?.tags}>
-                        {tags.map((tag) => (
-                            <li key={tag} className={styles.tag}>
-                                {tag}
-                            </li>
-                        ))}
-                    </ul>
+                {(category || publishedAt) && (
+                    <p className={styles.meta}>
+                        {category && (
+                            <span className={styles.category} {...inspect?.category}>
+                                {category.name}
+                            </span>
+                        )}
+                        {publishedAt && (
+                            <time
+                                dateTime={publishedAt}
+                                className={styles.date}
+                                {...inspect?.publishedAt}
+                            >
+                                {formatDate(publishedAt)}
+                            </time>
+                        )}
+                    </p>
                 )}
                 <h3 className={styles.title} {...inspect?.title}>
                     <Link href={href} className={styles.link}>

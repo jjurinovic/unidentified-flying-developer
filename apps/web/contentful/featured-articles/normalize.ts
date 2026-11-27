@@ -27,12 +27,17 @@ export const normalizeFeaturedArticles = (
                           href: articlePath(article.slug),
                           teaser: article.teaser ?? undefined,
                           image: normalizeFocalImage(article.cover),
-                          tags: (article.tags ?? []).flatMap((tag) => (tag ? [tag] : [])),
+                          publishedAt: article.publishedAt ?? undefined,
+                          category:
+                              article.category?.name && article.category.slug
+                                  ? { name: article.category.name, slug: article.category.slug }
+                                  : undefined,
                           inspect: inspectFields(preview, article.sys.id, {
                               title: "title",
                               teaser: "teaser",
                               image: "cover",
-                              tags: "tags",
+                              publishedAt: "publishedAt",
+                              category: "category",
                           }),
                       },
                   ]

@@ -5,6 +5,10 @@ import { BeamMeUp } from "./beam-me-up/BeamMeUp";
 import { FooterNotice } from "./footer-notice/FooterNotice";
 import styles from "./Footer.module.scss";
 
+export interface SocialLink extends NavigationItem {
+    profile?: boolean;
+}
+
 export interface FooterProps {
     siteName: string;
     tagline?: string;
@@ -14,7 +18,7 @@ export interface FooterProps {
     privacy?: string;
     year: number;
     navigation: NavigationItem[];
-    socialLinks: NavigationItem[];
+    socialLinks: SocialLink[];
 }
 
 const splitLastSentence = (text: string) => {
@@ -89,7 +93,11 @@ export const Footer = ({
                                                 <a
                                                     href={item.href}
                                                     target="_blank"
-                                                    rel="noreferrer me"
+                                                    rel={
+                                                        item.profile
+                                                            ? "noreferrer me"
+                                                            : "noreferrer"
+                                                    }
                                                     className={styles.link}
                                                 >
                                                     {item.label}

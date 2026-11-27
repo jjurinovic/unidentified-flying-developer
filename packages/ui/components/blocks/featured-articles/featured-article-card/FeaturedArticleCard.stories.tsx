@@ -10,7 +10,8 @@ const meta = {
         href: "/blog/abducted-by-a-race-condition",
         teaser: "Two requests left at 03:14. Only one came back.",
         image: ufoImage,
-        tags: ["Node", "GraphQL"],
+        category: { name: "Close encounters", slug: "close-encounters" },
+        publishedAt: "2026-06-12",
         sizes: "360px",
     },
     decorators: [
@@ -29,4 +30,4 @@ export const Default: Story = {};
 
 export const WithoutImage: Story = { args: { image: undefined } };
 
-export const WithoutTags: Story = { args: { tags: [] } };
+export const WithoutMeta: Story = { args: { category: undefined, publishedAt: undefined } };

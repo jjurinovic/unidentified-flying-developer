@@ -1,4 +1,4 @@
-import type { FooterProps } from "@ufd/ui/layout/footer/Footer";
+import type { FooterProps, SocialLink } from "@ufd/ui/layout/footer/Footer";
 import type { HeaderProps } from "@ufd/ui/layout/header/Header";
 import type { Metadata } from "next";
 import type { ResultOf } from "../graphql";
@@ -22,19 +22,16 @@ const SOCIAL_LABELS: Record<string, string> = {
 
 const REPOSITORY_HOSTS = new Set(["github.com", "gitlab.com"]);
 
-const socialLabel = ({ hostname, pathname }: URL) => {
-    const host = hostname.replace(/^www\./, "");
-    const segments = pathname.split("/").filter(Boolean);
-
-    if (REPOSITORY_HOSTS.has(host) && segments.length >= 2) {
-        return "Source code";
-    }
-    return SOCIAL_LABELS[host] ?? host;
-};
-
-const socialLink = (url: string) => {
+const socialLink = (url: string): SocialLink | null => {
     try {
-        return { label: socialLabel(new URL(url)), href: url };
+        const { hostname, pathname } = new URL(url);
+        const host = hostname.replace(/^www\./, "");
+        const isRepository =
+            REPOSITORY_HOSTS.has(host) && pathname.split("/").filter(Boolean).length >= 2;
+
+        return isRepository
+            ? { label: "Source code", href: url }
+            : { label: SOCIAL_LABELS[host] ?? host, href: url, profile: true };
     } catch {
         return null;
     }

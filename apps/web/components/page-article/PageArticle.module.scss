@@ -74,6 +74,25 @@ $cover-width: calc(#{$text-width} + 2 * #{$space-6});
     margin-inline: auto;
 }
 
+.tags {
+    @include reset-list;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+    max-width: $text-width;
+    margin: $space-5 auto 0;
+}
+
+.tag {
+    padding: $space-1 $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius-full;
+    color: $color-muted;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+}
+
 .nav {
     max-width: $text-width;
     margin: $space-6 auto 0;

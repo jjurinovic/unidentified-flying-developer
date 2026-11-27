@@ -45,6 +45,7 @@ export const normalizeArticle = (
             publishedAt: article.publishedAt ?? undefined,
             author: article.author?.name ?? undefined,
             category: article.category?.name ?? undefined,
+            tags: (article.tags ?? []).flatMap((tag) => (tag ? [tag] : [])),
             coverImage,
             content: normalizeRichText(article.body),
             inspect: inspectFields(preview, article.sys.id, {
@@ -53,6 +54,7 @@ export const normalizeArticle = (
                 publishedAt: "publishedAt",
                 author: "author",
                 category: "category",
+                tags: "tags",
                 coverImage: "cover",
                 content: "body",
             }),

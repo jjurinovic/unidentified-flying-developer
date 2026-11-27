@@ -62,20 +62,31 @@
     padding: $space-4;
 }
 
-.tags {
+.meta {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-1;
-    @include reset-list;
+    gap: $space-2;
+    align-items: baseline;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-sm;
 }
 
-.tag {
-    padding: $space-1 $space-2;
-    border: 1px solid $color-border;
-    border-radius: $radius-full;
-    color: $color-muted;
+.category {
+    color: $color-accent;
     font-family: $font-family-mono;
-    font-size: $font-size-sm;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    + .date::before {
+        content: "·";
+        margin-right: $space-2;
+        color: $color-accent;
+    }
+}
+
+.date {
+    color: $color-muted;
 }
 
 .title {
