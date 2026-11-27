@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { Checkbox } from "../../../primitives/checkbox/Checkbox";
 import type { QuestionAction, QuestionField, QuestionFormState } from "../AskTheAlien";
 import styles from "./QuestionForm.module.scss";
 
@@ -72,19 +73,21 @@ export const QuestionForm = ({ action }: QuestionFormProps) => {
 
             <label className={styles.field}>
                 <span className={styles.label}>Your question</span>
-                <textarea
-                    name="question"
-                    className={styles.textarea}
-                    required
-                    maxLength={QUESTION_MAX_LENGTH}
-                    rows={4}
-                    defaultValue={values.question}
-                    onChange={(event) => setLength(event.currentTarget.value.length)}
-                    aria-invalid={Boolean(errorFor("question"))}
-                    aria-describedby={describedBy("question", `${id}-question-count`)}
-                />
-                <span id={`${id}-question-count`} className={styles.count}>
-                    {length}/{QUESTION_MAX_LENGTH}
+                <span className={styles.textareaWrap}>
+                    <textarea
+                        name="question"
+                        className={styles.textarea}
+                        required
+                        maxLength={QUESTION_MAX_LENGTH}
+                        rows={4}
+                        defaultValue={values.question}
+                        onChange={(event) => setLength(event.currentTarget.value.length)}
+                        aria-invalid={Boolean(errorFor("question"))}
+                        aria-describedby={describedBy("question", `${id}-question-count`)}
+                    />
+                    <span id={`${id}-question-count`} className={styles.count}>
+                        {length}/{QUESTION_MAX_LENGTH}
+                    </span>
                 </span>
                 {fieldError("question")}
             </label>
@@ -119,28 +122,18 @@ export const QuestionForm = ({ action }: QuestionFormProps) => {
                         aria-describedby={describedBy("email", `${id}-email-hint`)}
                     />
                     <span id={`${id}-email-hint`} className={styles.hint}>
-                        Only for replying to you. Never shown.
+                        Never shown on the site.
                     </span>
                     {fieldError("email")}
                 </label>
             </div>
 
-            <label className={styles.checkbox}>
-                <input
-                    type="checkbox"
-                    name="keepPrivate"
-                    className={styles.checkboxInput}
-                    defaultChecked={Boolean(values.keepPrivate)}
-                    aria-describedby={`${id}-private-hint`}
-                />
-                <span className={styles.checkboxText}>
-                    <span className={styles.label}>Keep this transmission private</span>
-                    <span id={`${id}-private-hint`} className={styles.hint}>
-                        For projects and job offers. Never shown in the log, the reply goes to your
-                        email.
-                    </span>
-                </span>
-            </label>
+            <Checkbox
+                name="keepPrivate"
+                defaultChecked={Boolean(values.keepPrivate)}
+                label="Keep this transmission private"
+                hint="For projects and job offers. Never shown in the log, the reply goes to your email."
+            />
 
             <div className={styles.trap} aria-hidden="true">
                 <label>

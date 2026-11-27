@@ -4,7 +4,7 @@
 .form,
 .success {
     display: grid;
-    gap: $space-3;
+    gap: $space-4;
     padding: $space-4;
     border: 1px solid $color-border;
     border-radius: $radius-lg;
@@ -49,17 +49,27 @@
 }
 
 .optional,
-.hint,
-.count {
+.hint {
     color: $color-muted;
     font-size: $font-size-sm;
     font-weight: $font-weight-regular;
 }
 
+.textareaWrap {
+    position: relative;
+    display: grid;
+}
+
 .count {
-    justify-self: end;
+    position: absolute;
+    right: $space-5;
+    bottom: $space-2;
+    color: $color-muted;
     font-family: $font-family-mono;
+    font-size: $font-size-xs;
     font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+    pointer-events: none;
 }
 
 .input,
@@ -77,6 +87,7 @@
 }
 
 .textarea {
+    padding-bottom: $space-4;
     font-family: $font-family-mono;
     resize: vertical;
 }
@@ -84,31 +95,6 @@
 .error {
     color: $color-error;
     font-size: $font-size-sm;
-}
-
-.checkbox {
-    display: flex;
-    gap: $space-3;
-    align-items: flex-start;
-    cursor: pointer;
-}
-
-.checkboxInput {
-    flex-shrink: 0;
-    width: $space-3;
-    height: $space-3;
-    margin: 0.2em 0 0;
-    accent-color: $color-accent;
-    cursor: pointer;
-
-    &:focus-visible {
-        @include focus-ring;
-    }
-}
-
-.checkboxText {
-    display: grid;
-    gap: $space-1;
 }
 
 .trap {
