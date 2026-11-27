@@ -1,6 +1,33 @@
 @use "../../../styles" as *;
 
 .textBlock {
-    max-width: $text-width;
     padding-block: $space-4;
+}
+
+.body {
+    max-width: $text-width;
+}
+
+.withTitle {
+    display: grid;
+    gap: $space-3;
+    padding-block: $space-5 $space-4;
+
+    @include up(lg) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
+        gap: $space-5;
+    }
+}
+
+.title {
+    @include eyebrow;
+    @include eyebrow-reveal;
+
+    margin: 0;
+
+    @include up(lg) {
+        position: sticky;
+        top: $header-offset;
+    }
 }

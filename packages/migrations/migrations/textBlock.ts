@@ -33,5 +33,15 @@ export const getTextBlockMigration = (): ComponentMigration => ({
                 .editField("body")
                 .validations(richTextWithTablesValidations);
         },
+        4: (migration) => {
+            const textBlock = migration.editContentType("textBlock");
+
+            textBlock.createField("title").name("Title").type("Symbol").localized(true);
+
+            textBlock.moveField("title").beforeField("body");
+            textBlock.changeFieldControl("title", "builtin", "singleLine", {
+                helpText: "Optional. Shown as a label next to the text, like other blocks.",
+            });
+        },
     },
 });

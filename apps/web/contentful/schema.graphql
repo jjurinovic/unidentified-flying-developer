@@ -3453,6 +3453,7 @@ type TextBlock implements Entry & _Node {
   internalName(locale: String, useFallbackLocale: Boolean): String
   linkedFrom(allowedLocales: [String]): TextBlockLinkingCollections
   sys: Sys!
+  title(locale: String, useFallbackLocale: Boolean): String
 }
 
 type TextBlockBody {
@@ -3523,6 +3524,13 @@ input TextBlockFilter {
   internalName_not_contains: String
   internalName_not_in: [String]
   sys: SysFilter
+  title: String
+  title_contains: String
+  title_exists: Boolean
+  title_in: [String]
+  title_not: String
+  title_not_contains: String
+  title_not_in: [String]
 }
 
 type TextBlockLinkingCollections {
@@ -3573,6 +3581,8 @@ enum TextBlockOrder {
   sys_publishedAt_DESC
   sys_publishedVersion_ASC
   sys_publishedVersion_DESC
+  title_ASC
+  title_DESC
 }
 
 """

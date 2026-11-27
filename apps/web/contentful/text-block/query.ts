@@ -9,6 +9,7 @@ export const TextBlockQuery = graphql(
                 sys {
                     id
                 }
+                title
                 body {
                     json
                     links {
