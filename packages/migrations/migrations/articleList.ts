@@ -53,5 +53,20 @@ export const getArticleListMigration = (): ComponentMigration => ({
         3: (migration) => {
             migration.editContentType("articleList").name("🧱 Block › Article list");
         },
+        4: (migration) => {
+            const articleList = migration.editContentType("articleList");
+
+            articleList
+                .createField("pageSize")
+                .name("Page size")
+                .type("Integer")
+                .validations([{ range: { min: 1, max: 24 } }]);
+
+            articleList.moveField("pageSize").afterField("limit");
+            articleList.changeFieldControl("pageSize", "builtin", "numberEditor", {
+                helpText:
+                    "How many articles to show before the Show more button. Leave empty to show all at once.",
+            });
+        },
     },
 });

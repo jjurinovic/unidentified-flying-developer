@@ -72,5 +72,6 @@ export const getArticleList = async (id: string): Promise<ArticleListProps | nul
         inspect: settings.inspect,
         articles,
         filters: showFilter ? categoriesIn(articles) : undefined,
+        pageSize: settings.pageSize,
     };
 };

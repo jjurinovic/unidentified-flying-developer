@@ -274,6 +274,7 @@ type ArticleList implements Entry & _Node {
   internalName(locale: String, useFallbackLocale: Boolean): String
   limit(locale: String, useFallbackLocale: Boolean): Int
   linkedFrom(allowedLocales: [String]): ArticleListLinkingCollections
+  pageSize(locale: String, useFallbackLocale: Boolean): Int
   showCategoryFilter(locale: String, useFallbackLocale: Boolean): Boolean
   sys: Sys!
   title(locale: String, useFallbackLocale: Boolean): String
@@ -314,6 +315,15 @@ input ArticleListFilter {
   limit_lte: Int
   limit_not: Int
   limit_not_in: [Int]
+  pageSize: Int
+  pageSize_exists: Boolean
+  pageSize_gt: Int
+  pageSize_gte: Int
+  pageSize_in: [Int]
+  pageSize_lt: Int
+  pageSize_lte: Int
+  pageSize_not: Int
+  pageSize_not_in: [Int]
   showCategoryFilter: Boolean
   showCategoryFilter_exists: Boolean
   showCategoryFilter_not: Boolean
@@ -369,6 +379,8 @@ enum ArticleListOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  pageSize_ASC
+  pageSize_DESC
   showCategoryFilter_ASC
   showCategoryFilter_DESC
   sys_firstPublishedAt_ASC
@@ -987,6 +999,8 @@ enum CategoryLinkingCollectionsArticleListCollectionOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  pageSize_ASC
+  pageSize_DESC
   showCategoryFilter_ASC
   showCategoryFilter_DESC
   sys_firstPublishedAt_ASC
@@ -1006,6 +1020,8 @@ enum CategoryLinkingCollectionsArticleListCursorCollectionOrder {
   internalName_DESC
   limit_ASC
   limit_DESC
+  pageSize_ASC
+  pageSize_DESC
   showCategoryFilter_ASC
   showCategoryFilter_DESC
   sys_firstPublishedAt_ASC

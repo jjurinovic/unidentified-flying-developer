@@ -15,4 +15,8 @@ export const Default: Story = {};
 
 export const WithCategoryFilter: Story = { args: { title: undefined, filters: categoryFilters } };
 
+export const WithShowMore: Story = {
+    args: { title: undefined, filters: categoryFilters, pageSize: 2 },
+};
+
 export const Empty: Story = { args: { articles: [] } };

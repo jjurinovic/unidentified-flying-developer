@@ -7,10 +7,17 @@ export interface ArticleListProps {
     title?: string;
     articles: ArticleCardProps[];
     filters?: CategoryFilter[];
+    pageSize?: number;
     inspect?: Inspect<"title">;
 }
 
-export const ArticleList = ({ title, articles, filters = [], inspect }: ArticleListProps) => (
+export const ArticleList = ({
+    title,
+    articles,
+    filters = [],
+    pageSize,
+    inspect,
+}: ArticleListProps) => (
     <section className={styles.articleList}>
         {title && (
             <h2 className={styles.title} {...inspect?.title}>
@@ -21,8 +28,8 @@ export const ArticleList = ({ title, articles, filters = [], inspect }: ArticleL
             <p className={styles.empty}>
                 No articles yet. The developer is presumably still in orbit.
             </p>
-        ) : filters.length > 1 ? (
-            <ArticleFilter articles={articles} filters={filters} />
+        ) : filters.length > 1 || (pageSize && pageSize < articles.length) ? (
+            <ArticleFilter articles={articles} filters={filters} pageSize={pageSize} />
         ) : (
             <div className={styles.grid}>
                 {articles.map((article) => (

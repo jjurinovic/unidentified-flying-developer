@@ -8,6 +8,7 @@ export const ArticleListFragment = graphql(`
         }
         title
         limit
+        pageSize
         showCategoryFilter
         category {
             sys {

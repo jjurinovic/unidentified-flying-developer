@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Image, type ImageData } from "../../../primitives/image/Image";
 import type { Inspect } from "../../../../utils/inspect";
+import { splitLastWord } from "../../../../utils/text";
 import styles from "./FeaturedArticleCard.module.scss";
 
 export interface FeaturedArticleCardProps {
@@ -15,11 +16,6 @@ export interface FeaturedArticleCardProps {
 interface Props extends FeaturedArticleCardProps {
     sizes: string;
 }
-
-const splitLastWord = (text: string): [string, string] => {
-    const index = text.lastIndexOf(" ") + 1;
-    return [text.slice(0, index), text.slice(index)];
-};
 
 export const FeaturedArticleCard = ({
     title,

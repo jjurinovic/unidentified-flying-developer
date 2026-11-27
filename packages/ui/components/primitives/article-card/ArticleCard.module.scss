@@ -1,34 +1,111 @@
+@use "sass:color";
 @use "../../../styles" as *;
 
 .card {
     position: relative;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
     background: $color-surface;
-    transition: transform $transition-fast;
+    transition: border-color $transition-base;
 
-    &:hover {
-        transform: translateY(-2px);
+    &:has(.link:hover),
+    &:has(.link:focus-visible) {
+        border-color: color.change($color-accent, $alpha: 0.5);
+    }
+
+    &:has(.link:focus-visible) {
+        @include focus-ring;
+    }
+
+    &[hidden] {
+        display: none;
     }
 }
 
-.image {
-    display: block;
-    width: 100%;
-    height: auto;
+.media {
+    position: relative;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: $color-bg;
+}
+
+.image {
     object-fit: cover;
+    transition: scale $transition-base;
+
+    .card:has(.link:hover) & {
+        scale: 1.04;
+    }
+
+    @include reduced-motion {
+        transition: none;
+    }
+}
+
+.placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    justify-items: center;
+    padding-top: $space-4;
+    background:
+        radial-gradient(1px 1px at 15% 25%, $color-text, transparent),
+        radial-gradient(1px 1px at 80% 20%, color.change($color-text, $alpha: 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 65% 70%, $color-text, transparent),
+        radial-gradient(1px 1px at 30% 80%, color.change($color-accent, $alpha: 0.8), transparent),
+        radial-gradient(1px 1px at 90% 85%, color.change($color-text, $alpha: 0.5), transparent),
+        radial-gradient(
+            circle at 50% 30%,
+            color.change($color-accent, $alpha: 0.16),
+            transparent 60%
+        );
+}
+
+.ufo {
+    position: relative;
+    width: $space-6;
+    transition: translate $transition-base;
+
+    .card:has(.link:hover) & {
+        translate: 0 (-$space-1);
+    }
+
+    @include reduced-motion {
+        transition: none;
+    }
+}
+
+.beam {
+    position: absolute;
+    top: calc(#{$space-4} + #{$space-5} * 0.6);
+    bottom: 0;
+    left: 50%;
+    width: $space-6 * 1.5;
+    translate: -50% 0;
+    background: linear-gradient(
+        to bottom,
+        color.change($color-accent, $alpha: 0.3),
+        color.change($color-accent, $alpha: 0)
+    );
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
 }
 
 .body {
     display: grid;
+    flex: 1;
+    align-content: start;
     gap: $space-2;
-    padding: $space-3;
+    padding: $space-3 $space-4 $space-4;
 }
 
 .meta {
-    display: grid;
-    gap: $space-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    align-items: baseline;
     margin: 0;
     color: $color-muted;
     font-size: $font-size-sm;
@@ -39,6 +116,12 @@
     font-family: $font-family-mono;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+
+    + .date::before {
+        content: "·";
+        margin-right: $space-2;
+        color: $color-accent;
+    }
 }
 
 .date {
@@ -48,14 +131,26 @@
 .title {
     margin: 0;
     font-size: $font-size-xl;
+    line-height: $line-height-heading;
 }
 
 .link {
     @include stretched-link;
 }
 
-.card:has(.link:focus-visible) {
-    @include focus-ring;
+.titleEnd {
+    white-space: nowrap;
+}
+
+.arrow {
+    display: inline-block;
+    margin-left: $space-1;
+    color: $color-accent;
+    transition: translate $transition-fast;
+
+    .link:hover & {
+        translate: 2px 0;
+    }
 }
 
 .teaser {

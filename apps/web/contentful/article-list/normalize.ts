@@ -23,6 +23,7 @@ import {
 export interface ArticleListSettings {
     title?: string;
     limit?: number;
+    pageSize?: number;
     categoryId?: string;
     showCategoryFilter: boolean;
     inspect?: Inspect<"title">;
@@ -41,6 +42,7 @@ export const normalizeArticleListSettings = (
     return {
         title: block.title ?? undefined,
         limit: block.limit ?? undefined,
+        pageSize: block.pageSize ?? undefined,
         categoryId: block.category?.sys.id,
         showCategoryFilter: Boolean(block.showCategoryFilter),
         inspect: inspectFields(preview, block.sys.id, { title: "title" }),

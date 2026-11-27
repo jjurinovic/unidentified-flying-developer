@@ -13,7 +13,7 @@
 
     > * {
         @include reveal;
-        @include reveal-stagger(4);
+        @include reveal-stagger(3);
     }
 }
 
