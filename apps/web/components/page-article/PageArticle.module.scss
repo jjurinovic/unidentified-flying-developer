@@ -73,3 +73,8 @@ $cover-width: calc(#{$text-width} + 2 * #{$space-6});
     max-width: $text-width;
     margin-inline: auto;
 }
+
+.nav {
+    max-width: $text-width;
+    margin: $space-6 auto 0;
+}

@@ -3,6 +3,7 @@ import { PageDefault } from "@/components/page-default/PageDefault";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPageEntry } from "@/contentful/page/fetch";
+import { withSiteMetadata } from "@/lib/metadata";
 import { markdownPath, pagePath, pageSlugFromSegments } from "@/lib/routes";
 import { pageParams } from "@/lib/static-params";
 
@@ -23,10 +24,10 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
         return {};
     }
 
-    return {
+    return withSiteMetadata({
         ...page.metadata,
         alternates: { types: { "text/markdown": markdownPath(pagePath(slug)) } },
-    };
+    });
 };
 
 const ContentPage = async ({ params }: Props) => {

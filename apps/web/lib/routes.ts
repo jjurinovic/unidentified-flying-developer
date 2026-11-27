@@ -4,9 +4,11 @@ export const CONTACT_PATH = "/contact";
 
 export const MISSIONS_PATH = "/missions";
 
+export const BLOG_PATH = "/blog";
+
 export const pagePath = (slug: string): string => (slug === HOME_SLUG ? "/" : `/${slug}`);
 
-export const articlePath = (slug: string): string => `/blog/${slug}`;
+export const articlePath = (slug: string): string => `${BLOG_PATH}/${slug}`;
 
 export const missionPath = (slug: string): string => `${MISSIONS_PATH}/${slug}`;
 

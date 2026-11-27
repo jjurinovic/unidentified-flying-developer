@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { readFragment, type FragmentOf } from "../graphql";
-import type { FocalPoint } from "@ufd/ui/primitives/image/Image";
+import type { FocalPoint, ImageData } from "@ufd/ui/primitives/image/Image";
 import { normalizeFocalImage } from "../shared/image";
 import { SeoFragment } from "./query";
 
@@ -29,10 +29,10 @@ const shareImageUrl = (src: string, focalPoint: FocalPoint | undefined): string 
 
 export const normalizeSeo = (
     data: FragmentOf<typeof SeoFragment> | null | undefined,
-    fallback: { title?: string | null; description?: string | null } = {},
+    fallback: { title?: string | null; description?: string | null; image?: ImageData } = {},
 ): Metadata => {
     const seo = readFragment(SeoFragment, data);
-    const image = normalizeFocalImage(seo?.shareImage);
+    const image = normalizeFocalImage(seo?.shareImage) ?? fallback.image;
     const title = seo?.title || fallback.title;
     const description = seo?.description || fallback.description;
     const metadata: Metadata = {};

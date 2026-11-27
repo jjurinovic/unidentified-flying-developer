@@ -5,7 +5,8 @@ import { normalizeSeo } from "../seo/normalize";
 import { normalizeFocalImage } from "../shared/image";
 import { inspectFields } from "../shared/inspect";
 import { normalizeRichText } from "../shared/rich-text";
-import type { ArticleQuery } from "./query";
+import { articlePath } from "@/lib/routes";
+import type { ArticleOrderQuery, ArticleQuery } from "./query";
 import {
     markdownBlocks,
     markdownDate,
@@ -14,6 +15,11 @@ import {
     markdownMeta,
     richTextToMarkdown,
 } from "../shared/markdown";
+
+export interface ArticleLink {
+    title: string;
+    href: string;
+}
 
 export interface Article {
     content: PageArticleProps;
@@ -30,6 +36,8 @@ export const normalizeArticle = (
         return null;
     }
 
+    const coverImage = normalizeFocalImage(article.cover);
+
     return {
         content: {
             title: article.title,
@@ -37,7 +45,7 @@ export const normalizeArticle = (
             publishedAt: article.publishedAt ?? undefined,
             author: article.author?.name ?? undefined,
             category: article.category?.name ?? undefined,
-            coverImage: normalizeFocalImage(article.cover),
+            coverImage,
             content: normalizeRichText(article.body),
             inspect: inspectFields(preview, article.sys.id, {
                 title: "title",
@@ -52,8 +60,26 @@ export const normalizeArticle = (
         metadata: normalizeSeo(article.seo, {
             title: article.title,
             description: article.teaser,
+            image: coverImage,
         }),
     };
+};
+
+export const normalizeNextArticle = (
+    data: ResultOf<typeof ArticleOrderQuery>,
+    slug: string,
+): ArticleLink | undefined => {
+    const articles = (data.articleCollection?.items ?? []).flatMap((article) =>
+        article?.title && article.slug ? [{ title: article.title, slug: article.slug }] : [],
+    );
+    const index = articles.findIndex((article) => article.slug === slug);
+    const next = articles[(index + 1) % articles.length];
+
+    if (index < 0 || articles.length < 2 || !next) {
+        return undefined;
+    }
+
+    return { title: next.title, href: articlePath(next.slug) };
 };
 
 export const articleToMarkdown = ({

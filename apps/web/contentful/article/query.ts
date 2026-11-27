@@ -53,3 +53,17 @@ export const ArticleQuery = graphql(
     `,
     [FocalImageFragment, ImageFragment, LinkTargetFragment, SeoFragment],
 );
+
+export const ArticleOrderQuery = graphql(`
+    query ArticleOrder($preview: Boolean!) {
+        articleCollection(limit: 100, order: [publishedAt_DESC], preview: $preview) {
+            items {
+                sys {
+                    id
+                }
+                title
+                slug
+            }
+        }
+    }
+`);

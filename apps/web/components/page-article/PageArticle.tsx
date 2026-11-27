@@ -1,5 +1,6 @@
 import { AbductionTransition } from "@ufd/ui/features/abduction-transition/AbductionTransition";
 import { formatDate } from "@ufd/ui/utils/format";
+import { PageNav } from "@ufd/ui/primitives/page-nav/PageNav";
 import { Image as ResponsiveImage, type ImageData } from "@ufd/ui/primitives/image/Image";
 import { RichText, type RichTextNode } from "@ufd/ui/primitives/rich-text/RichText";
 import type { Inspect } from "@ufd/ui/utils/inspect";
@@ -13,6 +14,8 @@ export interface PageArticleProps {
     category?: string;
     coverImage?: ImageData;
     content: RichTextNode[];
+    backHref?: string;
+    next?: { title: string; href: string };
     inspect?: Inspect<
         "title" | "teaser" | "publishedAt" | "author" | "category" | "coverImage" | "content"
     >;
@@ -26,6 +29,8 @@ export const PageArticle = ({
     category,
     coverImage,
     content,
+    backHref,
+    next,
     inspect,
 }: PageArticleProps) => (
     <AbductionTransition>
@@ -71,6 +76,15 @@ export const PageArticle = ({
                 <div className={styles.body} {...inspect?.content}>
                     <RichText content={content} />
                 </div>
+                {backHref && (
+                    <div className={styles.nav}>
+                        <PageNav
+                            label="Blog"
+                            back={{ label: "Back to the blog", href: backHref }}
+                            next={next && { label: "Next sighting", ...next }}
+                        />
+                    </div>
+                )}
             </article>
         </main>
     </AbductionTransition>

@@ -29,7 +29,7 @@ export const getAskTheAlien = async (
         preview,
     });
 
-    cacheTag(cacheTags.contentType("question"));
+    cacheTag(cacheTags.contentType("question"), cacheTags.contentType("faq"));
 
     return {
         title: askTheAlien.title,

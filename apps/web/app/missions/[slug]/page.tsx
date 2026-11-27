@@ -2,6 +2,7 @@ import { PageMission } from "@/components/page-mission/PageMission";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMission, getNextMission } from "@/contentful/mission/fetch";
+import { withSiteMetadata } from "@/lib/metadata";
 import { markdownPath, MISSIONS_PATH, missionPath } from "@/lib/routes";
 import { missionParams } from "@/lib/static-params";
 
@@ -17,10 +18,10 @@ export const generateMetadata = async ({
         return {};
     }
 
-    return {
+    return withSiteMetadata({
         ...mission.metadata,
         alternates: { types: { "text/markdown": markdownPath(missionPath(slug)) } },
-    };
+    });
 };
 
 const MissionPage = async ({ params }: PageProps<"/missions/[slug]">) => {

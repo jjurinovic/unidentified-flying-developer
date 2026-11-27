@@ -24,9 +24,11 @@ const abductWholeViewport = ({ name }: ViewTransitionInstance) => {
     root.style.setProperty(VIEWPORT_TOP, `${top}px`);
     root.style.setProperty(VIEWPORT_BOTTOM, `${top + window.innerHeight}px`);
     root.dataset.abduction = "";
-    root.getAnimations({ subtree: true }).filter(isReactRootHiding).forEach((animation) => {
-        animation.cancel();
-    });
+    root.getAnimations({ subtree: true })
+        .filter(isReactRootHiding)
+        .forEach((animation) => {
+            animation.cancel();
+        });
 
     return () => {
         delete root.dataset.abduction;

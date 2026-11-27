@@ -3,8 +3,8 @@ import {
     MissionReport,
     type MissionReportProps,
 } from "@ufd/ui/blocks/mission-map/mission-report/MissionReport";
+import { PageNav } from "@ufd/ui/primitives/page-nav/PageNav";
 import type { Inspect } from "@ufd/ui/utils/inspect";
-import Link from "next/link";
 import styles from "./PageMission.module.scss";
 
 export interface PageMissionProps extends Omit<MissionReportProps, "inspect"> {
@@ -23,17 +23,11 @@ export const PageMission = ({ title, backHref, next, inspect, ...report }: PageM
                     {title}
                 </h1>
                 <MissionReport {...report} inspect={inspect} />
-                <nav className={styles.nav} aria-label="Missions">
-                    <Link href={backHref} className={styles.link}>
-                        ← Back to the mission map
-                    </Link>
-                    {next && (
-                        <Link href={next.href} className={styles.next}>
-                            <span className={styles.nextLabel}>Next mission</span>
-                            <span className={styles.nextTitle}>{next.title} →</span>
-                        </Link>
-                    )}
-                </nav>
+                <PageNav
+                    label="Missions"
+                    back={{ label: "Back to the mission map", href: backHref }}
+                    next={next && { label: "Next mission", ...next }}
+                />
             </article>
         </main>
     </AbductionTransition>

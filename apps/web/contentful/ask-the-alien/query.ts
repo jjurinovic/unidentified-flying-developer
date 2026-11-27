@@ -30,6 +30,11 @@ export const AnsweredQuestionsQuery = graphql(`
                 question
                 answer
                 keepPrivate
+                linkedFrom {
+                    faqCollection(limit: 1, preview: $preview) {
+                        total
+                    }
+                }
             }
         }
     }
