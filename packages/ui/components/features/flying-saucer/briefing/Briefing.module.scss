@@ -1,6 +1,5 @@
 @use "sass:color";
 @use "../../../../styles" as *;
-@use "../dock" as *;
 
 $briefing-width: 22rem;
 $briefing-transition: 200ms ease;
@@ -9,7 +8,7 @@ $briefing-transition: 200ms ease;
     @include liquid-glass;
 
     position: fixed;
-    inset: auto $space-4 calc(#{$space-4} + #{$launcher-size} + #{$space-3}) auto;
+    inset: auto $space-4 $launcher-clearance auto;
     width: min(#{$briefing-width}, calc(100vw - 2 * #{$space-4}));
     margin: 0;
     padding: $space-4;

@@ -1,0 +1,17 @@
+@use "../../../../styles" as *;
+
+.button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $color-text;
+    font: inherit;
+    font-family: $font-family-mono;
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    &:hover,
+    &:focus-visible {
+        color: $color-accent;
+    }
+}

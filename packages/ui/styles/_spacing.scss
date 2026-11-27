@@ -12,4 +12,7 @@ $text-width: 720px;
 $header-height: 4.5rem;
 $header-offset: calc(#{$header-height} + 2 * #{$space-3});
 
+$launcher-size: $space-5 + $space-3;
+$launcher-clearance: calc(#{$space-4} + #{$launcher-size} + #{$space-3});
+
 $timeline-period-width: 10rem;

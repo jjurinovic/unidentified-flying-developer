@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { NavigationItem } from "../../../utils/navigation";
 import { Brand } from "../../primitives/brand/Brand";
+import { BeamMeUp } from "./beam-me-up/BeamMeUp";
 import { FooterNotice } from "./footer-notice/FooterNotice";
 import styles from "./Footer.module.scss";
 
@@ -106,6 +107,15 @@ export const Footer = ({
                     )}
                 </div>
 
+                {(disclaimer || privacy) && (
+                    <div className={styles.notices}>
+                        {disclaimer && (
+                            <FooterNotice icon="👽" label="Fiction notice" text={disclaimer} />
+                        )}
+                        {privacy && <FooterNotice icon="🛰️" label="Privacy" text={privacy} />}
+                    </div>
+                )}
+
                 <div className={styles.bottom}>
                     <p className={styles.copyright}>
                         © {year} {siteName}
@@ -115,19 +125,8 @@ export const Footer = ({
                         <span className={styles.signal} aria-hidden="true" />
                         Signal: online · Sector 7G
                     </p>
-                    <a href="#" className={styles.backToTop}>
-                        Beam me up ↑
-                    </a>
+                    <BeamMeUp />
                 </div>
-
-                {(disclaimer || privacy) && (
-                    <div className={styles.notices}>
-                        {disclaimer && (
-                            <FooterNotice icon="👽" label="Fiction notice" text={disclaimer} />
-                        )}
-                        {privacy && <FooterNotice icon="🛰️" label="Privacy" text={privacy} />}
-                    </div>
-                )}
             </div>
         </footer>
     );
