@@ -3,6 +3,7 @@ import {
     imageValidations,
     kebabCaseSlugPattern,
     richTextValidations,
+    richTextWithTablesValidations,
     focalImageValidations,
     moveAssetToFocalImage,
 } from "./shared.ts";
@@ -123,6 +124,12 @@ export const getArticleMigration = (): ComponentMigration => ({
         },
         5: (migration) => {
             migration.editContentType("article").name("📄 Page › Article");
+        },
+        6: (migration) => {
+            migration
+                .editContentType("article")
+                .editField("body")
+                .validations(richTextWithTablesValidations);
         },
     },
 });

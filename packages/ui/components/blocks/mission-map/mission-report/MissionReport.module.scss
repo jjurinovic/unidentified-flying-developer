@@ -65,6 +65,10 @@
         margin: $space-5 0 0;
         line-height: $line-height-heading;
 
+        &::before {
+            margin: 0;
+        }
+
         &::after {
             content: "";
             flex: 1;

@@ -1,46 +1,75 @@
+@use "sass:color";
 @use "@ufd/ui/styles" as *;
+
+$cover-width: calc(#{$text-width} + 2 * #{$space-6});
 
 .article {
     @include content;
 
-    padding-block: calc(#{$header-offset} + #{$space-5}) $space-5;
+    padding-block: calc(#{$header-offset} + #{$space-5}) $space-6;
 }
 
 .header {
     display: grid;
+    justify-items: center;
     gap: $space-3;
     max-width: $text-width;
-    margin-bottom: $space-4;
+    margin: 0 auto $space-5;
+    text-align: center;
 }
 
-.meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-3;
+.category {
+    @include eyebrow;
+
     margin: 0;
-    color: $color-muted;
-    font-size: $font-size-sm;
 }
 
 .title {
     margin: 0;
     font-size: $font-size-display;
     line-height: $line-height-tight;
+    text-wrap: balance;
 }
 
 .teaser {
     margin: 0;
     color: $color-muted;
     font-size: $font-size-lg;
+    text-wrap: pretty;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-2;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-sm;
+
+    > * + *::before {
+        content: "·";
+        margin-right: $space-2;
+        color: $color-accent;
+    }
 }
 
 .cover {
-    width: 100%;
-    height: auto;
-    margin-bottom: $space-4;
-    border-radius: $radius-md;
+    position: relative;
+    overflow: hidden;
+    max-width: $cover-width;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto $space-5;
+    border: 1px solid color.change($color-accent, $alpha: 0.35);
+    border-radius: $radius-lg;
+    box-shadow: 0 0 80px color.change($color-accent, $alpha: 0.15);
+}
+
+.coverImage {
+    object-fit: cover;
 }
 
 .body {
     max-width: $text-width;
+    margin-inline: auto;
 }

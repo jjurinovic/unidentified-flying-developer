@@ -1,5 +1,10 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { focalImageValidations, kebabCaseSlugPattern, richTextValidations } from "./shared.ts";
+import {
+    focalImageValidations,
+    kebabCaseSlugPattern,
+    richTextValidations,
+    richTextWithTablesValidations,
+} from "./shared.ts";
 
 export const getMissionMigration = (): ComponentMigration => ({
     component: "mission",
@@ -79,6 +84,12 @@ export const getMissionMigration = (): ComponentMigration => ({
             mission.changeFieldControl("planetType", "builtin", "dropdown", {
                 helpText: "Only changes how the planet looks.",
             });
+        },
+        2: (migration) => {
+            migration
+                .editContentType("mission")
+                .editField("body")
+                .validations(richTextWithTablesValidations);
         },
     },
 });

@@ -42,6 +42,10 @@ const blockTypes: ReadonlySet<string> = new Set<RichTextBlockType>([
     "ordered-list",
     "list-item",
     "blockquote",
+    "table",
+    "table-row",
+    "table-header-cell",
+    "table-cell",
 ]);
 
 const marks: ReadonlySet<string> = new Set<RichTextMark>(["bold", "italic", "underline", "code"]);

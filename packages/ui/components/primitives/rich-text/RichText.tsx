@@ -13,7 +13,11 @@ export type RichTextBlockType =
     | "unordered-list"
     | "ordered-list"
     | "list-item"
-    | "blockquote";
+    | "blockquote"
+    | "table"
+    | "table-row"
+    | "table-header-cell"
+    | "table-cell";
 
 export type RichTextNode =
     | { type: "text"; value: string; marks: RichTextMark[] }
@@ -35,6 +39,10 @@ const blockElements = {
     "ordered-list": "ol",
     "list-item": "li",
     blockquote: "blockquote",
+    table: "table",
+    "table-row": "tr",
+    "table-header-cell": "th",
+    "table-cell": "td",
 } as const satisfies Record<RichTextBlockType, string>;
 
 const markElements = {
@@ -50,6 +58,26 @@ export const RichText = ({ content }: RichTextProps) => (
 
 const renderNodes = (nodes: RichTextNode[]): ReactNode =>
     nodes.map((node, index) => <Fragment key={index}>{renderNode(node)}</Fragment>);
+
+const isHeaderRow = (row: RichTextNode | undefined): boolean =>
+    row !== undefined &&
+    "children" in row &&
+    row.children.length > 0 &&
+    row.children.every((cell) => cell.type === "table-header-cell");
+
+const renderTable = (rows: RichTextNode[]): ReactNode => {
+    const headRows = isHeaderRow(rows[0]) ? rows.slice(0, 1) : [];
+    const bodyRows = rows.slice(headRows.length);
+
+    return (
+        <div className={styles.table}>
+            <table>
+                {headRows.length > 0 && <thead>{renderNodes(headRows)}</thead>}
+                <tbody>{renderNodes(bodyRows)}</tbody>
+            </table>
+        </div>
+    );
+};
 
 const renderNode = (node: RichTextNode): ReactNode => {
     switch (node.type) {
@@ -72,6 +100,8 @@ const renderNode = (node: RichTextNode): ReactNode => {
             );
         case "hr":
             return <hr />;
+        case "table":
+            return renderTable(node.children);
         default: {
             const Element = blockElements[node.type];
             return <Element>{renderNodes(node.children)}</Element>;

@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "../../../styles" as *;
 
 .richText {
@@ -41,6 +42,62 @@
     hr {
         border: 0;
         border-top: 1px solid $color-border;
+    }
+}
+
+:where(.richText) h2::before {
+    content: "";
+    display: block;
+    width: $space-5;
+    height: 2px;
+    margin-bottom: $space-3;
+    border-radius: $radius-full;
+    background: $color-accent;
+    box-shadow: 0 0 12px color.change($color-accent, $alpha: 0.6);
+}
+
+:where(.richText) li::marker {
+    color: $color-accent;
+}
+
+.table {
+    overflow-x: auto;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: $font-size-sm;
+        line-height: $line-height-base;
+    }
+
+    th,
+    td {
+        padding: $space-2 $space-3;
+        text-align: left;
+        vertical-align: top;
+
+        > * {
+            margin: 0;
+        }
+
+        > * + * {
+            margin-top: $space-2;
+        }
+    }
+
+    tr + tr > * {
+        border-top: 1px solid $color-border;
+    }
+
+    thead th {
+        background: $color-surface;
+        font-weight: $font-weight-semibold;
+    }
+
+    tbody th {
+        font-weight: $font-weight-semibold;
     }
 }
 

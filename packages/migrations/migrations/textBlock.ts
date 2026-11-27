@@ -1,5 +1,5 @@
 import type { ComponentMigration } from "../src/types.ts";
-import { richTextValidations } from "./shared.ts";
+import { richTextValidations, richTextWithTablesValidations } from "./shared.ts";
 
 export const getTextBlockMigration = (): ComponentMigration => ({
     component: "textBlock",
@@ -26,6 +26,12 @@ export const getTextBlockMigration = (): ComponentMigration => ({
         },
         2: (migration) => {
             migration.editContentType("textBlock").name("🧱 Block › Text block");
+        },
+        3: (migration) => {
+            migration
+                .editContentType("textBlock")
+                .editField("body")
+                .validations(richTextWithTablesValidations);
         },
     },
 });

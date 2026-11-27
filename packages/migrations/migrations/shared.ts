@@ -72,6 +72,34 @@ export const moveAssetToFocalImage = async (
     }
 };
 
+export const richTextWithTablesValidations: IValidation[] = [
+    {
+        enabledNodeTypes: [
+            "heading-2",
+            "heading-3",
+            "heading-4",
+            "ordered-list",
+            "unordered-list",
+            "blockquote",
+            "table",
+            "hr",
+            "hyperlink",
+            "entry-hyperlink",
+            "embedded-asset-block",
+        ],
+        message: "Use headings, lists, quotes, tables, links and images.",
+    },
+    {
+        enabledMarks: ["bold", "italic", "underline", "code"],
+        message: "Use bold, italic, underline or code.",
+    },
+    {
+        nodes: {
+            "entry-hyperlink": [{ linkContentType: ["page", "article"] }],
+        },
+    },
+];
+
 export const richTextValidations: IValidation[] = [
     {
         enabledNodeTypes: [

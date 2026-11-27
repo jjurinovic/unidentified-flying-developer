@@ -32,15 +32,11 @@ export const PageArticle = ({
         <main>
             <article className={styles.article}>
                 <header className={styles.header}>
-                    <p className={styles.meta}>
-                        {publishedAt && (
-                            <time dateTime={publishedAt} {...inspect?.publishedAt}>
-                                {formatDate(publishedAt)}
-                            </time>
-                        )}
-                        {category && <span {...inspect?.category}>{category}</span>}
-                        {author && <span {...inspect?.author}>by {author}</span>}
-                    </p>
+                    {category && (
+                        <p className={styles.category} {...inspect?.category}>
+                            {category}
+                        </p>
+                    )}
                     <h1 className={styles.title} {...inspect?.title}>
                         {title}
                     </h1>
@@ -49,15 +45,28 @@ export const PageArticle = ({
                             {teaser}
                         </p>
                     )}
+                    {(publishedAt || author) && (
+                        <p className={styles.meta}>
+                            {publishedAt && (
+                                <time dateTime={publishedAt} {...inspect?.publishedAt}>
+                                    {formatDate(publishedAt)}
+                                </time>
+                            )}
+                            {author && <span {...inspect?.author}>by {author}</span>}
+                        </p>
+                    )}
                 </header>
                 {coverImage && (
-                    <ResponsiveImage
-                        image={coverImage}
-                        sizes="(min-width: 1264px) 1200px, 100vw"
-                        preload
-                        className={styles.cover}
-                        inspect={inspect?.coverImage}
-                    />
+                    <div className={styles.cover}>
+                        <ResponsiveImage
+                            image={coverImage}
+                            sizes="(min-width: 960px) 880px, 100vw"
+                            fill
+                            preload
+                            className={styles.coverImage}
+                            inspect={inspect?.coverImage}
+                        />
+                    </div>
                 )}
                 <div className={styles.body} {...inspect?.content}>
                     <RichText content={content} />

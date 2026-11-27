@@ -72,6 +72,26 @@ const listItems = (items: RichTextNode[], ordered: boolean): string =>
         })
         .join("\n");
 
+const tableCell = (cell: RichTextNode): string =>
+    ("children" in cell ? cell.children.map(block).join(" ") : block(cell))
+        .replace(/\s*\n\s*/g, " ")
+        .replace(/\|/g, "\\|");
+
+const tableRow = (row: RichTextNode): string =>
+    `| ${("children" in row ? row.children : []).map(tableCell).join(" | ")} |`;
+
+const table = (rows: RichTextNode[]): string => {
+    const [head, ...body] = rows;
+
+    if (!head) {
+        return "";
+    }
+
+    const columns = "children" in head ? head.children.length : 1;
+    const divider = `| ${Array.from({ length: columns }, () => "---").join(" | ")} |`;
+    return [tableRow(head), divider, ...body.map(tableRow)].join("\n");
+};
+
 const block = (node: RichTextNode): string => {
     switch (node.type) {
         case "paragraph":
@@ -97,6 +117,13 @@ const block = (node: RichTextNode): string => {
             return markdownImage(node.image);
         case "hr":
             return "---";
+        case "table":
+            return table(node.children);
+        case "table-row":
+            return tableRow(node);
+        case "table-header-cell":
+        case "table-cell":
+            return tableCell(node);
         default:
             return inlineNode(node);
     }

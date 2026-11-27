@@ -72,6 +72,62 @@ export const richTextContent: RichTextNode[] = [
         ],
     },
     { type: "image", image: ufoImage },
+    {
+        type: "table",
+        children: [
+            {
+                type: "table-row",
+                children: [
+                    {
+                        type: "table-header-cell",
+                        children: [{ type: "paragraph", children: [text("Sighting")] }],
+                    },
+                    {
+                        type: "table-header-cell",
+                        children: [{ type: "paragraph", children: [text("Location")] }],
+                    },
+                    {
+                        type: "table-header-cell",
+                        children: [{ type: "paragraph", children: [text("Confirmed")] }],
+                    },
+                ],
+            },
+            {
+                type: "table-row",
+                children: [
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("Green lights")] }],
+                    },
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("Production")] }],
+                    },
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("No")] }],
+                    },
+                ],
+            },
+            {
+                type: "table-row",
+                children: [
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("Friday deploy")] }],
+                    },
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("Staging")] }],
+                    },
+                    {
+                        type: "table-cell",
+                        children: [{ type: "paragraph", children: [text("Sadly")] }],
+                    },
+                ],
+            },
+        ],
+    },
     { type: "hr" },
     {
         type: "paragraph",
