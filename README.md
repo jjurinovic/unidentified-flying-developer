@@ -15,7 +15,7 @@
 </p>
 
 > [!NOTE]
-> All content on the site, both text and images, is AI-generated.
+> All content on the site, both text and images, is AI-generated. The site names every tool after a parody (Previous.jz for Next.js, TypeZorg for TypeScript, Planet Contentfull for Contentful, Starcel for Vercel); this README uses the real names.
 
 It shows how a headless CMS site can be built end to end, from the content model to the components, caching and a few playful extras.
 
@@ -27,7 +27,7 @@ It shows how a headless CMS site can be built end to end, from the content model
 - 🪐 **Mission map.** Made-up missions orbit a sun as planets. Clicking one opens its mission report in a modal through parallel and intercepting routes; the same URL opened directly is a full page.
 - 🛸 **Flying saucer.** On desktop, visitors can fly a saucer around the page, see other pilots on the same page in real time and shoot at them.
 - 🎯 **Shoot the 404.** The not-found page is a small game.
-- 🔎 **SEO and machine-readable content.** Sitemap, robots.txt, share images, [`llms.txt`](https://llmstxt.org) and a Markdown version of every page (add `.md` to the URL).
+- 🔎 **SEO and machine-readable content.** Sitemap, robots.txt, canonical URLs, Open Graph share images, [`llms.txt`](https://llmstxt.org) and a Markdown version of every page (add `.md` to the URL or send `Accept: text/markdown`).
 - 🧬 **Versioned content model.** Contentful content types are created and changed through migrations in the repo, not by hand.
 
 ## Tech stack
@@ -39,7 +39,7 @@ It shows how a headless CMS site can be built end to end, from the content model
 | Realtime  | [Convex](https://www.convex.dev), only for the flying saucer                                         |
 | Styling   | SCSS Modules with shared design tokens                                                               |
 | Tooling   | TypeScript, Turborepo, npm workspaces, ESLint, Prettier, Storybook                                   |
-| Hosting   | Vercel, with GitHub Actions running format check, typecheck and lint on every push                   |
+| Hosting   | Vercel, with GitHub Actions running format check, typecheck and lint on pushes to `main` and on PRs  |
 
 ## Getting started
 
@@ -102,4 +102,4 @@ npm run questions:cleanup          # lists unanswered questions older than 30 da
 npm run questions:cleanup -- --yes # deletes them
 ```
 
-The `Clean up questions` GitHub workflow runs this every day at 03:14 UTC. It needs the repository secrets `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT` and `CONTENTFUL_MANAGEMENT_TOKEN`.
+The `Clean up questions` GitHub workflow runs this every day at 03:14 UTC. It needs the repository secrets `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT` and `CONTENTFUL_MANAGEMENT_TOKEN`. This token is not the one the site uses: it has to read and delete `question` entries.
