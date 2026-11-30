@@ -10,19 +10,23 @@ const deleteMode = process.argv.includes("--yes") || process.argv.includes("-y")
 const client = createClient(loadConfig());
 const cutoff = new Date(Date.now() - MAX_AGE_DAYS * DAY_MS).toISOString();
 
+const hasAnswer = (entry: Entry) =>
+    Object.values(entry.fields.answer ?? {}).some(
+        (value) => typeof value === "string" && value.trim() !== "",
+    );
+
 const findExpired = async (): Promise<Entry[]> => {
     const expired: Entry[] = [];
 
     for (let skip = 0; ; skip += PAGE_SIZE) {
         const { items, total } = await client.getEntries({
             content_type: "question",
-            "fields.answer[exists]": "false",
             "sys.createdAt[lt]": cutoff,
             order: "sys.createdAt",
             limit: String(PAGE_SIZE),
             skip: String(skip),
         });
-        expired.push(...items);
+        expired.push(...items.filter((entry) => !hasAnswer(entry)));
 
         if (skip + PAGE_SIZE >= total) {
             return expired;
